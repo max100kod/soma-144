@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Соборное тело · Сота Маамада</title>
+<title>Соборность · Сота Маамада</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l8.66 5v10L12 22l-8.66-5V7z' fill='%23e8b34b'/><circle cx='12' cy='12' r='2.4' fill='%234fd8c8'/></svg>">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen">
 
-<nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-700">
+<nav class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-700">
   <div class="max-w-6xl mx-auto px-5 py-4 flex items-center gap-2">
     <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">
       <path d="M12 2l8.66 5v10L12 22l-8.66-5V7z" stroke="#e8b34b" stroke-width="1.4"/>
@@ -27,9 +27,10 @@
       У ячейки нет<br>
       <span class="bg-gradient-to-r from-amber-400 via-amber-300 to-teal-400 bg-clip-text text-transparent">частной стенки</span>
     </h1>
-    <p class="text-slate-400">Твой дар раскрывается только в сети из 12 дополняющих. Нажми на точку соты или на карточку — увидишь её функцию.</p>
+    <p class="text-slate-400">Твой дар раскрывается только в сети из 12 дополняющих. Нажми на точку соты или на карточку архетипа — увидишь её функцию.</p>
   </header>
 
+  <!-- I. СОТА -->
   <section class="mb-16">
     <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">I · Анатомия соборности</div>
     <h2 class="text-2xl md:text-3xl font-semibold mb-2">Твоя сота: 6 стояний и 6 потоков</h2>
@@ -45,13 +46,16 @@
     <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6"></div>
   </section>
 
-  <section class="border-t border-slate-800 pt-10">
+  <!-- II. ЗЕРКАЛО 144 -->
+  <section class="border-t border-slate-800 pt-10 mb-16">
     <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">II · Зеркало 144</div>
-    <h2 class="text-2xl font-semibold mb-2">Скоро: узнай свой дар от первого лица</h2>
-    <p class="text-slate-500">Следующий модуль — 12 карточек архетипов с полными текстами.</p>
+    <h2 class="text-2xl md:text-3xl font-semibold mb-2">Узнай свой дар от первого лица</h2>
+    <p class="text-slate-400 mb-8">Двенадцать голосов. Читай, пока не отзовётся. В конце каждого текста — не «подпишись», а «тебе нужны вот эти».</p>
+    <div id="mirror" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
   </section>
 
-  <section class="border-t border-slate-800 pt-10 mt-10">
+  <!-- III. КАЛИБРОВЩИК (заглушка) -->
+  <section class="border-t border-slate-800 pt-10">
     <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">III · Калибровщик</div>
     <h2 class="text-2xl font-semibold mb-2">Скоро: семь ситуаций — твой вектор</h2>
     <p class="text-slate-500">Следующий модуль — 7 вопросов, результат подсвечивает точку на соте.</p>
@@ -66,7 +70,16 @@
   </div>
 </footer>
 
+<!-- МОДАЛКА ЗЕРКАЛА -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background:rgba(3,4,9,0.85);backdrop-filter:blur(6px)">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+    <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg border border-slate-700 hover:border-teal-400 flex items-center justify-center text-slate-400 hover:text-teal-400">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
+/* ========== ДАННЫЕ: СОТА ========== */
 var M = {
   ruvim:    {n:"Рувим",    role:"Первый шаг",          kind:"v", hue:0,   f:"Начинает, когда остальные ещё обсуждают",        g:"Даёт сети старт и смелость: в кризисе берёт первый удар и первое решение.", sh:"Подмена шага шумом — путает движение с прогрессом"},
   simeon:   {n:"Симеон",   role:"Страж границы",       kind:"v", hue:210, f:"Останавливает неправду на рубеже",              g:"Защищает слабых и границы, называет зло злом без эвфемизмов.",             sh:"Гнев вместо суда — наказывает человека, а не поступок"},
@@ -81,10 +94,8 @@ var M = {
   asir:     {n:"Асир",     role:"Достаток",            kind:"e", hue:35,  f:"Выращивает достаток, в котором отдыхают",       g:"Создаёт быт и излишек, принимает людей, держит незаметную основу.",          sh:"Достаток как укрытие — копит, чтобы не меняться"},
   zavulon:  {n:"Завулон",  role:"Мост",                kind:"e", hue:175, f:"Строит переход там, где перестали слышать",     g:"Соединяет, переводит, договаривается; открывает закрытые двери.",            sh:"Мост без берегов — соглашается со всеми, путает мир с отсутствием правды"}
 };
-
 var VO = ["ruvim","simeon","dan","issahar","iosif","iuda"];
 var EO = ["levi","veniamin","gad","neffalim","asir","zavulon"];
-
 var PAIRS = [
   {v1:"ruvim",   e:"levi",     v2:"simeon",  why:"Левий смягчает порыв Рувима, прежде чем он станет ударом по стражу Симеону"},
   {v1:"simeon",  e:"veniamin", v2:"dan",     why:"Вениамин не даёт суду Симеона и Дана превратиться в жестокость"},
@@ -94,6 +105,132 @@ var PAIRS = [
   {v1:"iuda",    e:"zavulon",  v2:"ruvim",   why:"Завулон согласует замысел Иуды с первым шагом Рувима"}
 ];
 
+/* ========== ДАННЫЕ: ЗЕРКАЛО 144 ========== */
+var AP = {petr:"Пётр",andrey:"Андрей",iakov:"Иаков",ioann:"Иоанн",filipp:"Филипп",varfolomey:"Варфоломей",foma:"Фома",matfey:"Матфей",alfeev:"Иаков Алфеев",faddey:"Фаддей",simon:"Симон",matfiy:"Матфий"};
+
+var TYPES = [
+  {id:"ruvim-petr", t:"ruvim", a:"petr", name:"Первый шаг",
+   hook:["Ты первым говоришь то, о чём все молчат?","Ты вступаешься, ещё не досчитав последствия?","Тебя зовут импульсивным, а ты просто не можешь иначе?"],
+   es:"Я вхожу первым — и держу, пока другие собираются.",
+   see:"Где нужно действие прямо сейчас.", hurt:"Вялость и «давайте потом».", joy:"Когда сдвинулось с места.",
+   gift:"Даю сети старт и смелость. В кризисе беру первый удар и первое решение, чтобы остальные успели собраться.",
+   trap:{n:"Подмена шага шумом", s:["Путаю движение с прогрессом","Обещаю быстрее, чем считаю","Обижаюсь, что не оценили порыв"]},
+   need:[{id:"issahar",w:"скажет «не сейчас» до того, как я сорвусь"},{id:"gad",w:"посчитает ресурс, которого мне не хватает"},{id:"levi",w:"напомнит про людей, которых я задел скоростью"}],
+   pr:["Семь секунд тишины перед каждым «да»","Одно обещание в день — письменно, с датой","Вечером спросить: кого я задел своей скоростью"],
+   not:"Не Иуда: тот строит систему, я запускаю движение. Не Симеон: тот держит рубеж, я иду вперёд."},
+
+  {id:"simeon-iakov", t:"simeon", a:"iakov", name:"Страж границы",
+   hook:["Ты физически не можешь пройти мимо того, что криво?","Тебе легче потерять отношения, чем промолчать о несправедливости?","Ты вспыхиваешь там, где другие пожимают плечами?"],
+   es:"Я стою там, где начинается неправда, и не отступаю.",
+   see:"Нарушение раньше, чем нарушителя.", hurt:"Беспомощность своих.", joy:"Восстановленная справедливость.",
+   gift:"Защищаю слабых и границы. Называю зло злом без эвфемизмов, когда все подбирают удобные слова.",
+   trap:{n:"Гнев вместо суда", s:["Наказываю человека, а не поступок","После «правды» пусто, а не мир","Путаю границу со стеной"]},
+   need:[{id:"dan",w:"проверит факты до моего приговора"},{id:"iosif",w:"исцелит рану, чтобы гнев не был топливом"},{id:"zavulon",w:"сохранит мост после конфликта"}],
+   pr:["Пауза и вопрос: это поступок или человек?","Одна претензия — одна формулировка, без «всегда» и «все»","После разговора — жест восстановления связи"],
+   not:"Не Дан: тот исследует, я останавливаю. Не Рувим: тот идёт вперёд, я держу рубеж."},
+
+  {id:"levi-ioann", t:"levi", a:"ioann", name:"Хранитель тепла",
+   hook:["Ты первым замечаешь, кому в комнате холодно?","Ты наводишь порядок не ради порядка, а чтобы людям было спокойно?","Тебе легче отдать своё, чем смотреть, как другому не хватает?"],
+   es:"Я делаю пространство, в котором другие оживают.",
+   see:"Состояние людей раньше их слов.", hurt:"Холод и небрежность к живому.", joy:"Когда все выдохнули.",
+   gift:"Храню атмосферу и служу без торга. Забочусь о теле, быте и покое других так, что они снова могут дышать.",
+   trap:{n:"Служение как долг", s:["Даю, потом жду благодарности и злюсь","Не умею просить","Путаю себя с функцией"]},
+   need:[{id:"ruvim",w:"защитит мои границы вслух, когда я не могу"},{id:"asir",w:"наполнит мой дом ресурсом, а не только заботой"},{id:"dan",w:"спросит «а тебе это зачем?» и не даст соврать себе"}],
+   pr:["Раз в день сказать «мне нужно»","Одна прямая просьба вместо намёка","Два часа субботы без служения кому-либо"],
+   not:"Не Иосиф: тот лечит рану, я держу тепло. Не Вениамин: тот про лёгкость, я про покой."},
+
+  {id:"iuda-filipp", t:"iuda", a:"filipp", name:"Строитель порядка",
+   hook:["Ты видишь, как всё должно быть устроено, ещё до того, как понял зачем?","Тебе физически неудобно в хаосе, даже чужом?","Ты берёшь ответственность, потому что больше некому?"],
+   es:"Я собираю рассыпанное в конструкцию, которая работает.",
+   see:"Структуру и узкие места.", hurt:"Безответственность и «само сложится».", joy:"Когда система работает без меня.",
+   gift:"Строю устойчивые формы: команду, процесс, дом, дело. Делаю так, что результат перестаёт зависеть от героизма.",
+   trap:{n:"Форма вместо жизни", s:["Регламент важнее человека","«Так правильно» без ответа «для кого»","Раздражаюсь на живое отклонение"]},
+   need:[{id:"levi",w:"вернёт человека в центр моей конструкции"},{id:"neffalim",w:"принесёт весть о том, что жизнь изменилась"},{id:"issahar",w:"скажет, когда система устарела"}],
+   pr:["Спросить команду: что мешает жить?","Убрать одно правило и посмотреть, что будет","Одно решение принять не сам, а через круг"],
+   not:"Не Гад: тот обеспечивает, я проектирую целое. Не Рувим: тот начинает, я закрепляю."},
+
+  {id:"dan-foma", t:"dan", a:"foma", name:"Судья-исследователь",
+   hook:["Ты не можешь принять красивое на веру?","Тебе говорят «просто поверь», а внутри уже идёт проверка?","Тебя зовут душнилой за вопрос «на чём это основано?»"],
+   es:"Я проверяю слово на разрыв — чтобы нас не подменили.",
+   see:"Шов там, где другие видят узор.", hurt:"Ложь, названная правдой, и все кивают.", joy:"Когда проверка выдержала.",
+   gift:"Различаю подмену носителя истины: печать вместо царя, отчёт вместо дела, ленту вместо свидетеля. Защищаю сеть от симулякров.",
+   trap:{n:"Концентрация вместо созерцания", s:["Проверяю, чтобы не чувствовать","«Должен понять» вместо «просто быть»","Откладываю доверие до доказательства, которого не будет"]},
+   need:[{id:"levi",w:"напомнит, что люди не теоремы"},{id:"iosif",w:"согреет то, что я разобрал на части"},{id:"veniamin",w:"вернёт лёгкость, когда я устал проверять"}],
+   pr:["Семь секунд тишины каждые семь минут","Один вопрос в день не «истинно ли», а «что это во мне задевает»","Вслух признать одну свою ошибку"],
+   not:"Не Симеон: тот останавливает, я разбираю. Не Иссахар: тот читает время, я проверяю факт."},
+
+  {id:"neffalim-andrey", t:"neffalim", a:"andrey", name:"Вестник",
+   hook:["Ты загораешься от идеи и хочешь рассказать всем сразу?","Тебе скучно там, где всё уже понятно?","Ты умеешь сказать так, что человек вдруг видит выход?"],
+   es:"Я приношу весть, которая открывает движение.",
+   see:"Возможность и слово для неё.", hurt:"Рутина и запрет говорить.", joy:"Когда у другого загорелись глаза.",
+   gift:"Приношу смысл и скорость. Соединяю человека с его шансом раньше, чем шанс стал очевидным для всех.",
+   trap:{n:"Скорость вместо глубины", s:["Много начал, мало завершений","Путаю вдохновение с обязательством","Исчезаю, когда стало трудно"]},
+   need:[{id:"gad",w:"доведёт мою весть до ресурса и сроков"},{id:"simeon",w:"удержит границу, которую я проскочил"},{id:"iosif",w:"останется со мной, когда стало больно"}],
+   pr:["Одно дело довести до конца до нового старта","Сказать весть одному, а не всем","Записать обещание и дату рядом с ним"],
+   not:"Не Завулон: тот строит мост надолго, я приношу искру. Не Вениамин: тот про присутствие, я про движение."},
+
+  {id:"gad-matfey", t:"gad", a:"matfey", name:"Снабженец",
+   hook:["Ты знаешь, где что лежит и сколько этого осталось?","Тебя бесит, когда обещали и не привезли?","Ты считаешь до того, как поверишь?"],
+   es:"Я делаю так, чтобы у людей было чем жить и работать.",
+   see:"Ресурс, сроки, издержки.", hurt:"Безалаберность и пустые обещания.", joy:"Когда всё сошлось и хватило.",
+   gift:"Обеспечиваю, считаю, довожу. Превращаю намерение в снабжение, а мечту — в смету, которую можно выполнить.",
+   trap:{n:"Учёт вместо доверия", s:["Держу запас из страха","Считаю чужие ошибки, а не свои","Человек становится статьёй расхода"]},
+   need:[{id:"levi",w:"напомнит, что запас существует для людей"},{id:"neffalim",w:"принесёт риск и новость, которые я не учёл"},{id:"veniamin",w:"разрешит излишек и щедрость без расчёта"}],
+   pr:["Раз в неделю отдать что-то без учёта","Один раз доверить без проверки","Посчитать не только деньги, но и силы людей"],
+   not:"Не Иуда: тот проектирует, я обеспечиваю. Не Асир: тот про вкус и достаток, я про точность."},
+
+  {id:"asir-alfeev", t:"asir", a:"alfeev", name:"Хозяин дома",
+   hook:["Ты умеешь сделать так, чтобы всем хватило и осталось?","Тебе хорошо, когда стол полный и никто не спешит?","Ты не любишь быть на виду, но без тебя всё сыпется?"],
+   es:"Я выращиваю достаток, в котором можно отдыхать.",
+   see:"Вкус, меру, запас.", hurt:"Суета и неблагодарность к простому.", joy:"Сытость и тишина.",
+   gift:"Создаю достаток и быт, принимаю людей, держу незаметную основу, на которой стоят все громкие дела.",
+   trap:{n:"Достаток как укрытие", s:["Заедаю тревогу","Коплю, чтобы не меняться","Путаю гостеприимство с покупкой расположения"]},
+   need:[{id:"neffalim",w:"вытащит меня из зоны комфорта"},{id:"dan",w:"спросит, чего я избегаю за полным столом"},{id:"simeon",w:"защитит мой дом от того, кто пришёл только есть"}],
+   pr:["Один день в неделю без потребления сверх нужного","Позвать того, кто не может отплатить","Отдать лучшее, а не остаток"],
+   not:"Не Гад: тот считает, я вкушаю и делюсь. Не Левий: тот про атмосферу, я про вещество и достаток."},
+
+  {id:"issahar-varfolomey", t:"issahar", a:"varfolomey", name:"Пророк-диагност",
+   hook:["Ты видишь, чем всё закончится, за год до начала?","Тебе тошно от чужого энтузиазма, потому что ты уже видел финал?","Ты молчишь, а потом говорят «ты же знал»?"],
+   es:"Я вижу время: что созрело, а что ещё нет.",
+   see:"Цикл, зрелость, момент.", hurt:"Спешка и «сейчас или никогда».", joy:"Когда сказали вовремя и услышали.",
+   gift:"Различаю времена и предупреждаю. Называю созревание раньше, чем оно стало очевидным, и удерживаю от преждевременного шага.",
+   trap:{n:"Прогноз вместо участия", s:["Предсказал и не вмешался","Путаю знание с правом не действовать","Молчу, чтобы потом быть правым"]},
+   need:[{id:"ruvim",w:"заставит войти сейчас, а не наблюдать"},{id:"levi",w:"смягчит форму моего предупреждения"},{id:"veniamin",w:"вернёт надежду вместо приговора"}],
+   pr:["Одно предупреждение сказать заранее и мягко","Войти в одно дело без гарантии","После «я знал» добавить «и вот что я сделал»"],
+   not:"Не Дан: тот проверяет факт, я читаю время. Не Симеон: тот про границу, я про момент."},
+
+  {id:"zavulon-faddey", t:"zavulon", a:"faddey", name:"Посол доверия",
+   hook:["Ты знаешь двоих, которым давно пора встретиться?","Ты умеешь говорить с тем, с кем остальные не говорят?","Тебе легче договориться, чем победить?"],
+   es:"Я строю мост там, где стороны перестали слышать.",
+   see:"Общий интерес и точку входа.", hurt:"Вражда по инерции.", joy:"Когда рукопожатие состоялось.",
+   gift:"Соединяю, перевожу, договариваюсь. Открываю доступ к людям и ресурсам там, где была закрытая дверь.",
+   trap:{n:"Мост без берегов", s:["Соглашаюсь со всеми","Путаю мир с отсутствием правды","Становлюсь передатчиком чужой лжи"]},
+   need:[{id:"simeon",w:"даст мне границу, которой у меня нет"},{id:"dan",w:"проверит то, что я передаю между сторонами"},{id:"iosif",w:"исцелит усталость от того, что я нужен всем"}],
+   pr:["Один отказ без объяснений","Сказать обеим сторонам неудобную правду","Неделю не быть посредником там, где не просили"],
+   not:"Не Неффалим: тот приносит искру, я держу переход. Не Левий: тот про тепло, я про связь между чужими."},
+
+  {id:"iosif-simon", t:"iosif", a:"simon", name:"Хранитель верности",
+   hook:["Тебя предавали, а ты всё равно не умеешь мстить?","Ты помнишь боль дольше, чем обиду?","Ты верен тому, кто уже не вернётся?"],
+   es:"Я прохожу через предательство и не разучиваюсь быть верным.",
+   see:"Верность и разрыв.", hurt:"Брошенность и продажа своих.", joy:"Когда связь выдержала проверку.",
+   gift:"Держу верность через боль и преображаю её в надёжность. Со мной можно не бояться, что продадут.",
+   trap:{n:"Верность как цепь", s:["Держу того, кто разрушает","Путаю прощение с возвратом в опасность","Ревность выдаю за принцип"]},
+   need:[{id:"simeon",w:"защитит меня, когда я снова терплю"},{id:"dan",w:"назовёт, что на самом деле происходит"},{id:"veniamin",w:"вернёт жизнь после утраты"}],
+   pr:["Различить «прощаю» и «возвращаюсь»","Один разговор о своей боли без обвинения","Отпустить одно, что уже мертво"],
+   not:"Не Левий: тот держит тепло, я держу верность через боль. Не Симеон: тот гневается, я преображаю."},
+
+  {id:"veniamin-matfiy", t:"veniamin", a:"matfiy", name:"Пришедший на место",
+   hook:["Ты часто оказываешься там, где кто-то ушёл?","С тобой людям становится легче, а ты не знаешь почему?","Тебя выбирают не первым, а когда стало пусто?"],
+   es:"Я вхожу в пустое место и возвращаю в него жизнь.",
+   see:"Пустоту и возможность лёгкости.", hurt:"Тяжесть и «всё пропало».", joy:"Когда снова смеются.",
+   gift:"Заполняю пустоту без претензии на первенство. Приношу радость и снимаю тяжесть там, где все устали держаться.",
+   trap:{n:"Лёгкость как избегание", s:["Шучу там, где надо плакать","Соглашаюсь быть запасным и злюсь","Обесцениваю своё, потому что не первый"]},
+   need:[{id:"simeon",w:"даст мне право на гнев"},{id:"iosif",w:"поможет прожить утрату, а не проскочить её"},{id:"iuda",w:"даст структуру, чтобы я не был вечной затычкой"}],
+   pr:["Один раз сказать «мне больно» без шутки","Отказаться быть заменой там, где не уважают","Назвать своё желание первым"],
+   not:"Не Неффалим: тот про скорость, я про присутствие. Не Левий: тот про покой, я про лёгкость."}
+];
+
+/* ========== ГЕОМЕТРИЯ СОТЫ ========== */
 var CX = 200, CY = 200, R = 130;
 var verts = [], edges = [], selected = null;
 
@@ -137,85 +274,62 @@ function buildGeometry() {
 
 function drawSota() {
   var s = "", i, v, e, on, pts = [];
-
-  for (i = 0; i < verts.length; i++) {
-    pts.push(verts[i].x.toFixed(1) + "," + verts[i].y.toFixed(1));
-  }
+  for (i = 0; i < verts.length; i++) pts.push(verts[i].x.toFixed(1) + "," + verts[i].y.toFixed(1));
   s += '<polygon points="' + pts.join(" ") + '" fill="rgba(232,179,75,0.06)" stroke="rgba(232,179,75,0.85)" stroke-width="1.6" stroke-linejoin="round"/>';
-
   for (i = 0; i < edges.length; i++) {
-    e = edges[i];
-    on = (selected === null || selected === e.id);
+    e = edges[i]; on = (selected === null || selected === e.id);
     s += '<line x1="' + e.p1x.toFixed(1) + '" y1="' + e.p1y.toFixed(1) + '" x2="' + e.x.toFixed(1) + '" y2="' + e.y.toFixed(1) + '" stroke="' + color(e.id, on ? 0.65 : 0.18) + '" stroke-width="1.5" stroke-linecap="round"/>';
     s += '<line x1="' + e.x.toFixed(1) + '" y1="' + e.y.toFixed(1) + '" x2="' + e.p2x.toFixed(1) + '" y2="' + e.p2y.toFixed(1) + '" stroke="' + color(e.id, on ? 0.65 : 0.18) + '" stroke-width="1.5" stroke-linecap="round"/>';
   }
-
   for (i = 0; i < edges.length; i++) {
-    e = edges[i];
-    on = (selected === null || selected === e.id);
+    e = edges[i]; on = (selected === null || selected === e.id);
     s += '<g onclick="pick(\'' + e.id + '\')" style="cursor:pointer">';
     s += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="16" fill="transparent"/>';
     s += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="' + (selected === e.id ? 11 : 8) + '" fill="' + color(e.id, on ? 1 : 0.35) + '" stroke="#fff" stroke-width="1.5"/>';
     s += '<text x="' + e.lx.toFixed(1) + '" y="' + e.ly.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" opacity="' + (on ? 1 : 0.4) + '">' + M[e.id].n + '</text>';
     s += '</g>';
   }
-
   for (i = 0; i < verts.length; i++) {
-    v = verts[i];
-    on = (selected === null || selected === v.id);
+    v = verts[i]; on = (selected === null || selected === v.id);
     s += '<g onclick="pick(\'' + v.id + '\')" style="cursor:pointer">';
     s += '<circle cx="' + v.x.toFixed(1) + '" cy="' + v.y.toFixed(1) + '" r="18" fill="transparent"/>';
     s += '<circle cx="' + v.x.toFixed(1) + '" cy="' + v.y.toFixed(1) + '" r="' + (selected === v.id ? 13 : 10) + '" fill="' + color(v.id, on ? 1 : 0.35) + '" stroke="#fff" stroke-width="2"/>';
     s += '<text x="' + v.lx.toFixed(1) + '" y="' + v.ly.toFixed(1) + '" text-anchor="' + v.anchor + '" font-size="13" font-weight="700" fill="#fff" opacity="' + (on ? 1 : 0.4) + '">' + M[v.id].n + '</text>';
     s += '</g>';
   }
-
   s += '<circle cx="' + CX + '" cy="' + CY + '" r="24" fill="none" stroke="#e8b34b" stroke-width="2"/>';
   s += '<text x="' + CX + '" y="' + (CY + 9) + '" text-anchor="middle" font-size="24" font-weight="800" fill="#e8b34b">&#1329;</text>';
-
   document.getElementById("sota").innerHTML = s;
 }
 
 function drawInfo() {
   var box = document.getElementById("info"), m, pair, i, html;
-
   if (selected === null) {
     box.innerHTML = '<div class="text-slate-500 italic text-center py-16">Выбери элемент соты<br><span class="text-sm not-italic">вершину по углу или грань между ними</span></div>';
     return;
   }
-
   m = M[selected];
   pair = null;
   for (i = 0; i < PAIRS.length; i++) {
-    if (PAIRS[i].e === selected || PAIRS[i].v1 === selected || PAIRS[i].v2 === selected) {
-      pair = PAIRS[i];
-      break;
-    }
+    if (PAIRS[i].e === selected || PAIRS[i].v1 === selected || PAIRS[i].v2 === selected) { pair = PAIRS[i]; break; }
   }
-
-  html = '';
-  html += '<div class="text-xs uppercase tracking-[0.15em] mb-2 ' + (m.kind === "v" ? "text-amber-400" : "text-teal-400") + '">' + (m.kind === "v" ? "вершина · стояние" : "грань · поток") + '</div>';
+  html = '<div class="text-xs uppercase tracking-[0.15em] mb-2 ' + (m.kind === "v" ? "text-amber-400" : "text-teal-400") + '">' + (m.kind === "v" ? "вершина · стояние" : "грань · поток") + '</div>';
   html += '<h3 class="text-2xl font-bold mb-1">' + m.n + '</h3>';
   html += '<div class="text-sm text-slate-400 mb-5">' + m.role + '</div>';
   html += '<div class="space-y-4">';
   html += '<div><div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Функция</div><p class="text-slate-200">' + m.f + '</p></div>';
   html += '<div><div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Дар сети</div><p class="text-slate-200">' + m.g + '</p></div>';
   html += '<div class="bg-red-500/10 border-l-2 border-red-500 rounded-r-lg p-3"><div class="text-xs uppercase tracking-wider text-red-400 mb-1">Ловушка</div><p class="text-slate-200 text-sm">' + m.sh + '</p></div>';
-  if (pair) {
-    html += '<div class="bg-slate-700/40 rounded-lg p-3"><div class="text-xs uppercase tracking-wider text-amber-400 mb-1">Связь в паре</div><p class="text-slate-300 text-sm">' + pair.why + '</p></div>';
-  }
+  if (pair) html += '<div class="bg-slate-700/40 rounded-lg p-3"><div class="text-xs uppercase tracking-wider text-amber-400 mb-1">Связь в паре</div><p class="text-slate-300 text-sm">' + pair.why + '</p></div>';
   html += '</div>';
   html += '<button onclick="pick(null)" class="mt-5 text-sm text-slate-400 hover:text-teal-400">← снять выделение</button>';
-
   box.innerHTML = html;
 }
 
 function drawCards() {
   var all = VO.concat(EO), html = "", i, id, m, act;
   for (i = 0; i < all.length; i++) {
-    id = all[i];
-    m = M[id];
-    act = (selected === id);
+    id = all[i]; m = M[id]; act = (selected === id);
     html += '<div onclick="pick(\'' + id + '\')" class="cursor-pointer rounded-xl p-4 border transition ' + (act ? "bg-slate-700/60 border-amber-400" : "bg-slate-800/50 border-slate-700 hover:border-slate-500") + '">';
     html += '<div class="flex items-center gap-2 mb-1">';
     html += '<span class="w-2.5 h-2.5 rounded-full" style="background:' + color(id, 1) + '"></span>';
@@ -229,20 +343,108 @@ function drawCards() {
 }
 
 function pick(id) {
-  if (id === null) {
-    selected = null;
-  } else {
-    selected = (selected === id) ? null : id;
+  selected = (id === null || selected === id) ? null : id;
+  drawSota(); drawInfo(); drawCards();
+  if (selected !== null) {
+    document.getElementById("sota").scrollIntoView({behavior:"smooth", block:"center"});
   }
-  drawSota();
-  drawInfo();
-  drawCards();
 }
 
+/* ========== ЗЕРКАЛО 144 ========== */
+function drawMirror() {
+  var html = "", i, t, c;
+  for (i = 0; i < TYPES.length; i++) {
+    t = TYPES[i];
+    c = color(t.t, 1);
+    html += '<div onclick="openType(\'' + t.id + '\')" class="cursor-pointer rounded-2xl p-4 border border-slate-700 bg-slate-800/50 hover:border-amber-400 transition min-h-[220px] flex flex-col gap-2">';
+    html += '<span class="inline-block text-[10px] uppercase tracking-wider px-2 py-1 rounded-full border" style="color:' + c + ';border-color:' + color(t.t, 0.5) + '">' + M[t.t].n + ' · ' + AP[t.a] + '</span>';
+    html += '<h4 class="font-semibold text-sm mt-1">' + t.name + '</h4>';
+    html += '<div class="text-xs text-slate-400 italic">«' + t.hook[0] + '»</div>';
+    html += '<div class="text-xs text-slate-500 mt-auto pt-2">полный текст · 3 мин</div>';
+    html += '</div>';
+  }
+  document.getElementById("mirror").innerHTML = html;
+}
+
+function findType(id) {
+  for (var i = 0; i < TYPES.length; i++) if (TYPES[i].id === id) return TYPES[i];
+  return null;
+}
+
+function openType(id) {
+  var t = findType(id);
+  if (!t) return;
+  var c = color(t.t, 1);
+  var html = '';
+  html += '<div class="text-xs uppercase tracking-wider mb-2" style="color:' + c + '">' + M[t.t].n + ' · ' + AP[t.a] + ' · ' + (M[t.t].kind === "v" ? "стояние" : "поток") + '</div>';
+  html += '<h3 class="text-2xl font-bold mb-3">' + t.name + '</h3>';
+  html += '<ul class="space-y-2 mb-5">';
+  for (var i = 0; i < t.hook.length; i++) {
+    html += '<li class="text-slate-300 text-sm pl-5 relative"><span class="absolute left-0 text-amber-400">✦</span>' + t.hook[i] + '</li>';
+  }
+  html += '</ul>';
+  html += '<p class="text-lg font-semibold mb-6 bg-gradient-to-r from-amber-400 to-teal-400 bg-clip-text text-transparent">' + t.es + '</p>';
+
+  html += '<div class="grid grid-cols-3 gap-2 mb-4">';
+  html += '<div class="bg-slate-800/60 rounded-xl p-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">вижу первым</div><div class="text-xs text-slate-300">' + t.see + '</div></div>';
+  html += '<div class="bg-slate-800/60 rounded-xl p-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">что ранит</div><div class="text-xs text-slate-300">' + t.hurt + '</div></div>';
+  html += '<div class="bg-slate-800/60 rounded-xl p-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">что радует</div><div class="text-xs text-slate-300">' + t.joy + '</div></div>';
+  html += '</div>';
+
+  html += '<div class="bg-slate-800/60 rounded-xl p-4 mb-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Мой дар</div><p class="text-sm text-slate-200">' + t.gift + '</p></div>';
+  html += '<div class="bg-slate-800/60 rounded-xl p-4 mb-3"><div class="text-[10px] uppercase tracking-wider text-red-400 mb-2">Моя ловушка · ' + t.trap.n + '</div>';
+  html += '<ul class="space-y-1 mb-2">';
+  for (var i = 0; i < t.trap.s.length; i++) html += '<li class="text-xs text-slate-300 pl-4 relative"><span class="absolute left-0 text-amber-400">—</span>' + t.trap.s[i] + '</li>';
+  html += '</ul></div>';
+
+  html += '<div class="bg-slate-800/60 rounded-xl p-4 mb-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Три критических дополнения</div>';
+  html += '<div class="grid grid-cols-3 gap-2">';
+  for (var i = 0; i < t.need.length; i++) {
+    var n = t.need[i];
+    html += '<button onclick="pickFromModal(\'' + n.id + '\')" class="text-left bg-slate-700/40 hover:bg-slate-700/70 rounded-lg p-3 transition">';
+    html += '<div class="text-xs font-semibold mb-1" style="color:' + color(n.id, 1) + '">' + M[n.id].n + '</div>';
+    html += '<div class="text-[11px] text-slate-400">' + n.w + '</div>';
+    html += '</button>';
+  }
+  html += '</div></div>';
+
+  html += '<div class="bg-slate-800/60 rounded-xl p-4 mb-3"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Практика на неделю</div>';
+  html += '<ol class="space-y-1">';
+  for (var i = 0; i < t.pr.length; i++) html += '<li class="text-sm text-slate-300 pl-7 relative"><span class="absolute left-0 w-5 h-5 rounded-full bg-slate-700 border border-slate-600 text-[10px] text-amber-400 flex items-center justify-center">' + (i+1) + '</span>' + t.pr[i] + '</li>';
+  html += '</ol></div>';
+
+  html += '<div class="bg-slate-800/60 rounded-xl p-4"><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Чем я не являюсь</div><p class="text-sm text-slate-300">' + t.not + '</p></div>';
+
+  document.getElementById("modalBody").innerHTML = html;
+  document.getElementById("modal").classList.remove("hidden");
+  document.getElementById("modal").classList.add("flex");
+  document.body.style.overflow = "hidden";
+}
+
+function pickFromModal(id) {
+  closeModal();
+  pick(id);
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+  document.getElementById("modal").classList.remove("flex");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target.id === "modal") closeModal();
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeModal();
+});
+
+/* ========== СТАРТ ========== */
 buildGeometry();
 drawSota();
 drawInfo();
 drawCards();
+drawMirror();
 </script>
 
 </body>
