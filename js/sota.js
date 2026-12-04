@@ -9,11 +9,6 @@ document.addEventListener('alpine:init', () => {
     verts: [],
     edges: [],
     hexPoints: '',
-    // Пробрасываем глобальные данные в scope компонента
-    M: window.M,
-    VO: window.VO,
-    EO: window.EO,
-    PAIRS: window.PAIRS,
 
     init() {
       this.computeGeometry();
@@ -21,7 +16,7 @@ document.addEventListener('alpine:init', () => {
 
     computeGeometry() {
       // Вершины
-      this.verts = this.VO.map((id, i) => {
+      this.verts = window.VO.map((id, i) => {
         const a = (-90 + i * 60) * Math.PI / 180;
         return {
           id: id,
@@ -32,7 +27,7 @@ document.addEventListener('alpine:init', () => {
       });
 
       // Грани
-      this.edges = this.EO.map((id, i) => {
+      this.edges = window.EO.map((id, i) => {
         const a = (-60 + i * 60) * Math.PI / 180;
         const rr = this.r * Math.cos(Math.PI / 6);
         const p1 = this.verts[i];
@@ -64,9 +59,8 @@ document.addEventListener('alpine:init', () => {
     },
 
     nodeColor(id) {
-      const m = this.M[id];
+      const m = window.M[id];
       const on = this.isSelected(id);
-      // Простая цветовая логика без hsl-утилиты
       if (m.kind === 'vertex') {
         return on ? '#f5f0e6' : 'rgba(245,240,230,0.4)';
       } else {
@@ -81,8 +75,8 @@ document.addEventListener('alpine:init', () => {
 
     selectedInfo() {
       if (!this.selected) return null;
-      const m = this.M[this.selected];
-      const pair = this.PAIRS.find(p => p.e === this.selected || p.v1 === this.selected || p.v2 === this.selected);
+      const m = window.M[this.selected];
+      const pair = window.PAIRS.find(p => p.e === this.selected || p.v1 === this.selected || p.v2 === this.selected);
       return {
         name: m.n,
         role: m.role,
