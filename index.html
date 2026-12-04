@@ -3,32 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Соборность · Smoke Test</title>
+  <title>Соборность · Сота Маамада</title>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.17.6/cdn.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="js/data.js"></script>
+  <script src="js/sota.js"></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen" x-data="{ count: 0 }">
-  <main class="max-w-4xl mx-auto p-8">
-    <h1 class="text-4xl font-bold mb-6 bg-gradient-to-r from-amber-400 to-teal-400 bg-clip-text text-transparent">
-      Соборность ·144
-    </h1>
-    <p class="text-slate-400 mb-8">Smoke test: Tailwind v4 + Alpine 3.17.6</p>
-    
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
-      <p class="mb-4">Alpine реактивность работает: <span class="text-amber-400 font-mono" x-text="count"></span></p>
-      <button @click="count++" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold rounded-lg transition">
-        Кликни меня
-      </button>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-700">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">
+          <path d="M12 2l8.66 5v10L12 22l-8.66-5V7z" stroke="#e8b34b" stroke-width="1.4"/>
+          <circle cx="12" cy="12" r="2.4" fill="#4fd8c8"/>
+        </svg>
+        <span class="font-semibold tracking-wide">СОБОРНОСТЬ<span class="text-amber-400">·144</span></span>
+      </div>
     </div>
-    
-    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
-      <template x-for="i in 8">
-        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 text-center">
-          <div class="text-2xl font-bold text-teal-400" x-text="i"></div>
-          <div class="text-xs text-slate-500 mt-1">x-for работает</div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-5 py-10">
+    <header class="mb-12">
+      <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">Архитектура живой сети</div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+        У ячейки нет<br>
+        <span class="bg-gradient-to-r from-amber-400 via-amber-300 to-teal-400 bg-clip-text text-transparent">частной стенки</span>
+      </h1>
+      <p class="text-slate-400 max-w-2xl">Ты не один. Твой дар раскрывается только в сети из 12 дополняющих. Нажми на точку — увидишь её функцию.</p>
+    </header>
+
+    <!-- СОТА -->
+    <section x-data="sotaApp()" class="mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">I · Анатомия соборности</div>
+      <h2 class="text-2xl md:text-3xl font-semibold mb-2">Твоя сота: 6 стояний и 6 потоков</h2>
+      <p class="text-slate-400 mb-8">Клик по точке — подсветка и описание справа.</p>
+
+      <div class="grid md:grid-cols-[auto_1fr] gap-8 items-start">
+        <!-- SVG соты -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 aspect-square max-w-[420px] mx-auto md:mx-0">
+          <svg viewBox="0 0 400 400" class="w-full h-full">
+            <!-- Фон соты -->
+            <polygon :points="hexPoints" fill="hsl(41 77% 60% / 0.06)" stroke="hsl(41 77% 60% / 0.9)" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <!-- Линии граней -->
+            <template x-for="edge in edges" :key="'l-'+edge.id">
+              <g>
+                <line :x1="edge.p1[0]" :y1="edge.p1[1]" :x2="edge.x" :y2="edge.y"
+                      :stroke="edgeColor(edge.id)" stroke-width="1.4" stroke-linecap="round"/>
+                <line :x1="edge.x" :y1="edge.y" :x2="edge.p2[0]" :y2="edge.p2[1]"
+                      :stroke="edgeColor(edge.id)" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+            </template>
+
+            <!-- Узлы граней (бирюзовые) -->
+            <template x-for="edge in edges" :key="'e-'+edge.id">
+              <g @click="select(edge.id)" style="cursor:pointer">
+                <circle :cx="edge.x" :cy="edge.y" r="14" fill="transparent"/>
+                <circle :cx="edge.x" :cy="edge.y" r="8" :fill="nodeColor(edge.id)" stroke="white" stroke-width="1.5"/>
+                <text :x="edge.labelX" :y="edge.labelY" text-anchor="middle"
+                      font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="white"
+                      x-text="M[edge.id].n"></text>
+              </g>
+            </template>
+
+            <!-- Узлы вершин (тёплые) -->
+            <template x-for="vert in verts" :key="'v-'+vert.id">
+              <g @click="select(vert.id)" style="cursor:pointer">
+                <circle :cx="vert.x" :cy="vert.y" r="17" fill="transparent"/>
+                <circle :cx="vert.x" :cy="vert.y" r="10" :fill="nodeColor(vert.id)" stroke="white" stroke-width="2"/>
+                <text :x="vert.x + (vert.x > cx ? 18 : -18)" :y="vert.y + 4"
+                      :text-anchor="vert.x > cx ? 'start' : 'end'"
+                      font-family="Unbounded, sans-serif" font-size="12" font-weight="700" fill="white"
+                      x-text="M[vert.id].n"></text>
+              </g>
+            </template>
+
+            <!-- Центр -->
+            <circle :cx="cx" :cy="cy" r="22" fill="none" stroke="#e8b34b" stroke-width="2"/>
+            <text :x="cx" :y="cy+8" text-anchor="middle" font-family="Unbounded, sans-serif"
+                  font-size="22" font-weight="800" fill="#e8b34b">Ա</text>
+          </svg>
         </div>
-      </template>
-    </div>
+
+        <!-- Инфо-панель -->
+        <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 min-h-[300px]">
+          <template x-if="!selected">
+            <div class="text-slate-500 italic text-center py-12">Выбери элемент соты</div>
+          </template>
+          <template x-if="selected">
+            <div>
+              <div class="text-xs uppercase tracking-[0.15em] mb-2"
+                   :class="M[selected].kind === 'vertex' ? 'text-amber-400' : 'text-teal-400'"
+                   x-text="M[selected].kind === 'vertex' ? 'вершина · стояние' : 'грань · поток'"></div>
+              <h3 class="text-2xl font-bold mb-1" x-text="M[selected].n"></h3>
+              <div class="text-sm text-slate-400 mb-4" x-text="M[selected].role"></div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Функция</div>
+                  <p class="text-slate-200" x-text="M[selected].f"></p>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Дар сети</div>
+                  <p class="text-slate-200" x-text="M[selected].g"></p>
+                </div>
+                <div class="bg-red-500/10 border-l-2 border-red-500 rounded-r-lg p-3">
+                  <div class="text-xs uppercase tracking-wider text-red-400 mb-1">Ловушка</div>
+                  <p class="text-slate-200 text-sm" x-text="M[selected].sh"></p>
+                </div>
+                <div x-show="selectedInfo().pairWhy" class="bg-slate-700/40 rounded-lg p-3">
+                  <div class="text-xs uppercase tracking-wider text-amber-400 mb-1">Связь в паре</div>
+                  <p class="text-slate-300 text-sm" x-text="selectedInfo().pairWhy"></p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Заглушки для следующих модулей -->
+    <section class="border-t border-slate-800 pt-10">
+      <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">II · Зеркало 144</div>
+      <h2 class="text-2xl font-semibold mb-2">Скоро: узнай свой дар от первого лица</h2>
+      <p class="text-slate-500">Следующий модуль — 12 карточек архетипов.</p>
+    </section>
+
+    <section class="border-t border-slate-800 pt-10 mt-10">
+      <div class="text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">III · Калибровщик</div>
+      <h2 class="text-2xl font-semibold mb-2">Скоро: семь ситуаций — твой вектор</h2>
+      <p class="text-slate-500">Следующий модуль — 7 вопросов, результат подсвечивает точку на соте.</p>
+    </section>
   </main>
+
+  <footer class="border-t border-slate-800 mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-5 text-center">
+      <div class="text-amber-400 tracking-[0.4em] mb-2">Ա Բ Ս Օ</div>
+      <p class="text-slate-500 text-sm">Связь первичнее узла · дар первичнее статуса · служение первичнее власти</p>
+    </div>
+  </footer>
 </body>
 </html>
