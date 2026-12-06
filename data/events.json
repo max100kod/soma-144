@@ -1,0 +1,101 @@
+{
+  "schema": "events",
+  "version": "1.0.0",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "items": [
+    {
+      "event_id": "evt_001",
+      "event_type": "inbox_message",
+      "entity": {"type": "author", "id": "vk_123456", "name": "Алексей Петров"},
+      "timestamp": "2026-12-05T14:23:00Z",
+      "content": "Вопрос про различение дара и долга в контексте работы",
+      "linked_entities": [{"type": "ontocard", "id": "#ЭКОМ_ДАР_ВЫХОД_01"}],
+      "metadata": {"channel": "vk", "status": "new"}
+    },
+    {
+      "event_id": "evt_002",
+      "event_type": "ontocard_created",
+      "entity": {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01", "name": "Современный Египет"},
+      "timestamp": "2026-12-05T11:00:00Z",
+      "content": "Создана новая онтокарта на основе разбора",
+      "linked_entities": [],
+      "metadata": {"author": "system", "purity": "96.9%"}
+    },
+    {
+      "event_id": "evt_003",
+      "event_type": "task_completed",
+      "entity": {"type": "task", "id": "task_001", "name": "Ответить Марии"},
+      "timestamp": "2026-12-04T17:30:00Z",
+      "content": "Задача завершена, ответ отправлен",
+      "linked_entities": [{"type": "author", "id": "tg_789012", "name": "Мария Иванова"}],
+      "metadata": {"task_type": "respond", "duration_minutes": 15}
+    },
+    {
+      "event_id": "evt_004",
+      "event_type": "scan_completed",
+      "entity": {"type": "blogger", "id": "blog_001", "name": "Философский канал"},
+      "timestamp": "2026-12-04T10:15:00Z",
+      "content": "Сканирование завершено, выявлено 3 архонтных паттерна",
+      "linked_entities": [
+        {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_ИСХОД_01"},
+        {"type": "ontocard", "id": "#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01"}
+      ],
+      "metadata": {"posts_scanned": 47, "risks_found": 3}
+    },
+    {
+      "event_id": "evt_005",
+      "event_type": "insight_captured",
+      "entity": {"type": "insight", "id": "ins_001", "name": "Соборность как дар"},
+      "timestamp": "2026-12-03T19:45:00Z",
+      "content": "Захвачен инсайт через голосовой ввод",
+      "linked_entities": [{"type": "ontocard", "id": "#УНИВЕРС_КОД_СОБОРНОСТИ_01"}],
+      "metadata": {"input_method": "voice", "duration_seconds": 42}
+    },
+    {
+      "event_id": "evt_006",
+      "event_type": "ontocard_verified",
+      "entity": {"type": "ontocard", "id": "#ПРОТОКОЛ_ИЗВОД_01", "name": "Протокол Извод"},
+      "timestamp": "2026-12-03T15:20:00Z",
+      "content": "Онтокарта прошла модерацию и верификацию",
+      "linked_entities": [{"type": "moderator", "id": "mod_001", "name": "Левий-Иоанн"}],
+      "metadata": {"purity_before": "85%", "purity_after": "95%"}
+    },
+    {
+      "event_id": "evt_007",
+      "event_type": "inbox_message",
+      "entity": {"type": "author", "id": "email_olga@example.com", "name": "Ольга Кузнецова"},
+      "timestamp": "2026-12-04T09:15:00Z",
+      "content": "Сообщение об ошибке в тексте",
+      "linked_entities": [{"type": "ontocard", "id": "#УНИВЕРС_КОД_ПАУЗЫ_01"}],
+      "metadata": {"channel": "email", "status": "published"}
+    },
+    {
+      "event_id": "evt_008",
+      "event_type": "task_completed",
+      "entity": {"type": "task", "id": "task_002", "name": "Кристаллизовать инсайт про архонтные паттерны"},
+      "timestamp": "2026-12-02T14:00:00Z",
+      "content": "Инсайт превращён в онтокарту",
+      "linked_entities": [{"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01"}],
+      "metadata": {"task_type": "crystallize", "duration_minutes": 30}
+    },
+    {
+      "event_id": "evt_009",
+      "event_type": "inbox_message",
+      "entity": {"type": "author", "id": "tg_567890", "name": "Елена Волкова"},
+      "timestamp": "2026-12-03T16:40:00Z",
+      "content": "Предложение темы для разбора про ностальгию",
+      "linked_entities": [{"type": "ontocard", "id": "#НАПРАВЛЕНИЕ_РУССКИЙ_ИСХОД_01"}],
+      "metadata": {"channel": "telegram", "status": "new"}
+    },
+    {
+      "event_id": "evt_010",
+      "event_type": "ontocard_created",
+      "entity": {"type": "ontocard", "id": "#НАРРАТИВ_ГЛАГОЛЬНЫЙ_ПЕРЕВОД_01", "name": "Глагольный перевод"},
+      "timestamp": "2026-12-01T12:30:00Z",
+      "content": "Создана онтокарта протокола нарративного перевода",
+      "linked_entities": [],
+      "metadata": {"author": "system", "purity": "91%"}
+    }
+  ],
+  "honesty_note": "Демо-данные для проверки интерфейса. Реальные события поступают из других модулей (inbox, tasks, quick-capture) через API (не реализовано в статической версии)."
+}
