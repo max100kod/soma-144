@@ -1,0 +1,191 @@
+{
+  "name": "navigation",
+  "version": "1.0.0",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "description": "Единый реестр навигации системы. Единственное место регистрации страниц и подменю.",
+  "architecture": {
+    "level_1": "Сквозное меню: логотип системы + разделы. Рендерит nav.js.",
+    "level_2": "Блок страницы: лого страницы + меню страницы (БЭМ, как у Яндекса). Рендерит nav.js.",
+    "level_3": "Переключатели режимов холста. Живут в странице, описаны здесь для единообразия. rendered_by: page."
+  },
+  "rules": {
+    "registration": "Новая страница добавляется только здесь. HTML не содержит собственного меню.",
+    "status_live": "Рендерится в меню.",
+    "status_planned": "Не рендерится. Не заявляем несуществующее.",
+    "in_top_menu": "false — страница доступна по ссылке, но не занимает место в сквозном меню (например, редактор)."
+  },
+  "pages": [
+    {
+      "id": "sota",
+      "file": "index.html",
+      "title": "Сота Маамада",
+      "page_sub": "матрица 12×12",
+      "mark": "Ա",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 1,
+      "submenu": [
+        {"href": "index.html#sota", "text": "Анатомия", "anchor": "#sota"},
+        {"href": "index.html#mirror", "text": "Зеркало 144", "anchor": "#mirror"},
+        {"href": "index.html#call", "text": "Призыв", "anchor": "#call"},
+        {"href": "index.html#cal", "text": "Калибровщик", "anchor": "#cal"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "kartoteka",
+      "file": "registry.html",
+      "title": "Онтокартотека",
+      "page_sub": "ядро 472 карты",
+      "mark": "Ճ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 2,
+      "submenu": [
+        {"href": "registry.html?view=tree", "text": "Древо", "view": "tree"},
+        {"href": "registry.html?view=cards", "text": "Картотека", "view": "cards"},
+        {"href": "registry.html?view=table", "text": "Реестр", "view": "table"},
+        {"href": "registry.html?view=types", "text": "По типам", "view": "types"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "liniarium",
+      "file": "liniarium.html",
+      "title": "Линиарий",
+      "page_sub": "карта культурных кодов",
+      "mark": "Ճ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 3,
+      "submenu": [
+        {"href": "liniarium.html", "text": "Карта"},
+        {"href": "liniarium_editor.html", "text": "Редактор узлов"}
+      ],
+      "modes": [
+        {"id": "line", "text": "Линия", "rendered_by": "page"},
+        {"id": "gob", "text": "Гобелен", "rendered_by": "page"},
+        {"id": "mx", "text": "Матрица", "hint": "12×12", "rendered_by": "page"}
+      ]
+    },
+    {
+      "id": "liniarium_editor",
+      "file": "liniarium_editor.html",
+      "title": "Линиарий",
+      "page_sub": "редактор узлов",
+      "mark": "Ճ",
+      "status": "live",
+      "in_top_menu": false,
+      "order": 3.1,
+      "parent": "liniarium",
+      "submenu": [
+        {"href": "liniarium.html", "text": "Карта"},
+        {"href": "liniarium_editor.html", "text": "Редактор узлов"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "filter",
+      "file": "filter.html",
+      "title": "Архонт-фильтр",
+      "page_sub": "v3.7.1 · 6 слоёв",
+      "mark": "Ե",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 4,
+      "submenu": [
+        {"href": "filter.html?view=symbols", "text": "Символы", "view": "symbols"},
+        {"href": "filter.html?view=programs", "text": "Программы", "view": "programs"},
+        {"href": "filter.html?view=detectors", "text": "Детекторы", "view": "detectors"},
+        {"href": "filter.html?view=matrix", "text": "Матрица", "view": "matrix"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "exodus",
+      "file": "russian-exodus.html",
+      "title": "Русский исход",
+      "page_sub": "протокол руисх",
+      "mark": "Ս",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 5,
+      "submenu": [
+        {"href": "russian-exodus.html?view=timeline", "text": "Временная линия", "view": "timeline"},
+        {"href": "russian-exodus.html?view=cards", "text": "Карточки", "view": "cards"},
+        {"href": "russian-exodus.html?view=protocols", "text": "Протоколы выхода", "view": "protocols"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "capture",
+      "file": "quick-capture.html",
+      "title": "Быстрый захват",
+      "page_sub": "инсайты",
+      "mark": "Գ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 6,
+      "submenu": [],
+      "modes": []
+    },
+    {
+      "id": "inbox",
+      "file": "inbox.html",
+      "title": "Inbox",
+      "page_sub": "омниканальная лента",
+      "mark": "Ը",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 7,
+      "submenu": [],
+      "modes": []
+    },
+    {
+      "id": "timeline",
+      "file": "timeline.html",
+      "title": "Таймлайн",
+      "page_sub": "события сущностей",
+      "mark": "Դ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 8,
+      "submenu": [
+        {"href": "timeline.html?view=timeline", "text": "Таймлайн", "view": "timeline"},
+        {"href": "timeline.html?view=list", "text": "Список", "view": "list"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "tasks",
+      "file": "tasks.html",
+      "title": "Задачи",
+      "page_sub": "канбан",
+      "mark": "Կ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 9,
+      "submenu": [
+        {"href": "tasks.html?view=kanban", "text": "Канбан", "view": "kanban"},
+        {"href": "tasks.html?view=list", "text": "Список", "view": "list"}
+      ],
+      "modes": []
+    },
+    {
+      "id": "projects",
+      "file": "projects.html",
+      "title": "Проекты",
+      "page_sub": "15 проектов",
+      "mark": "Ղ",
+      "status": "live",
+      "in_top_menu": true,
+      "order": 10,
+      "submenu": [
+        {"href": "projects.html?view=cards", "text": "Карточки", "view": "cards"},
+        {"href": "projects.html?view=list", "text": "Список", "view": "list"}
+      ],
+      "modes": []
+    }
+  ],
+  "honesty_note": "Реестр описывает навигацию. Наличие записи status live означает, что файл существует в репозитории. Поля modes с rendered_by page описывают переключатели, которые страница рендерит самостоятельно."
+}
