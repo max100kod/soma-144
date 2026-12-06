@@ -1,0 +1,57 @@
+:root {
+  --ink: #0f172a;
+  --surf: #1e293b;
+  --surf2: #334155;
+  --gold: #fbbf24;
+  --goldhi: #fcd34d;
+  --verd: #14b8a6;
+  --verdhi: #2dd4bf;
+  --cream: #f8fafc;
+  --mut: #94a3b8;
+  --dim: #64748b;
+  --line: #475569;
+  --ember: #ef4444;
+  --emberhi: #f87171;
+  --violethi: #a78bfa;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--cream);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.onto-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--goldhi);
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  background: var(--surf);
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+}
