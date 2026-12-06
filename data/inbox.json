@@ -1,0 +1,99 @@
+{
+  "schema": "inbox",
+  "version": "1.0.0",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "items": [
+    {
+      "inbox_id": "msg_001",
+      "channel": "vk",
+      "author": {"name": "Алексей Петров", "id": "vk_123456", "philosopher_card": null},
+      "content": {
+        "text": "Прочитал ваш пост про соборность. У меня вопрос: как различить дар от долга в конкретной ситуации? Например, когда руководитель просит задержаться на работе.",
+        "timestamp": "2026-12-05T14:23:00Z"
+      },
+      "linked_entity": null,
+      "status": "new",
+      "moderation": {"archontic_risks": []},
+      "actions": ["respond", "crystallize", "link"]
+    },
+    {
+      "inbox_id": "msg_002",
+      "channel": "telegram",
+      "author": {"name": "Мария Иванова", "id": "tg_789012", "philosopher_card": "levi-ioann"},
+      "content": {
+        "text": "Спасибо за разбор про архонтные паттерны. Узнала себя в 'современном Египете' — зарплата-кредит-ипотека. Что делать?",
+        "timestamp": "2026-12-05T11:45:00Z"
+      },
+      "linked_entity": {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01"},
+      "status": "in_progress",
+      "moderation": {"archontic_risks": ["debt_economy"]},
+      "actions": ["respond", "crystallize"]
+    },
+    {
+      "inbox_id": "msg_003",
+      "channel": "max",
+      "author": {"name": "Дмитрий Сидоров", "id": "max_345678", "philosopher_card": null},
+      "content": {
+        "text": "Предлагаю сотрудничество. Веду канал про онтологию бизнеса. Хочу сделать совместный разбор кейса.",
+        "timestamp": "2026-12-04T18:30:00Z"
+      },
+      "linked_entity": null,
+      "status": "moderation",
+      "moderation": {"archontic_risks": ["elitist_knowledge_trap"]},
+      "actions": ["respond", "link"]
+    },
+    {
+      "inbox_id": "msg_004",
+      "channel": "email",
+      "author": {"name": "Ольга Кузнецова", "id": "email_olga@example.com", "philosopher_card": "dan-foma"},
+      "content": {
+        "text": "Нашла ошибку в вашем тексте про универсальные коды. В разделе 'Пауза' ссылка ведёт на несуществующую карту.",
+        "timestamp": "2026-12-04T09:15:00Z"
+      },
+      "linked_entity": {"type": "ontocard", "id": "#УНИВЕРС_КОД_ПАУЗЫ_01"},
+      "status": "published",
+      "moderation": {"archontic_risks": []},
+      "actions": []
+    },
+    {
+      "inbox_id": "msg_005",
+      "channel": "vk",
+      "author": {"name": "Иван Смирнов", "id": "vk_901234", "philosopher_card": null},
+      "content": {
+        "text": "Спам-сообщение про криптовалюту",
+        "timestamp": "2026-12-03T22:10:00Z"
+      },
+      "linked_entity": null,
+      "status": "archived",
+      "moderation": {"archontic_risks": ["simulacrum_trap"]},
+      "actions": []
+    },
+    {
+      "inbox_id": "msg_006",
+      "channel": "telegram",
+      "author": {"name": "Елена Волкова", "id": "tg_567890", "philosopher_card": "issahar-faddey"},
+      "content": {
+        "text": "Хочу предложить тему для разбора: как различить ностальгию от культурной памяти в контексте русского исхода?",
+        "timestamp": "2026-12-03T16:40:00Z"
+      },
+      "linked_entity": {"type": "ontocard", "id": "#НАПРАВЛЕНИЕ_РУССКИЙ_ИСХОД_01"},
+      "status": "new",
+      "moderation": {"archontic_risks": []},
+      "actions": ["respond", "crystallize", "link"]
+    },
+    {
+      "inbox_id": "msg_007",
+      "channel": "max",
+      "author": {"name": "Сергей Николаев", "id": "max_234567", "philosopher_card": "ruvim-petr"},
+      "content": {
+        "text": "Запустил проект по вашей методологии. Нужна обратная связь по первым результатам.",
+        "timestamp": "2026-12-02T13:20:00Z"
+      },
+      "linked_entity": {"type": "project", "id": "proj_001"},
+      "status": "in_progress",
+      "moderation": {"archontic_risks": []},
+      "actions": ["respond"]
+    }
+  ],
+  "honesty_note": "Демо-данные для проверки интерфейса. Реальные сообщения поступают через API (не реализовано в статической версии)."
+}
