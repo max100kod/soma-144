@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Линиарий · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .2s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .cat-red{border-left:4px solid #ef4444}
+  .cat-amber{border-left:4px solid #fbbf24}
+  .cat-teal{border-left:4px solid #14b8a6}
+  .cat-violet{border-left:4px solid #a78bfa}
+  .node-card{transition:all .2s}
+  .node-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+  .node-card.active{ring:2px solid #fbbf24;ring-offset:2px;ring-offset-slate-900}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+  <header class="space-y-2">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Карта бифуркаций</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Линиарий</h1>
+    <p id="subtitle" class="text-slate-400 text-sm">Загрузка узлов и связей…</p>
+  </header>
+
+  <!-- ФИЛЬТРЫ КАТЕГОРИЙ -->
+  <section id="filters" class="flex flex-wrap gap-2 fade"></section>
+
+  <!-- ПАНЕЛЬ ВИДОВ -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4">
+    <div class="flex flex-wrap gap-2 items-center">
+      <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Вид</span>
+      <button data-v="grid" class="vbtn text-xs px-3 py-1 rounded border transition">Сетка узлов</button>
+      <button data-v="list" class="vbtn text-xs px-3 py-1 rounded border transition">Список со связями</button>
+      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- ВЫВОД -->
+  <section id="out" class="fade"></section>
+
+  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Линиарий · данные: data/liniarium.json · состояние вида в URL и браузере
+</footer>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-3xl w-full max-h-[85vh] overflow-y-auto">
+    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
+      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+  </div>
+</div>
+
+<script>
+/* ============ СОСТОЯНИЕ ============ */
+var DATA = {categories: [], nodes: []};
+var VIEW = 'grid';
+var ACTIVE_CAT = 'all';
+var LS = 'soma144_liniarium';
+
+function el(id){ return document.getElementById(id); }
+function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function catColor(c){ return {cat_history:'red',cat_ontology:'amber',cat_practice:'teal',cat_projects:'violet'}[c]||'slate'; }
+function catName(id){ var c = DATA.categories.find(x=>x.id===id); return c ? c.name : id; }
+
+/* ============ ЗАГРУЗКА ============ */
+function load(){
+  fetch('data/liniarium.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      DATA = d;
+      restore();
+      el('honesty').textContent = d.honesty_note || '';
+      renderFilters();
+      bind();
+      apply();
+    })
+    .catch(function(e){
+      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
+        + '<div class="text-red-400 font-bold mb-2">Линиарий не загружен</div>'
+        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
+      el('subtitle').textContent = 'Ошибка загрузки';
+    });
+}
+
+/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW, cat:ACTIVE_CAT})); }catch(e){}
+}
+function restore(){
+  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
+  if(m) v = decodeURIComponent(m[1]);
+  try{
+    var s = localStorage.getItem(LS);
+    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; if(d.cat) ACTIVE_CAT=d.cat; }
+  }catch(e){}
+  if(['grid','list'].indexOf(v)===-1) v='grid';
+  VIEW = v;
+}
+
+/* ============ ФИЛЬТРЫ ============ */
+function renderFilters(){
+  var h = '<button onclick="setCat(\'all\')" class="cat-btn text-xs px-3 py-1.5 rounded border transition '+(ACTIVE_CAT==='all'?'bg-amber-400 text-slate-900 border-amber-400 font-semibold':'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400')+'">Все</button>';
+  for(var i=0;i<DATA.categories.length;i++){
+    var c = DATA.categories[i];
+    var col = catColor(c.id);
+    var active = (ACTIVE_CAT===c.id);
+    h += '<button onclick="setCat(\''+c.id+'\')" class="cat-btn text-xs px-3 py-1.5 rounded border transition '+(active?'bg-'+col+'-400 text-slate-900 border-'+col+'-400 font-semibold':'bg-slate-900 text-slate-400 border-slate-600 hover:text-'+col+'-400')+'">'+esc(c.name)+'</button>';
+  }
+  el('filters').innerHTML = h;
+  el('subtitle').innerHTML = '<b class="text-amber-400">'+DATA.nodes.length+'</b> узлов бифуркаций';
+}
+
+function setCat(id){
+  ACTIVE_CAT = id;
+  renderFilters();
+  apply();
+  save();
+}
+
+function apply(){
+  render();
+  markViewButtons();
+}
+
+/* ============ ВИДЫ ============ */
+function setView(v){
+  VIEW = v;
+  var url = window.location.pathname + '?view=' + v;
+  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
+  markViewButtons(); render(); save();
+  window.dispatchEvent(new Event('navrefresh'));
+}
+
+function markViewButtons(){
+  var b = document.querySelectorAll('.vbtn'), i, on;
+  for(i=0;i<b.length;i++){
+    on = b[i].textContent.toLowerCase().indexOf(VIEW==='grid'?'сетка':'список')!==-1;
+    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
+      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
+          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
+  }
+}
+
+function resetFilters(){ setCat('all'); setView('grid'); }
+
+/* ============ СЕТКА ============ */
+function renderGrid(){
+  var nodes = ACTIVE_CAT==='all' ? DATA.nodes : DATA.nodes.filter(n=>n.category===ACTIVE_CAT);
+  if(!nodes.length) return empty();
+  var h = '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">';
+  for(var i=0;i<nodes.length;i++){
+    var n = nodes[i];
+    var col = catColor(n.category);
+    h += '<div onclick="openNode(\''+n.id+'\')" class="node-card cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-'+col+'-400 rounded-xl p-4 cat-'+col+' space-y-3">'
+      +  '<div class="flex items-start justify-between gap-2">'
+      +  '<div class="flex-1 min-w-0">'
+      +  '<div class="text-[10px] uppercase tracking-wider text-'+col+'-400 mb-1">'+catName(n.category)+'</div>'
+      +  '<div class="font-bold text-amber-400 text-sm leading-snug">'+esc(n.name)+'</div>'
+      +  '</div></div>'
+      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc(n.description.substring(0,140))+(n.description.length>140?'…':'')+'</div>'
+      +  '<div class="flex flex-wrap gap-1 pt-2 border-t border-slate-700">'
+      +  '<span class="text-[10px] text-slate-500">'+n.linked_ontocards.length+' карт</span>'
+      +  '<span class="text-[10px] text-slate-700">·</span>'
+      +  '<span class="text-[10px] text-slate-500">'+n.linked_projects.length+' проектов</span>'
+      +  '</div></div>';
+  }
+  return h+'</div>';
+}
+
+/* ============ СПИСОК ============ */
+function renderList(){
+  var nodes = ACTIVE_CAT==='all' ? DATA.nodes : DATA.nodes.filter(n=>n.category===ACTIVE_CAT);
+  if(!nodes.length) return empty();
+  var h = '<div class="space-y-4">';
+  for(var i=0;i<nodes.length;i++){
+    var n = nodes[i];
+    var col = catColor(n.category);
+    h += '<div onclick="openNode(\''+n.id+'\')" class="node-card cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-'+col+'-400 rounded-xl p-4 cat-'+col+' flex flex-col md:flex-row md:items-start gap-4">'
+      +  '<div class="flex-1">'
+      +  '<div class="text-[10px] uppercase tracking-wider text-'+col+'-400 mb-1">'+catName(n.category)+'</div>'
+      +  '<div class="font-bold text-amber-400 text-lg mb-2">'+esc(n.name)+'</div>'
+      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(n.description)+'</div>'
+      +  '</div>'
+      +  '<div class="md:w-1/3 space-y-3 shrink-0">'
+      +  (n.linked_ontocards.length>0 ? '<div><div class="text-[10px] uppercase tracking-wider text-amber-400 mb-1">Онтокарты</div><div class="flex flex-wrap gap-1">'+n.linked_ontocards.map(x=>'<span class="text-[10px] px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(x)+'</span>').join('')+'</div></div>' : '')
+      +  (n.linked_projects.length>0 ? '<div><div class="text-[10px] uppercase tracking-wider text-violet-400 mb-1">Проекты</div><div class="flex flex-wrap gap-1">'+n.linked_projects.map(x=>'<span class="text-[10px] px-2 py-0.5 bg-violet-500/20 border border-violet-500/40 rounded text-violet-400">'+esc(x)+'</span>').join('')+'</div></div>' : '')
+      +  '</div></div>';
+  }
+  return h+'</div>';
+}
+
+function empty(){
+  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет узлов по выбранным фильтрам</div>';
+}
+
+function render(){
+  var map = {grid:renderGrid, list:renderList};
+  el('out').innerHTML = (map[VIEW]||renderGrid)();
+}
+
+/* ============ МОДАЛКА ============ */
+function openNode(id){
+  var n = DATA.nodes.find(function(x){ return x.id===id; });
+  if(!n) return;
+  el('mTitle').textContent = n.name;
+  var col = catColor(n.category);
+  
+  var cards = '', projs = '';
+  if(n.linked_ontocards.length>0){
+    cards = '<div class="flex flex-wrap gap-2">';
+    for(var i=0;i<n.linked_ontocards.length;i++){ cards += '<span class="text-xs px-2 py-1 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(n.linked_ontocards[i])+'</span>'; }
+    cards += '</div>';
+  }
+  if(n.linked_projects.length>0){
+    projs = '<div class="flex flex-wrap gap-2">';
+    for(var j=0;j<n.linked_projects.length;j++){ projs += '<span class="text-xs px-2 py-1 bg-violet-500/20 border border-violet-500/40 rounded text-violet-400">'+esc(n.linked_projects[j])+'</span>'; }
+    projs += '</div>';
+  }
+  
+  el('mBody').innerHTML =
+      '<div class="text-[10px] uppercase tracking-wider text-'+col+'-400 mb-2">'+catName(n.category)+'</div>'
+    + '<div class="text-sm text-slate-300 leading-relaxed mb-4">'+esc(n.description)+'</div>'
+    + (cards ? '<div><div class="text-[10px] uppercase tracking-wider text-amber-400 mb-2">Связанные онтокарты</div>'+cards+'</div>' : '')
+    + (projs ? '<div><div class="text-[10px] uppercase tracking-wider text-violet-400 mb-2">Связанные проекты</div>'+projs+'</div>' : '');
+  showModal();
+}
+
+function showModal(){ el('modal').classList.remove('hidden'); el('modal').classList.add('flex'); }
+function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
+
+/* ============ СОБЫТИЯ ============ */
+function bind(){
+  var b=document.querySelectorAll('.vbtn'), i;
+  for(i=0;i<b.length;i++){
+    b[i].addEventListener('click', function(){ setView(this.textContent.toLowerCase().indexOf('сетка')!==-1?'grid':'list'); });
+  }
+  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+}
+
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
