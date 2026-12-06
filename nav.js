@@ -26,7 +26,7 @@ var PAGES = [
     id: "capture", file: "quick-capture.html", title: "Быстрый захват", status: "live",
     sub: []
   },
-  { id: "inbox",    file: "inbox.html",    title: "Inbox",    status: "planned", sub: [] },
+  { id: "inbox",    file: "inbox.html",    title: "Inbox",    status: "live", sub: [] },
   { id: "timeline", file: "timeline.html", title: "Таймлайн", status: "planned", sub: [] },
   { id: "tasks",    file: "tasks.html",    title: "Задачи",   status: "planned", sub: [] }
 ];
