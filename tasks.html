@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задачи · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .2s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .pri-critical{background:#ef4444;color:#fff}
+  .pri-high{background:#f97316;color:#fff}
+  .pri-medium{background:#fbbf24;color:#0f172a}
+  .pri-low{background:#64748b;color:#fff}
+  .st-pending{border-left:4px solid #fbbf24}
+  .st-in_progress{border-left:4px solid #14b8a6}
+  .st-done{border-left:4px solid #22c55e}
+  .st-cancelled{border-left:4px solid #64748b;opacity:0.6}
+  .tt-respond{color:#4c75a3}
+  .tt-crystallize{color:#fbbf24}
+  .tt-verify{color:#22c55e}
+  .tt-scan_blogger{color:#a78bfa}
+  .tt-publish{color:#14b8a6}
+  .tt-collaborate{color:#f97316}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+  <header class="space-y-2">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Онтологический планировщик</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Задачи</h1>
+    <p id="subtitle" class="text-slate-400 text-sm">Загрузка задач…</p>
+  </header>
+
+  <!-- СТАТИСТИКА -->
+  <section id="stats" class="grid grid-cols-2 md:grid-cols-6 gap-3 fade"></section>
+
+  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
+    <div class="grid md:grid-cols-[1fr_170px_150px_150px] gap-3">
+      <input id="q" type="text" placeholder="Поиск по названию, описанию, сущности…"
+        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fType" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все типы</option>
+        <option value="respond">Ответить</option>
+        <option value="verify">Верифицировать</option>
+        <option value="scan_blogger">Сканировать</option>
+        <option value="crystallize">Кристаллизовать</option>
+        <option value="publish">Опубликовать</option>
+        <option value="collaborate">Сотрудничество</option>
+      </select>
+      <select id="fPriority" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Любой приоритет</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="fStatus" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все статусы</option>
+        <option value="pending">Ожидают</option>
+        <option value="in_progress">В работе</option>
+        <option value="done">Завершены</option>
+        <option value="cancelled">Отменены</option>
+      </select>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="setView('kanban')" class="vbtn text-xs px-3 py-1 rounded border transition">Канбан</button>
+      <button onclick="setView('list')" class="vbtn text-xs px-3 py-1 rounded border transition">Список</button>
+      <button onclick="toggleOverdue()" id="overdueBtn" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-red-400 transition">Только просроченные</button>
+      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- ВЫВОД -->
+  <section id="out" class="fade"></section>
+
+  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Задачи · данные: data/tasks.json · состояние вида и фильтров в localStorage
+</footer>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
+    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
+      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+  </div>
+</div>
+
+<script>
+/* ============ СОСТОЯНИЕ ============ */
+var ALL = [];
+var SHOWN = [];
+var VIEW = 'kanban';
+var ONLY_OVERDUE = false;
+var LS = 'soma144_tasks';
+
+function el(id){ return document.getElementById(id); }
+function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function fmtDate(iso){
+  if(!iso) return '—';
+  var d = new Date(iso);
+  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+}
+function fmtDateShort(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('ru-RU');
+}
+function typeName(t){
+  return {respond:'Ответить',verify:'Верифицировать',scan_blogger:'Сканировать',crystallize:'Кристаллизовать',publish:'Опубликовать',collaborate:'Сотрудничество'}[t]||t;
+}
+function statusName(s){
+  return {pending:'Ожидает',in_progress:'В работе',done:'Завершена',cancelled:'Отменена'}[s]||s;
+}
+function priorityLabel(p){
+  return {critical:'CRIT',high:'HIGH',medium:'MED',low:'LOW'}[p]||p;
+}
+function isOverdue(t){
+  if(!t.due_date || t.status==='done' || t.status==='cancelled') return false;
+  return new Date(t.due_date) < new Date();
+}
+
+/* ============ ЗАГРУЗКА ============ */
+function load(){
+  fetch('data/tasks.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      ALL = d.items || [];
+      restore();
+      el('honesty').textContent = d.honesty_note || '';
+      bind();
+      apply();
+    })
+    .catch(function(e){
+      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
+        + '<div class="text-red-400 font-bold mb-2">Задачи не загружены</div>'
+        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
+      el('subtitle').textContent = 'Ошибка загрузки';
+    });
+}
+
+/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW, overdue:ONLY_OVERDUE})); }catch(e){}
+}
+function restore(){
+  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
+  if(m) v = decodeURIComponent(m[1]);
+  try{
+    var s = localStorage.getItem(LS);
+    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; if(typeof d.overdue==='boolean') ONLY_OVERDUE=d.overdue; }
+  }catch(e){}
+  if(['kanban','list'].indexOf(v)===-1) v='kanban';
+  VIEW = v;
+}
+
+/* ============ ФИЛЬТРЫ ============ */
+function apply(){
+  var q = el('q').value.toLowerCase().trim();
+  var t = el('fType').value;
+  var p = el('fPriority').value;
+  var s = el('fStatus').value;
+  SHOWN = ALL.filter(function(task){
+    if(t && task.task_type!==t) return false;
+    if(p && task.priority!==p) return false;
+    if(s && task.status!==s) return false;
+    if(ONLY_OVERDUE && !isOverdue(task)) return false;
+    if(q){
+      var hay = (task.title + ' ' + task.description + ' ' + (task.entity?task.entity.name:'')).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  SHOWN.sort(function(a,b){
+    var po = {critical:0,high:1,medium:2,low:3};
+    var so = {in_progress:0,pending:1,done:2,cancelled:3};
+    if(so[a.status]!==so[b.status]) return so[a.status]-so[b.status];
+    if(po[a.priority]!==po[b.priority]) return po[a.priority]-po[b.priority];
+    return new Date(b.created_at) - new Date(a.created_at);
+  });
+  renderStats();
+  render();
+  markViewButtons();
+  markOverdueBtn();
+  save();
+}
+
+function renderStats(){
+  var c = {pending:0,in_progress:0,done:0,cancelled:0,overdue:0,critical:0};
+  for(var i=0;i<ALL.length;i++){
+    c[ALL[i].status] = (c[ALL[i].status]||0)+1;
+    if(isOverdue(ALL[i])) c.overdue++;
+    if(ALL[i].priority==='critical') c.critical++;
+  }
+  var h = '';
+  h += statCard('Всего', ALL.length, 'text-slate-300');
+  h += statCard('Ожидают', c.pending, 'text-amber-400');
+  h += statCard('В работе', c.in_progress, 'text-teal-400');
+  h += statCard('Завершены', c.done, 'text-green-400');
+  h += statCard('Просрочены', c.overdue, 'text-red-400');
+  h += statCard('Critical', c.critical, 'text-red-500');
+  el('stats').innerHTML = h;
+  el('subtitle').innerHTML = 'Показано <b class="text-teal-400">'+SHOWN.length+'</b> из <b class="text-slate-300">'+ALL.length+'</b>';
+}
+
+function statCard(label, count, cls){
+  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
+       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
+       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+}
+
+function setView(v){
+  VIEW = v;
+  var url = window.location.pathname + '?view=' + v;
+  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
+  markViewButtons(); render(); save();
+  window.dispatchEvent(new Event('navrefresh'));
+}
+function toggleOverdue(){
+  ONLY_OVERDUE = !ONLY_OVERDUE;
+  apply();
+}
+function markViewButtons(){
+  var b = document.querySelectorAll('.vbtn'), i, on;
+  for(i=0;i<b.length;i++){
+    on = b[i].textContent.toLowerCase()===VIEW;
+    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
+      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
+          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
+  }
+}
+function markOverdueBtn(){
+  var b = el('overdueBtn');
+  b.className = 'text-xs px-3 py-1 rounded border transition ' +
+    (ONLY_OVERDUE ? 'bg-red-500 text-white border-red-500'
+                  : 'border-slate-600 text-slate-400 hover:text-red-400');
+}
+function resetFilters(){
+  el('q').value=''; el('fType').value=''; el('fPriority').value=''; el('fStatus').value='';
+  ONLY_OVERDUE=false;
+  apply();
+}
+
+/* ============ КАРТОЧКА ЗАДАЧИ ============ */
+function taskCard(task, idx, compact){
+  var od = isOverdue(task);
+  var h = '<div onclick="openTask('+idx+')" class="bg-slate-800/60 border border-slate-700 rounded-lg p-3 hover:border-amber-400 transition cursor-pointer st-'+task.status+' space-y-2">'
+       +  '<div class="flex items-start justify-between gap-2">'
+       +  '<div class="flex-1 min-w-0">'
+       +  '<div class="flex items-center gap-2 flex-wrap mb-1">'
+       +  '<span class="pri-'+task.priority+' text-[10px] px-1.5 py-0.5 rounded font-bold">'+priorityLabel(task.priority)+'</span>'
+       +  '<span class="tt-'+task.task_type+' text-[10px] uppercase tracking-wider font-medium">'+typeName(task.task_type)+'</span>'
+       +  (od?'<span class="text-[10px] px-1.5 py-0.5 bg-red-500/20 border border-red-500/40 rounded text-red-400">просрочена</span>':'')
+       +  '</div>'
+       +  '<div class="text-sm font-medium text-amber-400 leading-snug">'+esc(task.title)+'</div>'
+       +  '</div></div>';
+  
+  if(!compact){
+    h += '<div class="text-xs text-slate-400 leading-relaxed">'+esc((task.description||'').substring(0,120))+(task.description&&task.description.length>120?'…':'')+'</div>';
+    if(task.entity){
+      h += '<div class="text-[10px] text-slate-500">Сущность: <span class="text-teal-400">'+esc(task.entity.name)+'</span></div>';
+    }
+    if(task.due_date){
+      h += '<div class="text-[10px] '+(od?'text-red-400 font-medium':'text-slate-500')+'">Срок: '+fmtDateShort(task.due_date)+'</div>';
+    }
+  }
+  
+  h += '</div>';
+  return h;
+}
+
+/* ============ КАНБАН ============ */
+function renderKanban(){
+  if(!SHOWN.length) return empty();
+  var cols = [
+    {k:'pending', n:'Ожидают', c:'border-amber-400'},
+    {k:'in_progress', n:'В работе', c:'border-teal-400'},
+    {k:'done', n:'Завершены', c:'border-green-400'},
+    {k:'cancelled', n:'Отменены', c:'border-slate-600'}
+  ];
+  var h = '<div class="grid md:grid-cols-4 gap-4">', i, j, col, tasks;
+  for(i=0;i<cols.length;i++){
+    col = cols[i];
+    tasks = SHOWN.filter(function(t){ return t.status===col.k; });
+    h += '<div class="bg-slate-900/40 border border-slate-700 rounded-xl overflow-hidden">'
+      +  '<div class="px-3 py-2 border-b-2 '+col.c+' bg-slate-800/60 flex justify-between items-center">'
+      +  '<span class="font-bold text-sm text-slate-200">'+col.n+'</span>'
+      +  '<span class="text-xs text-slate-500">'+tasks.length+'</span></div>'
+      +  '<div class="p-2 space-y-2 min-h-[200px]">';
+    if(!tasks.length){
+      h += '<div class="text-center py-8 text-slate-600 text-xs">Пусто</div>';
+    } else {
+      for(j=0;j<tasks.length;j++){
+        var idx = ALL.indexOf(tasks[j]);
+        h += taskCard(tasks[j], idx, true);
+      }
+    }
+    h += '</div></div>';
+  }
+  return h+'</div>';
+}
+
+/* ============ СПИСОК ============ */
+function renderList(){
+  if(!SHOWN.length) return empty();
+  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
+     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
+     + '<tr><th class="text-left px-3 py-2">Приоритет</th><th class="text-left px-3 py-2">Тип</th>'
+     + '<th class="text-left px-3 py-2">Название</th><th class="text-left px-3 py-2">Сущность</th>'
+     + '<th class="text-left px-3 py-2">Статус</th><th class="text-left px-3 py-2">Срок</th></tr></thead><tbody>', i, t, od;
+  for(i=0;i<SHOWN.length;i++){
+    t = SHOWN[i];
+    od = isOverdue(t);
+    h += '<tr onclick="openTask('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer st-'+t.status+'">'
+      +  '<td class="px-3 py-2"><span class="pri-'+t.priority+' text-[10px] px-1.5 py-0.5 rounded font-bold">'+priorityLabel(t.priority)+'</span></td>'
+      +  '<td class="px-3 py-2 tt-'+t.task_type+' text-xs font-medium">'+typeName(t.task_type)+'</td>'
+      +  '<td class="px-3 py-2 text-amber-400 text-xs">'+esc(t.title)+'</td>'
+      +  '<td class="px-3 py-2 text-teal-400 text-xs">'+esc(t.entity?t.entity.name:'—')+'</td>'
+      +  '<td class="px-3 py-2 text-xs text-slate-300">'+statusName(t.status)+'</td>'
+      +  '<td class="px-3 py-2 text-xs '+(od?'text-red-400 font-medium':'text-slate-500')+'">'+fmtDateShort(t.due_date)+'</td></tr>';
+  }
+  return h+'</tbody></table></div>';
+}
+
+function empty(){
+  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет задач по выбранным фильтрам</div>';
+}
+
+function render(){
+  var map = {kanban:renderKanban, list:renderList};
+  el('out').innerHTML = (map[VIEW]||renderKanban)();
+}
+
+/* ============ МОДАЛКА ============ */
+function openTask(i){
+  var t = SHOWN[i]; if(!t) return;
+  el('mTitle').textContent = t.title;
+  function row(label, val, cls){
+    if(val===undefined || val===null || val==='') return '';
+    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
+         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+  }
+  var linked = '';
+  if(t.linked_entities && t.linked_entities.length>0){
+    linked = '<div class="flex flex-wrap gap-2">';
+    for(var j=0;j<t.linked_entities.length;j++){
+      var le = t.linked_entities[j];
+      linked += '<span class="text-xs px-3 py-1 bg-slate-700 rounded text-teal-400">'+esc(le.type)+': '+esc(le.id)+'</span>';
+    }
+    linked += '</div>';
+  }
+  
+  var actions = '';
+  if(t.status==='pending' || t.status==='in_progress'){
+    actions = '<div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700">'
+           +  '<button onclick="changeStatus('+i+',\'in_progress\')" class="px-3 py-1.5 bg-teal-500/20 border border-teal-500/40 rounded text-xs text-teal-300 hover:bg-teal-500/30">Взять в работу</button>'
+           +  '<button onclick="changeStatus('+i+',\'done\')" class="px-3 py-1.5 bg-green-500/20 border border-green-500/40 rounded text-xs text-green-300 hover:bg-green-500/30">Завершить</button>'
+           +  '<button onclick="changeStatus('+i+',\'cancelled\')" class="px-3 py-1.5 bg-slate-700 border border-slate-600 rounded text-xs text-slate-400 hover:bg-slate-600">Отменить</button>'
+           +  '</div>';
+  }
+  
+  el('mBody').innerHTML =
+      '<div class="flex flex-wrap gap-2 mb-2">'
+    + '<span class="pri-'+t.priority+' text-xs px-2 py-0.5 rounded font-bold">'+priorityLabel(t.priority)+'</span>'
+    + '<span class="tt-'+t.task_type+' text-xs uppercase tracking-wider font-medium">'+typeName(t.task_type)+'</span>'
+    + '<span class="text-xs px-2 py-0.5 rounded bg-slate-700 text-slate-300">'+statusName(t.status)+'</span>'
+    + (isOverdue(t)?'<span class="text-xs px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-400">Просрочена</span>':'')
+    + '</div>'
+    + row('ID', '<span class="font-mono text-xs">'+esc(t.task_id)+'</span>')
+    + row('Описание', esc(t.description))
+    + '<div class="grid grid-cols-2 gap-4">'
+    + row('Создана', fmtDate(t.created_at))
+    + row('Срок', fmtDate(t.due_date), isOverdue(t)?'text-red-400 font-medium':'')
+    + '</div>'
+    + (t.entity ? row('Сущность', '<span class="text-amber-400">'+esc(t.entity.name)+'</span> <span class="text-xs text-slate-500">('+esc(t.entity.type)+')</span>') : '')
+    + (linked ? row('Связанные сущности', linked) : '')
+    + (t.assigned_to ? row('Назначена', esc(t.assigned_to)) : '')
+    + (t.metadata && t.metadata.auto_created ? '<div class="text-[10px] text-slate-500 italic">Создана автоматически из события '+esc(t.metadata.source_event_id||'')+'</div>' : '')
+    + actions;
+  el('modal').classList.remove('hidden');
+  el('modal').classList.add('flex');
+}
+function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
+
+function changeStatus(i, newStatus){
+  var t = SHOWN[i]; if(!t) return;
+  var realIdx = ALL.indexOf(t);
+  ALL[realIdx].status = newStatus;
+  closeModal();
+  apply();
+}
+
+/* ============ СОБЫТИЯ ============ */
+function bind(){
+  el('q').addEventListener('input', apply);
+  el('fType').addEventListener('change', apply);
+  el('fPriority').addEventListener('change', apply);
+  el('fStatus').addEventListener('change', apply);
+  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+}
+
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
