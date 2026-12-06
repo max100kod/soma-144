@@ -896,7 +896,7 @@ function renderNodes(){var box=$('#nlist'),vs=visible();box.innerHTML='';
   vs.forEach(function(n){var a=analyze(n);
   var b=el2('button','nrow'+(SEL===n.id?' on':''));b.type='button';
   b.innerHTML='<span class="ny">'+esc(n.year)+'</span><span class="nt">'+esc(n.title)+'</span><span class="nr '+a.risk+'">'+a.score+'</span>';
-  b.title=(SCOPE==='all'&&(REGIONS[n._r]?REGIONS[n._r].name:'')+' · ':'')+soulName(n.tribe,n.apos)+' · глубина '+(n.depth||1)+'/4';
+  b.title=(SCOPE==='all'?((REGIONS[n._r]?REGIONS[n._r].name:'')+' · '):'')+soulName(n.tribe,n.apos)+' · глубина '+(n.depth||1)+'/4';
   b.addEventListener('click',function(){if(SCOPE==='all'&&n._r!==REGION){REGION=n._r;pUI();}SEL=n.id;render();openNode(n.id)});
   box.appendChild(b)})}
 function syncHeader(){
