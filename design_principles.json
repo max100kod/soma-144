@@ -1,0 +1,183 @@
+{
+  "name": "Принципы построения интерфейсов Соборного Тела",
+  "version": "1.0.0",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "purpose": "Единый источник истины для ИИ при создании новых страниц и компонентов",
+  "principles": [
+    {
+      "id": "P-001",
+      "name": "Единая навигация через nav.js",
+      "category": "архитектура",
+      "rule": "Меню не встраивается в HTML страниц, а генерируется через nav.js. Изменение меню в одном файле обновляет все страницы.",
+      "rationale": "Предотвращает дублирование и рассинхронизацию меню между страницами.",
+      "applied_in": ["index.html", "registry.html"],
+      "anti_pattern": "Встраивание <nav> в каждую страницу"
+    },
+    {
+      "id": "P-002",
+      "name": "Tailwind CSS v4 через CDN",
+      "category": "стили",
+      "rule": "Использовать <script src='https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'></script>. Не устанавливать Tailwind локально.",
+      "rationale": "GitHub Pages — статический хостинг, локальная сборка невозможна. CDN обеспечивает актуальную версию без зависимостей.",
+      "applied_in": ["index.html", "registry.html"]
+    },
+    {
+      "id": "P-003",
+      "name": "Vanilla JS без фреймворков",
+      "category": "логика",
+      "rule": "Использовать чистый JavaScript (ES5-совместимый). Не использовать Alpine.js, React, Vue.",
+      "rationale": "Alpine.js вызывает проблемы со scope и вложенными условиями. Vanilla JS надёжнее для статических страниц.",
+      "applied_in": ["index.html", "registry.html"],
+      "anti_pattern": "Alpine.js x-data, x-show, x-if"
+    },
+    {
+      "id": "P-004",
+      "name": "Данные в JSON отдельно от HTML",
+      "category": "архитектура",
+      "rule": "Все данные хранить в JSON-файлах в папке data/. HTML загружает их через fetch().",
+      "rationale": "Добавление новых карт не требует правки HTML. Разделение данных и представления.",
+      "applied_in": ["registry.html → data/catalog.json"],
+      "target_structure": {
+        "data/mediators.json": "12 медиаторов",
+        "data/tribes.json": "12 колен",
+        "data/apostles.json": "12 апостолов",
+        "data/full-types.json": "144 типа",
+        "data/scenarios.json": "вопросы калибровщика",
+        "data/catalog.json": "онтокарты"
+      }
+    },
+    {
+      "id": "P-005",
+      "name": "Тёмная тема с фиксированной палитрой",
+      "category": "дизайн",
+      "rule": "Использовать CSS-переменные: --ink (#0f172a), --surf (#1e293b), --gold (#fbbf24), --verd (#14b8a6), --cream (#f8fafc).",
+      "rationale": "Единообразие визуального языка. Лёгкость изменения палитры через CSS-переменные.",
+      "palette": {
+        "ink": "#0f172a",
+        "surf": "#1e293b",
+        "surf2": "#334155",
+        "gold": "#fbbf24",
+        "goldhi": "#fcd34d",
+        "verd": "#14b8a6",
+        "verdhi": "#2dd4bf",
+        "cream": "#f8fafc",
+        "mut": "#94a3b8",
+        "dim": "#64748b",
+        "line": "#475569"
+      }
+    },
+    {
+      "id": "P-006",
+      "name": "Адаптивность mobile-first",
+      "category": "дизайн",
+      "rule": "Начинать с mobile-версии, добавлять брейкпоинты: sm (640px), md (768px), lg (1024px), xl (1280px).",
+      "rationale": "Большинство пользователей заходят с мобильных. Mobile-first обеспечивает корректное отображение на всех устройствах.",
+      "tailwind_classes": ["grid-cols-1", "sm:grid-cols-2", "md:grid-cols-3", "lg:grid-cols-4"]
+    },
+    {
+      "id": "P-007",
+      "name": "Честность по данным",
+      "category": "этика",
+      "rule": "Помечать заявки (purity: '95%') отдельно от замеров (purity_measured: 95.0). Использовать honesty_note для оговорок.",
+      "rationale": "Предотвращает симуляцию целостности. Пользователь видит, что подтверждено, а что заявлено.",
+      "applied_in": ["catalog.json", "онтологическое_ядро_v2.70.json"]
+    },
+    {
+      "id": "P-008",
+      "name": "Версионирование файлов",
+      "category": "архитектура",
+      "rule": "Каждый файл имеет поля: name, version, timestamp. Версия меняется только при содержательных изменениях.",
+      "rationale": "Отслеживание истории изменений. Предотвращает путаницу между версиями.",
+      "example": {
+        "name": "catalog",
+        "version": "1.0.0",
+        "timestamp": "2026-12-06T00:00:00Z"
+      }
+    },
+    {
+      "id": "P-009",
+      "name": "GitHub Pages как хостинг",
+      "category": "инфраструктура",
+      "rule": "Все файлы в корне репозитория или в папке docs/. GitHub Pages автоматически деплоит статические файлы.",
+      "rationale": "Бесплатный хостинг для статических сайтов. Интеграция с Git для версионирования.",
+      "url_pattern": "https://<логин>.github.io/<репозиторий>/"
+    },
+    {
+      "id": "P-010",
+      "name": "Декларативные интерфейсы",
+      "category": "архитектура",
+      "rule": "Интерфейсы читают JSON-реестры, не хранят состояние. Состояние хранится в localStorage или JSON-файлах.",
+      "rationale": "Упрощает синхронизацию между страницами. Предотвращает потерю данных при перезагрузке.",
+      "applied_in": ["registry.html", "index.html (localStorage для ячейки)"]
+    },
+    {
+      "id": "P-011",
+      "name": "SVG через строки",
+      "category": "логика",
+      "rule": "Генерировать SVG через innerHTML, не использовать D3.js или Snap.svg.",
+      "rationale": "Минимальные зависимости. Полный контроль над рендерингом.",
+      "applied_in": ["index.html (сота)"]
+    },
+    {
+      "id": "P-012",
+      "name": "Фиксация работы над ошибками",
+      "category": "процесс",
+      "rule": "Каждая ошибка фиксируется как finding с полями: id, severity, file, finding, status. Решения документируются.",
+      "rationale": "Предотвращает повторение ошибок. Создаёт базу знаний для ИИ.",
+      "example": {
+        "id": "f_01",
+        "severity": "critical",
+        "file": "ядро",
+        "finding": "отсутствует корневое поле ontocards_integrated",
+        "status": "resolved"
+      }
+    }
+  ],
+  "file_structure": {
+    "root": [
+      "index.html",
+      "registry.html",
+      "nav.js",
+      "core-ui.css",
+      "design_principles.json",
+      "README.md"
+    ],
+    "data/": [
+      "catalog.json",
+      "mediators.json",
+      "tribes.json",
+      "apostles.json",
+      "full-types.json",
+      "scenarios.json"
+    ]
+  },
+  "naming_conventions": {
+    "files": "snake_case.json",
+    "variables": "camelCase",
+    "css_classes": "Tailwind utility classes",
+    "ids": "kebab-case"
+  },
+  "validation_rules": {
+    "json": "Валидный JSON, пробелы в ключах запрещены (auto_trim)",
+    "armenian_symbols": "Только из symbol_registry (Ա Բ Գ Դ Ե Ճ Ս Օ Ը)",
+    "prohibited_symbols": ["Ն"],
+    "purity_format": "Строка с '%' (например, '95.0%')"
+  },
+  "for_ai_agents": {
+    "instruction": "При создании новых страниц применять все 12 принципов. Проверять соответствие через этот файл.",
+    "checklist": [
+      "Меню через nav.js?",
+      "Tailwind через CDN?",
+      "Vanilla JS без фреймворков?",
+      "Данные в JSON?",
+      "Тёмная тема с палитрой?",
+      "Mobile-first адаптивность?",
+      "Честность по данным (заявки vs замеры)?",
+      "Версионирование файлов?",
+      "GitHub Pages совместимость?",
+      "Декларативные интерфейсы?",
+      "SVG через строки?",
+      "Ошибки зафиксированы как findings?"
+    ]
+  }
+}
