@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .2s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .channel-vk{background:#4c75a3}
+  .channel-telegram{background:#0088cc}
+  .channel-max{background:#10b981}
+  .channel-email{background:#64748b}
+  .status-new{color:#fbbf24}
+  .status-in_progress{color:#14b8a6}
+  .status-moderation{color:#a78bfa}
+  .status-published{color:#22c55e}
+  .status-archived{color:#64748b}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+  <header class="space-y-2">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Омниканальная лента</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Inbox</h1>
+    <p id="subtitle" class="text-slate-400 text-sm">Загрузка сообщений…</p>
+  </header>
+
+  <!-- СТАТИСТИКА -->
+  <section id="stats" class="grid grid-cols-2 md:grid-cols-5 gap-3 fade"></section>
+
+  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
+    <div class="grid md:grid-cols-[1fr_150px_150px] gap-3">
+      <input id="q" type="text" placeholder="Поиск по тексту, автору, ID…"
+        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fChannel" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все каналы</option>
+        <option value="vk">ВКонтакте</option>
+        <option value="telegram">Telegram</option>
+        <option value="max">Max</option>
+        <option value="email">Email</option>
+      </select>
+      <select id="fStatus" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все статусы</option>
+        <option value="new">Новые</option>
+        <option value="in_progress">В работе</option>
+        <option value="moderation">На модерации</option>
+        <option value="published">Опубликовано</option>
+        <option value="archived">Архив</option>
+      </select>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="sortBy('date')" class="sort-btn text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-amber-400 transition">По дате ↓</button>
+      <button onclick="sortBy('channel')" class="sort-btn text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-amber-400 transition">По каналу</button>
+      <button onclick="sortBy('status')" class="sort-btn text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-amber-400 transition">По статусу</button>
+      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- ЛЕНТА -->
+  <section id="feed" class="space-y-3 fade"></section>
+
+  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Inbox · данные: data/inbox.json · состояние фильтров в localStorage
+</footer>
+
+<!-- МОДАЛКА ДЕЙСТВИЯ -->
+<div id="actionModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-lg w-full">
+    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
+      <h2 id="actionTitle" class="text-xl font-bold text-amber-400"></h2>
+      <button onclick="closeAction()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="actionBody" class="p-5 space-y-4 text-sm"></div>
+  </div>
+</div>
+
+<script>
+/* ============ СОСТОЯНИЕ ============ */
+var ALL = [];
+var SHOWN = [];
+var SORT = 'date';
+var LS = 'soma144_inbox';
+
+function el(id){ return document.getElementById(id); }
+function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function fmtDate(iso){
+  var d = new Date(iso);
+  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+}
+function channelName(c){ return {vk:'ВКонтакте',telegram:'Telegram',max:'Max',email:'Email'}[c]||c; }
+function statusName(s){ return {new:'Новое',in_progress:'В работе',moderation:'На модерации',published:'Опубликовано',archived:'Архив'}[s]||s; }
+
+/* ============ ЗАГРУЗКА ============ */
+function load(){
+  fetch('data/inbox.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      ALL = d.items || [];
+      restore();
+      el('honesty').textContent = d.honesty_note || '';
+      bind();
+      apply();
+    })
+    .catch(function(e){
+      el('feed').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
+        + '<div class="text-red-400 font-bold mb-2">Inbox не загружен</div>'
+        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
+      el('subtitle').textContent = 'Ошибка загрузки';
+    });
+}
+
+/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({sort:SORT})); }catch(e){}
+}
+function restore(){
+  try{
+    var s = localStorage.getItem(LS);
+    if(s){ var d=JSON.parse(s); if(d.sort) SORT=d.sort; }
+  }catch(e){}
+}
+
+/* ============ ФИЛЬТРЫ ============ */
+function apply(){
+  var q = el('q').value.toLowerCase().trim();
+  var ch = el('fChannel').value;
+  var st = el('fStatus').value;
+  SHOWN = ALL.filter(function(m){
+    if(ch && m.channel!==ch) return false;
+    if(st && m.status!==st) return false;
+    if(q){
+      var hay = (m.content.text + ' ' + m.author.name + ' ' + m.inbox_id).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  sortMessages();
+  renderStats();
+  renderFeed();
+  save();
+}
+
+function sortMessages(){
+  if(SORT==='date'){
+    SHOWN.sort(function(a,b){ return new Date(b.content.timestamp) - new Date(a.content.timestamp); });
+  } else if(SORT==='channel'){
+    SHOWN.sort(function(a,b){ return a.channel.localeCompare(b.channel); });
+  } else if(SORT==='status'){
+    var order = {new:0,in_progress:1,moderation:2,published:3,archived:4};
+    SHOWN.sort(function(a,b){ return (order[a.status]||99) - (order[b.status]||99); });
+  }
+}
+
+function sortBy(s){ SORT=s; apply(); }
+function resetFilters(){ el('q').value=''; el('fChannel').value=''; el('fStatus').value=''; apply(); }
+
+/* ============ СТАТИСТИКА ============ */
+function renderStats(){
+  var counts = {new:0,in_progress:0,moderation:0,published:0,archived:0};
+  for(var i=0;i<ALL.length;i++){ counts[ALL[i].status] = (counts[ALL[i].status]||0)+1; }
+  var h = '';
+  h += statCard('Всего', ALL.length, 'text-slate-300');
+  h += statCard('Новые', counts.new, 'status-new');
+  h += statCard('В работе', counts.in_progress, 'status-in_progress');
+  h += statCard('На модерации', counts.moderation, 'status-moderation');
+  h += statCard('Архив', counts.archived, 'status-archived');
+  el('stats').innerHTML = h;
+  el('subtitle').innerHTML = 'Показано <b class="text-teal-400">'+SHOWN.length+'</b> из <b class="text-slate-300">'+ALL.length+'</b>';
+}
+
+function statCard(label, count, cls){
+  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
+       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
+       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+}
+
+/* ============ ЛЕНТА ============ */
+function renderFeed(){
+  if(!SHOWN.length){
+    el('feed').innerHTML = '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет сообщений по выбранным фильтрам</div>';
+    return;
+  }
+  var h = '', i, m;
+  for(i=0;i<SHOWN.length;i++){
+    m = SHOWN[i];
+    h += '<div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3 hover:border-slate-600 transition">'
+      +  '<div class="flex items-start justify-between gap-3">'
+      +  '<div class="flex items-center gap-2 flex-wrap">'
+      +  '<span class="channel-'+m.channel+' text-white text-[10px] px-2 py-0.5 rounded font-medium">'+channelName(m.channel)+'</span>'
+      +  '<span class="text-sm font-medium text-slate-200">'+esc(m.author.name)+'</span>'
+      +  (m.author.philosopher_card?'<span class="text-[10px] text-teal-400">['+esc(m.author.philosopher_card)+']</span>':'')
+      +  '</div>'
+      +  '<div class="flex items-center gap-2 shrink-0">'
+      +  '<span class="status-'+m.status+' text-xs font-medium">'+statusName(m.status)+'</span>'
+      +  '<span class="text-[10px] text-slate-500">'+fmtDate(m.content.timestamp)+'</span>'
+      +  '</div></div>'
+      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(m.content.text)+'</div>';
+    
+    if(m.linked_entity){
+      h += '<div class="text-xs text-slate-500">Связано с: <span class="text-teal-400">'+esc(m.linked_entity.id)+'</span></div>';
+    }
+    
+    if(m.moderation.archontic_risks && m.moderation.archontic_risks.length>0){
+      h += '<div class="flex flex-wrap gap-1">';
+      for(var j=0;j<m.moderation.archontic_risks.length;j++){
+        h += '<span class="text-[10px] px-2 py-0.5 bg-red-500/20 border border-red-500/40 rounded text-red-400">'+esc(m.moderation.archontic_risks[j])+'</span>';
+      }
+      h += '</div>';
+    }
+    
+    if(m.actions && m.actions.length>0){
+      h += '<div class="flex flex-wrap gap-2 pt-2 border-t border-slate-700">';
+      for(var k=0;k<m.actions.length;k++){
+        var act = m.actions[k];
+        var label = {respond:'Ответить',crystallize:'Кристаллизовать',link:'Связать'}[act]||act;
+        h += '<button onclick="doAction(\''+m.inbox_id+'\',\''+act+'\')" class="text-xs px-3 py-1 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded transition">'+label+'</button>';
+      }
+      h += '</div>';
+    }
+    
+    h += '</div>';
+  }
+  el('feed').innerHTML = h;
+}
+
+/* ============ ДЕЙСТВИЯ ============ */
+function doAction(id, act){
+  var m = ALL.find(function(x){ return x.inbox_id===id; });
+  if(!m) return;
+  
+  var title = '', body = '';
+  
+  if(act==='respond'){
+    title = 'Ответить: ' + m.author.name;
+    body = '<div class="space-y-3">'
+      +  '<div class="text-xs text-slate-500">Сообщение:</div>'
+      +  '<div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm text-slate-300">'+esc(m.content.text)+'</div>'
+      +  '<textarea id="responseText" rows="4" placeholder="Ваш ответ…" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none resize-none"></textarea>'
+      +  '<button onclick="submitResponse(\''+id+'\')" class="w-full px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-900 font-semibold rounded text-sm">Отправить</button>'
+      +  '</div>';
+  } else if(act==='crystallize'){
+    title = 'Кристаллизовать инсайт';
+    body = '<div class="space-y-3">'
+      +  '<div class="text-xs text-slate-500">Создать задачу типа "crystallize" на основе этого сообщения?</div>'
+      +  '<div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm text-slate-300">'+esc(m.content.text)+'</div>'
+      +  '<button onclick="submitCrystallize(\''+id+'\')" class="w-full px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-400 text-slate-900 font-semibold rounded text-sm">Создать задачу</button>'
+      +  '</div>';
+  } else if(act==='link'){
+    title = 'Связать с онтокартой';
+    body = '<div class="space-y-3">'
+      +  '<div class="text-xs text-slate-500">Выберите онтокарту для связи:</div>'
+      +  '<select id="linkCard" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">'
+      +  '<option value="">— не выбрано —</option>'
+      +  '<option value="#ПРИНЦИП_001">#ПРИНЦИП_001 · Базовые основания</option>'
+      +  '<option value="#ПРОТОКОЛ_ИЗВОД_01">#ПРОТОКОЛ_ИЗВОД_01 · Протокол анализа</option>'
+      +  '<option value="#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01">#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01 · Современный Египет</option>'
+      +  '</select>'
+      +  '<button onclick="submitLink(\''+id+'\')" class="w-full px-4 py-2 bg-gradient-to-r from-violet-500 to-violet-400 text-slate-900 font-semibold rounded text-sm">Связать</button>'
+      +  '</div>';
+  }
+  
+  el('actionTitle').textContent = title;
+  el('actionBody').innerHTML = body;
+  el('actionModal').classList.remove('hidden');
+  el('actionModal').classList.add('flex');
+}
+
+function closeAction(){
+  el('actionModal').classList.add('hidden');
+  el('actionModal').classList.remove('flex');
+}
+
+function submitResponse(id){
+  var text = el('responseText').value.trim();
+  if(!text){ alert('Введите ответ'); return; }
+  alert('Ответ отправлен (демо-режим)');
+  closeAction();
+}
+
+function submitCrystallize(id){
+  alert('Задача crystallize создана (демо-режим). Перейдите в Задачи.');
+  closeAction();
+}
+
+function submitLink(id){
+  var card = el('linkCard').value;
+  if(!card){ alert('Выберите карту'); return; }
+  alert('Связь установлена: ' + card + ' (демо-режим)');
+  closeAction();
+}
+
+/* ============ СОБЫТИЯ ============ */
+function bind(){
+  el('q').addEventListener('input', apply);
+  el('fChannel').addEventListener('change', apply);
+  el('fStatus').addEventListener('change', apply);
+  el('actionModal').addEventListener('click', function(e){ if(e.target===this) closeAction(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAction(); });
+}
+
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
