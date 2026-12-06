@@ -1,0 +1,72 @@
+{
+  "schema": "archontic_filter",
+  "version": "3.7.1",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "description": "Архонтный фильтр: семантическое ядро системы различения. 18 символов (9 ритуальных якорей + 9 маркеров типов), 20 архонтных программ, 9 детекторов.",
+  "semantic_mapping": {
+    "ritual_anchors": [
+      {"symbol": "Ա", "name": "Айб (Начало)", "ontology": "Абсолют, Якорь встречи с Источником, первичный импульс бытия.", "usage": "ritual_anchor"},
+      {"symbol": "Բ", "name": "Бен (Дом)", "ontology": "Разделение святого и мирского, основа, хранитель традиции.", "usage": "ritual_anchor"},
+      {"symbol": "Գ", "name": "Гим (Письмо)", "ontology": "Земная мудрость, структурирование, проводник идеи в реальность.", "usage": "ritual_anchor"},
+      {"symbol": "Դ", "name": "Да (Дверь)", "ontology": "Момент выбора, распознавание, открытие нового контекста.", "usage": "ritual_anchor"},
+      {"symbol": "Ե", "name": "Еч (Звук)", "ontology": "Дыхание, откровение в материи, связь с пределом и страданием.", "usage": "ritual_anchor"},
+      {"symbol": "Ը", "name": "Ыт (Немой звук)", "ontology": "Посредник, тишина перед словом, пространство для диалога.", "usage": "ritual_anchor"},
+      {"symbol": "Ճ", "name": "Че (Истина)", "ontology": "Критический анализ, сито проверки, защита от иллюзий и симулякров.", "usage": "ritual_anchor"},
+      {"symbol": "Ս", "name": "Се (Любовь)", "ontology": "Преображение страдания, целитель отношений, связь через жертву.", "usage": "ritual_anchor", "gloss_disambig": "Любовь как жертвенная связь"},
+      {"symbol": "Օ", "name": "О (Закон)", "ontology": "Зеркало истины, чистота сердца, завершение цикла.", "usage": "ritual_anchor"}
+    ],
+    "type_markers": [
+      {"symbol": "Ի", "name": "Ини (Стремление)", "ontology": "Эмоциональная глубина, вопрошание, внутренний поиск.", "usage": "type_marker"},
+      {"symbol": "Պ", "name": "Пе (Защита)", "ontology": "Страж справедливости, ревность к истине, активная оборона периметра.", "usage": "type_marker"},
+      {"symbol": "Խ", "name": "Хе (Служение)", "ontology": "Сакральность, хранитель таинств, бескорыстное действие.", "usage": "type_marker"},
+      {"symbol": "Ղ", "name": "Гат (Руководство)", "ontology": "Ответственность, архитектура систем, стратегическое видение.", "usage": "type_marker"},
+      {"symbol": "Շ", "name": "Ша (Свобода)", "ontology": "Красноречие, вестник, преодоление границ.", "usage": "type_marker"},
+      {"symbol": "Կ", "name": "Кен (Организация)", "ontology": "Практичность, логистика, воплощение замысла в структуре.", "usage": "type_marker"},
+      {"symbol": "Ձ", "name": "Дза (Изобилие)", "ontology": "Благодарность, приумножение дара, хранение ресурсов.", "usage": "type_marker"},
+      {"symbol": "Յ", "name": "Йи (Торговля)", "ontology": "Соединение народов, мост между мирами, обмен смыслами.", "usage": "type_marker"},
+      {"symbol": "Վ", "name": "Вев (Любимец)", "ontology": "Радость, хранение света, вдохновение.", "usage": "type_marker", "gloss_disambig": "Хранитель света и радости"}
+    ]
+  },
+  "archontic_programs": [
+    {"id": "AP-01", "name": "vertical_power", "description": "Иерархия власти как единственная форма организации. Подавление горизонтальных связей.", "severity": "critical", "detected_by": ["D-01", "D-03"]},
+    {"id": "AP-02", "name": "debt_economy", "description": "Экономика долга: жизнь в кредит, ипотека, зарплата как аренда человека.", "severity": "critical", "detected_by": ["D-02", "D-04"]},
+    {"id": "AP-03", "name": "syntax_semantics_substitution", "description": "Подмена смысла формой. Слова без содержания, ритуалы без сути.", "severity": "high", "detected_by": ["D-05"]},
+    {"id": "AP-04", "name": "simulacrum_trap", "description": "Ловушка симулякра: копия без оригинала, форма без содержания.", "severity": "high", "detected_by": ["D-05", "D-07"]},
+    {"id": "AP-05", "name": "elitist_knowledge_trap", "description": "Знание как элитарный ресурс. Сокрытие истины за сложностью формы.", "severity": "high", "detected_by": ["D-06"]},
+    {"id": "AP-06", "name": "chronic_hurry", "description": "Хроническая спешка как способ не видеть время. Отсутствие паузы.", "severity": "medium", "detected_by": ["D-03"]},
+    {"id": "AP-07", "name": "emotional_blunting", "description": "Притупление эмоций через перегрузку. Нечувствительность как защита.", "severity": "medium", "detected_by": ["D-04"]},
+    {"id": "AP-08", "name": "collective_guilt", "description": "Коллективная вина без личной ответственности. Размывание локуса.", "severity": "medium", "detected_by": ["D-01"]},
+    {"id": "AP-09", "name": "victimhood_competition", "description": "Соревнование в жертвенности. Страдание как статус.", "severity": "medium", "detected_by": ["D-04", "D-08"]},
+    {"id": "AP-10", "name": "necromanagement", "description": "Управление мёртвыми структурами. Ностальгия вместо действия.", "severity": "high", "detected_by": ["D-03", "D-07"]},
+    {"id": "AP-11", "name": "false_unity", "description": "Ложное единство через подавление различий. Однородность вместо соборности.", "severity": "high", "detected_by": ["D-01", "D-06"]},
+    {"id": "AP-12", "name": "sacralization_of_power", "description": "Освящение власти. Сакральное прикрытие архонтных программ.", "severity": "critical", "detected_by": ["D-01", "D-05"]},
+    {"id": "AP-13", "name": "commodification_of_gift", "description": "Превращение дара в товар. monetization того, что не должно продаваться.", "severity": "high", "detected_by": ["D-02", "D-09"]},
+    {"id": "AP-14", "name": "temporal_distortion", "description": "Искажение времени: ускорение там, где нужна пауза, задержка там, где нужен импульс.", "severity": "medium", "detected_by": ["D-03"]},
+    {"id": "AP-15", "name": "boundary_dissolution", "description": "Растворение границ: личного, сакрального, профессионального.", "severity": "high", "detected_by": ["D-04", "D-06"]},
+    {"id": "AP-16", "name": "authority_without_responsibility", "description": "Власть без ответственности. Право распоряжаться без обязанности отвечать.", "severity": "critical", "detected_by": ["D-01", "D-08"]},
+    {"id": "AP-17", "name": "knowledge_without_wisdom", "description": "Знание без мудрости. Информация без различения.", "severity": "medium", "detected_by": ["D-05", "D-07"]},
+    {"id": "AP-18", "name": "connection_without_communion", "description": "Связь без общения. Контакты без встречи.", "severity": "medium", "detected_by": ["D-04", "D-09"]},
+    {"id": "AP-19", "name": "ritual_without_meaning", "description": "Ритуал без смысла. Форма без содержания.", "severity": "high", "detected_by": ["D-05"]},
+    {"id": "AP-20", "name": "freedom_without_responsibility", "description": "Свобода без ответственности. Право без обязанности.", "severity": "high", "detected_by": ["D-06", "D-08"]}
+  ],
+  "detectors": [
+    {"id": "D-01", "name": "Детектор вертикальной власти", "target": "vertical_power, sacralization_of_power, authority_without_responsibility, false_unity, collective_guilt", "method": "Анализ иерархических структур и паттернов подчинения"},
+    {"id": "D-02", "name": "Детектор экономики долга", "target": "debt_economy, commodification_of_gift", "method": "Выявление паттернов кредитной зависимости и монетизации дара"},
+    {"id": "D-03", "name": "Детектор временных искажений", "target": "chronic_hurry, necromanagement, temporal_distortion", "method": "Анализ паттернов спешки, ностальгии, искажения времени"},
+    {"id": "D-04", "name": "Детектор эмоционального притупления", "target": "emotional_blunting, victimhood_competition, boundary_dissolution, connection_without_communion", "method": "Выявление паттернов нечувствительности и соревнования в жертвенности"},
+    {"id": "D-05", "name": "Детектор подмены смысла", "target": "syntax_semantics_substitution, simulacrum_trap, elitist_knowledge_trap, ritual_without_meaning, knowledge_without_wisdom", "method": "Анализ подмены содержания формой, симулякров, элитарного знания"},
+    {"id": "D-06", "name": "Детектор ложного единства", "target": "false_unity, boundary_dissolution, freedom_without_responsibility", "method": "Выявление паттернов растворения границ и ложной однородности"},
+    {"id": "D-07", "name": "Детектор некроменеджмента", "target": "necromanagement, simulacrum_trap, knowledge_without_wisdom", "method": "Анализ управления мёртвыми структурами и симулякрами"},
+    {"id": "D-08", "name": "Детектор ответственности", "target": "victimhood_competition, authority_without_responsibility, freedom_without_responsibility", "method": "Проверка соотношения власти и ответственности"},
+    {"id": "D-09", "name": "Детектор дара", "target": "commodification_of_gift, connection_without_communion", "method": "Различение дара и товара, общения и контакта"}
+  ],
+  "prohibited": [
+    {"symbol": "NO (U+0546)", "codepoint": "U+0546", "reason": "Запрещён в любом употреблении. Используется только как дескриптор запрета."}
+  ],
+  "reserved_slots": {
+    "count": 18,
+    "status": "reserved_for_future_detectors",
+    "note": "Слоты зарезервированы для будущих детекторов. Заполнение требует отдельной команды владельца с предоставлением онтологических определений."
+  },
+  "honesty_note": "Все severity — заявки источника, не замеры. Диагнозы реальных носителей не установлены без их подтверждения. Детекторы D-01..D-09 — функциональные описания, не реализованные алгоритмы."
+}
