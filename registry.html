@@ -1,204 +1,385 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Древо онтокарт · Соборное Тело</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="core-ui.css">
-  <script src="nav.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Онтокартотека · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .2s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .tw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 </head>
-<body class="min-h-screen">
-  <main class="onto-container">
-    <header class="mb-8">
-      <h1 class="text-4xl font-bold text-amber-400 mb-2">Древо онтокарт</h1>
-      <p class="text-slate-400">Онтологическое ядро v2.70 · 479 карт</p>
-    </header>
+<body class="min-h-screen flex flex-col">
 
-    <div class="grid lg:grid-cols-[300px_1fr] gap-6">
-      <aside class="space-y-4">
-        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
-          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Поиск</label>
-          <input type="text" id="searchInput" placeholder="ID или название..." 
-                 class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-        </div>
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 py-8 space-y-6">
 
-        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
-          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Тип</label>
-          <select id="typeFilter" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-            <option value="all">Все типы</option>
-            <option value="принцип">Принципы</option>
-            <option value="протокол">Протоколы</option>
-            <option value="инструмент">Инструменты</option>
-            <option value="проект">Проекты</option>
-            <option value="направление">Направления</option>
-          </select>
-        </div>
+  <header class="space-y-2">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Ядро · картотека</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Онтокартотека</h1>
+    <p id="subtitle" class="text-slate-400 text-sm">Загрузка каталога…</p>
+  </header>
 
-        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
-          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Чистота</label>
-          <select id="purityFilter" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-            <option value="0">Все</option>
-            <option value="75">≥ 75%</option>
-            <option value="85">≥ 85%</option>
-            <option value="95">≥ 95%</option>
-          </select>
-        </div>
-
-        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4 text-sm">
-          <div class="text-slate-400">Всего: <span id="totalCount" class="text-amber-400 font-bold">0</span></div>
-          <div class="text-slate-400">Показано: <span id="filteredCount" class="text-teal-400 font-bold">0</span></div>
-        </div>
-      </aside>
-
-      <section id="treeContainer" class="space-y-4">
-        <div class="text-center py-12 text-slate-500">Загрузка каталога...</div>
-      </section>
+  <!-- ПАНЕЛЬ -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
+    <div class="grid md:grid-cols-[1fr_170px_150px] gap-3">
+      <input id="q" type="text" placeholder="Поиск по ID, названию, описанию…"
+        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fType" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все типы</option>
+      </select>
+      <select id="fPurity" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="0">Любая чистота</option>
+        <option value="90">от 90%</option>
+        <option value="95">от 95%</option>
+        <option value="97">от 97%</option>
+      </select>
     </div>
-  </main>
-
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeModal()">
-    <div class="bg-slate-800 border border-slate-600 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6">
-      <div class="flex justify-between items-start mb-4">
-        <h2 id="modalTitle" class="text-2xl font-bold text-amber-400"></h2>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
-      </div>
-      <div id="modalContent" class="space-y-4 text-sm"></div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Вид</span>
+      <button data-v="tree"  class="vbtn text-xs px-3 py-1 rounded border transition">Древо</button>
+      <button data-v="cards" class="vbtn text-xs px-3 py-1 rounded border transition">Картотека</button>
+      <button data-v="table" class="vbtn text-xs px-3 py-1 rounded border transition">Реестр</button>
+      <button data-v="types" class="vbtn text-xs px-3 py-1 rounded border transition">По типам</button>
+      <span class="mx-2 text-slate-700">|</span>
+      <button onclick="expandAll()" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-teal-300 transition">Развернуть всё</button>
+      <button onclick="collapseAll()" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-teal-300 transition">Свернуть всё</button>
+      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить фильтры</button>
     </div>
+    <div id="stats" class="flex flex-wrap gap-4 text-xs text-slate-500 pt-1 border-t border-slate-700"></div>
+  </section>
+
+  <!-- ВЫВОД -->
+  <section id="out" class="fade"></section>
+
+  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Онтокартотека · данные: data/catalog.json · состояние вида в URL и браузере
+</footer>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
+    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
+      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
   </div>
+</div>
 
-  <script>
-    let catalog = [];
-    let filtered = [];
+<script>
+/* ============ СОСТОЯНИЕ ============ */
+var ALL = [];        /* все карты каталога */
+var SHOWN = [];      /* отфильтрованные */
+var VIEW = 'tree';
+var NODES = [];      /* плоский список узлов древа */
+var OPEN = {};       /* раскрытые узлы */
+var META = {};       /* служебные поля каталога */
+var LS = 'soma144_kartoteka';
 
-    async function loadCatalog() {
-      try {
-        const res = await fetch('data/catalog.json');
-        const data = await res.json();
-        catalog = data.cards || [];
-        filtered = [...catalog];
-        updateStats();
-        renderTree();
-      } catch (e) {
-        document.getElementById('treeContainer').innerHTML = 
-          '<div class="text-center py-12 text-red-400">Ошибка загрузки каталога</div>';
+function el(id){ return document.getElementById(id); }
+function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function purityNum(p){ var n=parseFloat(String(p||'0')); return isNaN(n)?0:n; }
+
+/* ============ ЗАГРУЗКА ============ */
+function load(){
+  fetch('data/catalog.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      ALL = d.cards || [];
+      META = d;
+      restore();
+      fillTypes();
+      el('honesty').textContent = d.honesty_note || '';
+      bind();
+      apply();
+    })
+    .catch(function(e){
+      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
+        + '<div class="text-red-400 font-bold mb-2">Каталог не загружен</div>'
+        + '<div class="text-slate-400">'+esc(e.message)+'</div>'
+        + '<div class="text-slate-500 mt-2 text-xs">Ожидается файл data/catalog.json</div></div>';
+      el('subtitle').textContent = 'Ошибка загрузки';
+    });
+}
+
+function fillTypes(){
+  var seen={}, i, t, opts='<option value="">Все типы</option>';
+  for(i=0;i<ALL.length;i++){ t=ALL[i].type||'—'; seen[t]=1; }
+  Object.keys(seen).sort().forEach(function(k){ opts += '<option value="'+esc(k)+'">'+esc(k)+'</option>'; });
+  el('fType').innerHTML = opts;
+}
+
+/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW, open:OPEN})); }catch(e){}
+}
+function restore(){
+  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
+  if(m) v = decodeURIComponent(m[1]);
+  try{
+    var s = localStorage.getItem(LS);
+    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; if(d.open) OPEN=d.open; }
+  }catch(e){}
+  if(['tree','cards','table','types'].indexOf(v)===-1) v='tree';
+  VIEW = v;
+}
+
+/* ============ ФИЛЬТРЫ ============ */
+function apply(){
+  var q = el('q').value.toLowerCase().trim();
+  var t = el('fType').value;
+  var p = parseFloat(el('fPurity').value)||0;
+  SHOWN = ALL.filter(function(c){
+    if(t && (c.type||'')!==t) return false;
+    if(p && purityNum(c.purity) < p) return false;
+    if(q){
+      var hay = ((c.id||'')+' '+(c.name||'')+' '+(c.description||'')+' '+(c.category||'')).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  if(q) expandAll(true);
+  renderStats(q);
+  render();
+  markViewButtons();
+  save();
+}
+
+function renderStats(q){
+  var total = META.total_cards || ALL.length;
+  el('subtitle').innerHTML = 'В каталоге <b class="text-amber-400">'+ALL.length+'</b> карт · заявлено в ядре <b class="text-slate-300">'+total+'</b>';
+  el('stats').innerHTML =
+      '<span>Показано: <b class="text-teal-400">'+SHOWN.length+'</b></span>'
+    + '<span>Всего в каталоге: <b class="text-slate-300">'+ALL.length+'</b></span>'
+    + '<span>Заявлено: <b class="text-slate-300">'+total+'</b></span>'
+    + '<span>Не каталогизировано: <b class="text-slate-500">'+Math.max(0,total-ALL.length)+'</b></span>'
+    + (q?'<span class="text-amber-400">поиск: «'+esc(q)+'»</span>':'');
+}
+
+function markViewButtons(){
+  var b = document.querySelectorAll('.vbtn'), i, on;
+  for(i=0;i<b.length;i++){
+    on = b[i].getAttribute('data-v')===VIEW;
+    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
+      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
+          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
+  }
+}
+
+function setView(v){
+  VIEW = v;
+  var url = window.location.pathname + '?view=' + v;
+  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
+  markViewButtons(); render(); save();
+  window.dispatchEvent(new Event('navrefresh'));
+}
+
+function resetFilters(){ el('q').value=''; el('fType').value=''; el('fPurity').value='0'; apply(); }
+
+/* ============ ДРЕВО ============ */
+function buildTree(){
+  var root = {name:'', path:'', kids:{}, cards:[], count:0};
+  NODES = [];
+  var i, j, c, parts, node, path;
+  for(i=0;i<SHOWN.length;i++){
+    c = SHOWN[i];
+    parts = (c.category||'без категории').split('/');
+    node = root; path='';
+    for(j=0;j<parts.length;j++){
+      path = path ? path+'/'+parts[j] : parts[j];
+      if(!node.kids[parts[j]]){
+        node.kids[parts[j]] = {name:parts[j], path:path, kids:{}, cards:[], count:0, nid:NODES.length};
+        NODES.push(node.kids[parts[j]]);
       }
+      node = node.kids[parts[j]];
+      node.count++;
     }
+    node.cards.push(i);
+  }
+  return root;
+}
 
-    function updateStats() {
-      document.getElementById('totalCount').textContent = catalog.length;
-      document.getElementById('filteredCount').textContent = filtered.length;
+function nodeHtml(n, depth){
+  var open = !!OPEN[n.path];
+  var keys = Object.keys(n.kids).sort();
+  var h = '', i, k, idx, c;
+  var pad = 8 + depth*16;
+
+  h += '<div class="flex items-center gap-2 py-1.5 px-2 rounded hover:bg-slate-800/60 cursor-pointer" '
+    +  'style="padding-left:'+pad+'px" onclick="toggleNode('+n.nid+')">'
+    +  '<span class="text-teal-400 text-xs w-3">'+(open?'▼':'▶')+'</span>'
+    +  '<span class="text-sm font-medium text-slate-200">'+esc(n.name)+'</span>'
+    +  '<span class="text-[10px] text-slate-500">'+n.count+'</span>'
+    +  '</div>';
+
+  if(open){
+    for(i=0;i<keys.length;i++){ h += nodeHtml(n.kids[keys[i]], depth+1); }
+    for(i=0;i<n.cards.length;i++){
+      idx = n.cards[i]; c = SHOWN[idx];
+      h += '<div class="flex items-start gap-2 py-1.5 px-2 rounded hover:bg-slate-700/40 cursor-pointer" '
+        +  'style="padding-left:'+(pad+22)+'px" onclick="openCard('+idx+')">'
+        +  '<span class="text-amber-400 text-xs mt-0.5">•</span>'
+        +  '<span class="flex-1 min-w-0">'
+        +  '<span class="block text-sm text-amber-400 tw">'+esc(c.name)+'</span>'
+        +  '<span class="block text-[10px] text-slate-500 font-mono tw">'+esc(c.id)+'</span></span>'
+        +  '<span class="text-[10px] text-teal-400 shrink-0">'+esc(c.type||'')+'</span>'
+        +  '<span class="text-[10px] text-slate-500 shrink-0 w-12 text-right">'+esc(c.purity||'')+'</span>'
+        +  '</div>';
     }
+  }
+  return h;
+}
 
-    function renderTree() {
-      const container = document.getElementById('treeContainer');
-      
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="text-center py-12 text-slate-500">Нет карт по выбранным фильтрам</div>';
-        return;
-      }
-
-      const groups = {};
-      filtered.forEach(card => {
-        const cat = card.category || 'без категории';
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(card);
-      });
-
-      let html = '';
-      Object.keys(groups).sort().forEach(cat => {
-        html += `
-          <div class="bg-slate-800/50 border border-slate-700 rounded-lg overflow-hidden">
-            <div class="px-4 py-3 bg-slate-700/50 border-b border-slate-600 flex justify-between items-center">
-              <h3 class="font-bold text-teal-400">${cat}</h3>
-              <span class="text-xs text-slate-400">${groups[cat].length} карт</span>
-            </div>
-            <div class="divide-y divide-slate-700">
-              ${groups[cat].map(card => `
-                <div onclick="openCard('${card.id}')" class="px-4 py-3 hover:bg-slate-700/30 cursor-pointer transition">
-                  <div class="flex justify-between items-start gap-4">
-                    <div class="flex-1">
-                      <div class="font-semibold text-amber-400">${card.name}</div>
-                      <div class="text-xs text-slate-500 mt-1">${card.id}</div>
-                      <div class="text-xs text-slate-400 mt-2">${card.description || ''}</div>
-                    </div>
-                    <div class="text-right">
-                      <div class="text-xs text-teal-400">${card.type}</div>
-                      <div class="text-xs text-slate-400 mt-1">${card.purity}</div>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      });
-
-      container.innerHTML = html;
+function renderTree(){
+  var root = buildTree(), keys = Object.keys(root.kids).sort(), h='', i;
+  if(!SHOWN.length) return empty();
+  h += '<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-2">';
+  for(i=0;i<keys.length;i++){ h += nodeHtml(root.kids[keys[i]], 0); }
+  if(root.cards.length){
+    for(i=0;i<root.cards.length;i++){
+      var c = SHOWN[root.cards[i]];
+      h += '<div class="py-1.5 px-2 rounded hover:bg-slate-700/40 cursor-pointer text-sm text-amber-400" onclick="openCard('+root.cards[i]+')">'+esc(c.name)+'</div>';
     }
+  }
+  return h + '</div>';
+}
 
-    function openCard(id) {
-      const card = catalog.find(c => c.id === id);
-      if (!card) return;
+function toggleNode(nid){
+  var n = NODES[nid]; if(!n) return;
+  if(OPEN[n.path]) delete OPEN[n.path]; else OPEN[n.path]=1;
+  render(); save();
+}
+function expandAll(silent){
+  var root = buildTree(), i;
+  for(i=0;i<NODES.length;i++){ OPEN[NODES[i].path]=1; }
+  if(!silent){ render(); save(); }
+}
+function collapseAll(){ OPEN={}; render(); save(); }
 
-      document.getElementById('modalTitle').textContent = card.name;
-      document.getElementById('modalContent').innerHTML = `
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">ID</div>
-          <div class="text-slate-300 font-mono text-xs">${card.id}</div>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Тип</div>
-          <div class="text-slate-300">${card.type}</div>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Категория</div>
-          <div class="text-slate-300">${card.category}</div>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Чистота</div>
-          <div class="text-teal-400 font-bold">${card.purity}</div>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Описание</div>
-          <div class="text-slate-300">${card.description || 'Нет описания'}</div>
-        </div>
-        <div>
-          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Якорь</div>
-          <div class="text-2xl text-amber-400">${card.armenian_anchor || '—'}</div>
-        </div>
-      `;
-      document.getElementById('modal').classList.remove('hidden');
-      document.getElementById('modal').classList.add('flex');
+/* ============ КАРТОТЕКА ============ */
+function renderCards(){
+  if(!SHOWN.length) return empty();
+  var h='<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">', i, c;
+  for(i=0;i<SHOWN.length;i++){
+    c=SHOWN[i];
+    h += '<div onclick="openCard('+i+')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-amber-400 rounded-xl p-4 transition space-y-2">'
+      +  '<div class="flex justify-between items-start gap-2">'
+      +  '<span class="text-[10px] uppercase tracking-wider text-teal-400">'+esc(c.type||'')+'</span>'
+      +  '<span class="text-[10px] text-slate-500">'+esc(c.purity||'')+'</span></div>'
+      +  '<div class="font-semibold text-amber-400 text-sm leading-snug">'+esc(c.name)+'</div>'
+      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc((c.description||'').substring(0,140))+(c.description&&c.description.length>140?'…':'')+'</div>'
+      +  '<div class="flex justify-between items-center pt-2 border-t border-slate-700">'
+      +  '<span class="text-[10px] text-slate-600 font-mono tw">'+esc(c.id)+'</span>'
+      +  '<span class="text-base text-amber-400 shrink-0 ml-2">'+esc(c.armenian_anchor||'')+'</span></div>'
+      +  '</div>';
+  }
+  return h+'</div>';
+}
+
+/* ============ РЕЕСТР (таблица) ============ */
+function renderTable(){
+  if(!SHOWN.length) return empty();
+  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
+     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
+     + '<tr><th class="text-left px-3 py-2">Название</th><th class="text-left px-3 py-2">Тип</th>'
+     + '<th class="text-left px-3 py-2">Категория</th><th class="text-right px-3 py-2">Чистота</th>'
+     + '<th class="text-center px-3 py-2">Якорь</th></tr></thead><tbody>', i, c;
+  for(i=0;i<SHOWN.length;i++){
+    c=SHOWN[i];
+    h += '<tr onclick="openCard('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer">'
+      +  '<td class="px-3 py-2"><div class="text-amber-400">'+esc(c.name)+'</div>'
+      +  '<div class="text-[10px] text-slate-600 font-mono">'+esc(c.id)+'</div></td>'
+      +  '<td class="px-3 py-2 text-teal-400 text-xs">'+esc(c.type||'')+'</td>'
+      +  '<td class="px-3 py-2 text-slate-500 text-xs">'+esc(c.category||'')+'</td>'
+      +  '<td class="px-3 py-2 text-right text-slate-300 text-xs">'+esc(c.purity||'')+'</td>'
+      +  '<td class="px-3 py-2 text-center text-amber-400">'+esc(c.armenian_anchor||'')+'</td></tr>';
+  }
+  return h+'</tbody></table></div>';
+}
+
+/* ============ ПО ТИПАМ ============ */
+function renderTypes(){
+  if(!SHOWN.length) return empty();
+  var g={}, i, c, t;
+  for(i=0;i<SHOWN.length;i++){ c=SHOWN[i]; t=c.type||'—'; if(!g[t])g[t]=[]; g[t].push(i); }
+  var h='<div class="space-y-4">';
+  Object.keys(g).sort().forEach(function(k){
+    h += '<div class="bg-slate-800/40 border border-slate-700 rounded-xl overflow-hidden">'
+      +  '<div class="px-4 py-2 bg-slate-700/40 border-b border-slate-700 flex justify-between">'
+      +  '<span class="font-bold text-teal-400 text-sm">'+esc(k)+'</span>'
+      +  '<span class="text-xs text-slate-500">'+g[k].length+'</span></div><div class="divide-y divide-slate-700/60">';
+    for(var j=0;j<g[k].length;j++){
+      c = SHOWN[g[k][j]];
+      h += '<div onclick="openCard('+g[k][j]+')" class="px-4 py-2 hover:bg-slate-700/30 cursor-pointer flex justify-between gap-3">'
+        +  '<span class="text-sm text-amber-400 tw">'+esc(c.name)+'</span>'
+        +  '<span class="text-xs text-slate-500 shrink-0">'+esc(c.purity||'')+'</span></div>';
     }
+    h += '</div></div>';
+  });
+  return h+'</div>';
+}
 
-    function closeModal() {
-      document.getElementById('modal').classList.add('hidden');
-      document.getElementById('modal').classList.remove('flex');
-    }
+function empty(){
+  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Ничего не найдено. Измените фильтры.</div>';
+}
 
-    function applyFilters() {
-      const search = document.getElementById('searchInput').value.toLowerCase();
-      const type = document.getElementById('typeFilter').value;
-      const purity = parseInt(document.getElementById('purityFilter').value);
+function render(){
+  var map = {tree:renderTree, cards:renderCards, table:renderTable, types:renderTypes};
+  el('out').innerHTML = (map[VIEW]||renderTree)();
+}
 
-      filtered = catalog.filter(card => {
-        if (search && !card.id.toLowerCase().includes(search) && !card.name.toLowerCase().includes(search)) return false;
-        if (type !== 'all' && card.type !== type) return false;
-        const p = parseInt(card.purity);
-        if (p < purity) return false;
-        return true;
-      });
+/* ============ МОДАЛКА ============ */
+function openCard(i){
+  var c = SHOWN[i]; if(!c) return;
+  el('mTitle').textContent = c.name || c.id;
+  function row(label, val, cls){
+    if(!val) return '';
+    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
+         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+  }
+  el('mBody').innerHTML =
+      row('ID', '<span class="font-mono text-xs">'+esc(c.id)+'</span>')
+    + '<div class="grid grid-cols-2 gap-4">'
+    + row('Тип', esc(c.type))
+    + row('Чистота', esc(c.purity), 'text-teal-400 font-bold')
+    + '</div>'
+    + row('Категория', esc(c.category))
+    + row('Описание', esc(c.description))
+    + '<div class="grid grid-cols-2 gap-4">'
+    + row('Еч-связь', '<span class="text-xl text-amber-400">'+esc(c.yech_link)+'</span>')
+    + row('Армянский якорь', '<span class="text-xl text-amber-400">'+esc(c.armenian_anchor)+'</span>')
+    + '</div>'
+    + '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 text-xs text-slate-400">'
+    + '<b class="text-slate-300">Полный онтопаспорт:</b> не загружен в каталог. '
+    + 'Запись содержит только карточные поля. Развёртка 12 разделов требует модерации по принципу '
+    + '<span class="text-amber-400">#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01</span>.</div>';
+  el('modal').classList.remove('hidden');
+  el('modal').classList.add('flex');
+}
+function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
 
-      updateStats();
-      renderTree();
-    }
+/* ============ СОБЫТИЯ ============ */
+function bind(){
+  el('q').addEventListener('input', apply);
+  el('fType').addEventListener('change', apply);
+  el('fPurity').addEventListener('change', apply);
+  var b=document.querySelectorAll('.vbtn'), i;
+  for(i=0;i<b.length;i++){
+    b[i].addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
+  }
+  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+}
 
-    document.getElementById('searchInput').addEventListener('input', applyFilters);
-    document.getElementById('typeFilter').addEventListener('change', applyFilters);
-    document.getElementById('purityFilter').addEventListener('change', applyFilters);
-
-    document.addEventListener('DOMContentLoaded', loadCatalog);
-  </script>
+document.addEventListener('DOMContentLoaded', load);
+</script>
 </body>
 </html>
