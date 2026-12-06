@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Быстрый захват · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .25s ease}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 py-10 space-y-8">
+
+  <header class="text-center space-y-3 pt-4">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Мобильный захват</div>
+    <h1 class="text-3xl md:text-4xl font-bold">Быстрый захват инсайта</h1>
+    <p class="text-slate-400 text-sm max-w-md mx-auto">Зафиксируйте мысль в 1-2 касания. Голосом или текстом. Система предложит связанные онтокарты и создаст задачу на кристаллизацию.</p>
+  </header>
+
+  <!-- Форма захвата -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold text-amber-400">Новый инсайт</h2>
+      <div id="voiceStatus" class="text-xs text-slate-500">готов</div>
+    </div>
+    
+    <textarea id="insightText" rows="6" 
+              placeholder="Что вы поняли? Пишите как есть, без редактирования..."
+              class="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-sm focus:border-amber-400 focus:outline-none resize-none"></textarea>
+    
+    <div class="flex flex-wrap gap-2">
+      <button onclick="toggleVoice()" id="voiceBtn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition">
+        🎤 Голос
+      </button>
+      <button onclick="analyzeText()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition">
+        🔍 Предложить карты
+      </button>
+      <button onclick="saveInsight()" class="ml-auto px-6 py-2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-900 font-semibold rounded-lg text-sm transition hover:opacity-90">
+        💾 Сохранить
+      </button>
+    </div>
+  </section>
+
+  <!-- Предложенные карты -->
+  <section id="suggestedCards" class="hidden bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-3 fade">
+    <h2 class="text-lg font-bold text-teal-400">Связанные онтокарты</h2>
+    <div id="cardsList" class="space-y-2"></div>
+  </section>
+
+  <!-- Сохранённые инсайты -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold text-amber-400">Мои инсайты</h2>
+      <span id="insightCount" class="text-xs text-slate-500">0 записей</span>
+    </div>
+    <div id="insightsList" class="space-y-3">
+      <div class="text-center py-6 text-slate-500 text-sm">Пока пусто. Зафиксируйте первый инсайт выше.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Инсайты хранятся в этом браузере · Для кристаллизации перейдите в Древо
+</footer>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+
+/* Ключевые слова для поиска связей (упрощённая версия) */
+var KEYWORDS = {
+  "соборность": ["#УНИВЕРС_КОД_СОБОРНОСТИ_01", "#ОНТ_ДВА_СВИДЕТЕЛЯ_СОБОРНОСТЬ_01"],
+  "пауза": ["#УНИВЕРС_КОД_ПАУЗЫ_01"],
+  "исповедь": ["#УНИВЕРС_КОД_ИСПОВЕДИ_01"],
+  "дар": ["#ЭКОМ_ДАР_ВЫХОД_01"],
+  "долг": ["#ЭКОМ_ДАР_ВЫХОД_01"],
+  "египет": ["#АРХ_ЕГИПЕТ_ИСХОД_01", "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01"],
+  "исход": ["#НАПРАВЛЕНИЕ_РУССКИЙ_ИСХОД_01", "#ОНТ_ВИЗИТКА_РУИСХ_01"],
+  "архонт": ["#АРХ_ЕГИПЕТ_ИСХОД_01", "#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01"],
+  "казни": ["#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01"],
+  "различение": ["#КОДЕКС_РАЗЛИЧЕНИЕ_ДУХОВ_01", "#ПРИНЦИП_001"],
+  "трезвость": ["#КОДЕКС_ТРЕЗВОСТЬ_ПОЛИТИКА_01"],
+  "служение": ["#КОДЕКС_СОБОРНОЕ_СЛУЖЕНИЕ_01"],
+  "власть": ["#КОДЕКС_СОБОРНОЕ_СЛУЖЕНИЕ_01"],
+  "орда": ["#ИСТ_ОРДА_ЯРЛЫК_01"],
+  "смута": ["#ИСТ_СМУТА_ШУЙСКИЕ_01"],
+  "уложение": ["#ИСТ_УЛОЖЕНИЕ_1649_01"],
+  "красный": ["#ИСТ_КРАСНЫЙ_ЕГИПЕТ_01"],
+  "вавилон": ["#ИСТ_ЦИФРОВОЙ_ВАВИЛОН_01"],
+  "кристаллиз": ["#ПРОТОКОЛ_КРИСТАЛЛИЗАТОР_МЫСЛЕЙ_01"],
+  "фильтр": ["#ПРОТОКОЛ_ИЗВОД_01"],
+  "модерац": ["#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01"],
+  "инбокс": ["#ИНСТРУМЕНТ_ОМНИКАНАЛЬНЫЙ_INBOX_01"],
+  "задач": ["#ИНСТРУМЕНТ_МОДУЛЬ_ЗАДАЧ_01"],
+  "таймлайн": ["#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01"]
+};
+
+/* Маппинг ID → название (для отображения) */
+var CARD_NAMES = {
+  "#УНИВЕРС_КОД_СОБОРНОСТИ_01": "Универсальный код соборности",
+  "#УНИВЕРС_КОД_ПАУЗЫ_01": "Универсальный код паузы",
+  "#УНИВЕРС_КОД_ИСПОВЕДИ_01": "Универсальный код исповеди",
+  "#ЭКОМ_ДАР_ВЫХОД_01": "Протокол исхода: экономика дара",
+  "#АРХ_ЕГИПЕТ_ИСХОД_01": "Египет как дом рабства",
+  "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01": "Современный Египет",
+  "#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01": "Десять казней как демонтаж пантеона",
+  "#НАПРАВЛЕНИЕ_РУССКИЙ_ИСХОД_01": "Русский исход",
+  "#ОНТ_ВИЗИТКА_РУИСХ_01": "Онтовизитка РуИсх",
+  "#ОНТ_ДВА_СВИДЕТЕЛЯ_СОБОРНОСТЬ_01": "Два свидетеля соборности",
+  "#КОДЕКС_РАЗЛИЧЕНИЕ_ДУХОВ_01": "Кодекс различения духов",
+  "#КОДЕКС_ТРЕЗВОСТЬ_ПОЛИТИКА_01": "Кодекс трезвости в политике",
+  "#КОДЕКС_СОБОРНОЕ_СЛУЖЕНИЕ_01": "Кодекс соборного служения",
+  "#ПРИНЦИП_001": "Базовые основания",
+  "#ИСТ_ОРДА_ЯРЛЫК_01": "Орда и ярлык",
+  "#ИСТ_СМУТА_ШУЙСКИЕ_01": "Смута и Шуйские",
+  "#ИСТ_УЛОЖЕНИЕ_1649_01": "Уложение 1649",
+  "#ИСТ_КРАСНЫЙ_ЕГИПЕТ_01": "Красный Египет",
+  "#ИСТ_ЦИФРОВОЙ_ВАВИЛОН_01": "Цифровой Вавилон",
+  "#ПРОТОКОЛ_КРИСТАЛЛИЗАТОР_МЫСЛЕЙ_01": "Кристаллизатор мыслей",
+  "#ПРОТОКОЛ_ИЗВОД_01": "Протокол Извод",
+  "#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01": "Авторазвёртка с модерацией",
+  "#ИНСТРУМЕНТ_ОМНИКАНАЛЬНЫЙ_INBOX_01": "Омниканальный inbox",
+  "#ИНСТРУМЕНТ_МОДУЛЬ_ЗАДАЧ_01": "Модуль задач",
+  "#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01": "Таймлайн сущности"
+};
+
+/* ================= СОСТОЯНИЕ ================= */
+var recognition = null;
+var isRecording = false;
+var selectedCards = [];
+
+/* ================= ГОЛОС ================= */
+function toggleVoice() {
+  var btn = document.getElementById('voiceBtn');
+  var status = document.getElementById('voiceStatus');
+  var textarea = document.getElementById('insightText');
+  
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    status.textContent = 'не поддерживается';
+    status.className = 'text-xs text-red-400';
+    return;
+  }
+  
+  if (isRecording) {
+    recognition.stop();
+    isRecording = false;
+    btn.textContent = '🎤 Голос';
+    btn.className = 'px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition';
+    status.textContent = 'остановлено';
+    status.className = 'text-xs text-slate-500';
+    return;
+  }
+  
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ru-RU';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  
+  recognition.onstart = function() {
+    isRecording = true;
+    btn.textContent = '⏹ Стоп';
+    btn.className = 'px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500 rounded-lg text-sm transition';
+    status.textContent = 'слушаю...';
+    status.className = 'text-xs text-amber-400';
+  };
+  
+  recognition.onresult = function(event) {
+    var transcript = '';
+    for (var i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    if (event.results[event.results.length - 1].isFinal) {
+      textarea.value += (textarea.value ? ' ' : '') + transcript;
+    }
+  };
+  
+  recognition.onerror = function(event) {
+    status.textContent = 'ошибка: ' + event.error;
+    status.className = 'text-xs text-red-400';
+    isRecording = false;
+    btn.textContent = '🎤 Голос';
+  };
+  
+  recognition.onend = function() {
+    isRecording = false;
+    btn.textContent = '🎤 Голос';
+    btn.className = 'px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition';
+    status.textContent = 'готов';
+    status.className = 'text-xs text-slate-500';
+  };
+  
+  recognition.start();
+}
+
+/* ================= АНАЛИЗ ТЕКСТА ================= */
+function analyzeText() {
+  var text = document.getElementById('insightText').value.toLowerCase();
+  if (!text.trim()) {
+    alert('Введите текст для анализа');
+    return;
+  }
+  
+  selectedCards = [];
+  var seen = {};
+  
+  for (var keyword in KEYWORDS) {
+    if (text.indexOf(keyword) !== -1) {
+      var cards = KEYWORDS[keyword];
+      for (var i = 0; i < cards.length; i++) {
+        if (!seen[cards[i]]) {
+          seen[cards[i]] = true;
+          selectedCards.push(cards[i]);
+        }
+      }
+    }
+  }
+  
+  var section = document.getElementById('suggestedCards');
+  var list = document.getElementById('cardsList');
+  
+  if (selectedCards.length === 0) {
+    section.classList.remove('hidden');
+    list.innerHTML = '<div class="text-sm text-slate-500">Связи не найдены. Попробуйте использовать термины из онтокарт (соборность, дар, архонт, исход, различение и т.д.)</div>';
+    return;
+  }
+  
+  var html = '';
+  for (var j = 0; j < selectedCards.length; j++) {
+    var id = selectedCards[j];
+    var name = CARD_NAMES[id] || id;
+    html += '<div class="flex items-center gap-3 p-3 bg-slate-900/60 border border-slate-700 rounded-lg">'
+         + '<input type="checkbox" checked data-card="' + id + '" class="w-4 h-4 accent-amber-400">'
+         + '<div class="flex-1">'
+         + '<div class="text-sm font-medium text-amber-400">' + name + '</div>'
+         + '<div class="text-xs text-slate-500 font-mono">' + id + '</div>'
+         + '</div></div>';
+  }
+  
+  list.innerHTML = html;
+  section.classList.remove('hidden');
+}
+
+/* ================= СОХРАНЕНИЕ ================= */
+function saveInsight() {
+  var text = document.getElementById('insightText').value.trim();
+  if (!text) {
+    alert('Инсайт пуст');
+    return;
+  }
+  
+  /* Собираем выбранные карты */
+  var cards = [];
+  var checkboxes = document.querySelectorAll('#cardsList input[type=checkbox]:checked');
+  for (var i = 0; i < checkboxes.length; i++) {
+    cards.push(checkboxes[i].getAttribute('data-card'));
+  }
+  
+  var insight = {
+    id: 'ins_' + Date.now(),
+    text: text,
+    cards: cards,
+    created_at: new Date().toISOString(),
+    status: 'draft',
+    task_created: false
+  };
+  
+  /* Сохраняем в localStorage */
+  var insights = [];
+  try {
+    var stored = localStorage.getItem('soma144_insights');
+    if (stored) insights = JSON.parse(stored);
+  } catch(e) {}
+  
+  insights.unshift(insight);
+  localStorage.setItem('soma144_insights', JSON.stringify(insights));
+  
+  /* Сброс формы */
+  document.getElementById('insightText').value = '';
+  document.getElementById('suggestedCards').classList.add('hidden');
+  selectedCards = [];
+  
+  /* Обновляем список */
+  renderInsights();
+  
+  /* Уведомление */
+  showToast('Инсайт сохранён · ' + cards.length + ' связей');
+}
+
+function renderInsights() {
+  var insights = [];
+  try {
+    var stored = localStorage.getItem('soma144_insights');
+    if (stored) insights = JSON.parse(stored);
+  } catch(e) {}
+  
+  var list = document.getElementById('insightsList');
+  var count = document.getElementById('insightCount');
+  count.textContent = insights.length + ' записей';
+  
+  if (insights.length === 0) {
+    list.innerHTML = '<div class="text-center py-6 text-slate-500 text-sm">Пока пусто. Зафиксируйте первый инсайт выше.</div>';
+    return;
+  }
+  
+  var html = '';
+  for (var i = 0; i < insights.length; i++) {
+    var ins = insights[i];
+    var date = new Date(ins.created_at);
+    var dateStr = date.toLocaleDateString('ru-RU') + ' ' + date.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+    
+    html += '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-4 space-y-2">'
+         + '<div class="flex justify-between items-start gap-3">'
+         + '<div class="flex-1 text-sm text-slate-300 leading-relaxed">' + escapeHtml(ins.text) + '</div>'
+         + '<button onclick="deleteInsight(\'' + ins.id + '\')" class="text-slate-500 hover:text-red-400 text-xs shrink-0">✕</button>'
+         + '</div>'
+         + '<div class="flex flex-wrap items-center gap-2 text-xs">';
+    
+    if (ins.cards && ins.cards.length > 0) {
+      html += '<span class="text-teal-400">' + ins.cards.length + ' связей</span>';
+      for (var j = 0; j < Math.min(ins.cards.length, 3); j++) {
+        var name = CARD_NAMES[ins.cards[j]] || ins.cards[j];
+        html += '<span class="px-2 py-0.5 bg-slate-700 rounded text-slate-400">' + name + '</span>';
+      }
+      if (ins.cards.length > 3) html += '<span class="text-slate-500">+' + (ins.cards.length - 3) + '</span>';
+    }
+    
+    html += '<span class="ml-auto text-slate-500">' + dateStr + '</span>';
+    html += '</div></div>';
+  }
+  
+  list.innerHTML = html;
+}
+
+function deleteInsight(id) {
+  if (!confirm('Удалить инсайт?')) return;
+  
+  var insights = [];
+  try {
+    var stored = localStorage.getItem('soma144_insights');
+    if (stored) insights = JSON.parse(stored);
+  } catch(e) {}
+  
+  insights = insights.filter(function(i) { return i.id !== id; });
+  localStorage.setItem('soma144_insights', JSON.stringify(insights));
+  renderInsights();
+}
+
+function escapeHtml(text) {
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function showToast(message) {
+  var toast = document.createElement('div');
+  toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-teal-500 text-slate-900 px-6 py-3 rounded-lg font-semibold text-sm shadow-2xl fade z-50';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.remove(); }, 2500);
+}
+
+/* ================= СТАРТ ================= */
+document.addEventListener('DOMContentLoaded', function() {
+  renderInsights();
+});
+</script>
+</body>
+</html>
