@@ -231,7 +231,9 @@ function mTribes(){
     h+='<div onclick="mPickT(\''+TORDER[i]+'\')" class="cursor-pointer bg-slate-700/40 hover:bg-slate-700 border border-slate-600 hover:border-amber-400 rounded-xl p-4 transition">'
      +'<div class="font-bold text-amber-400">'+t.n+'</div>'
      +'<div class="text-xs text-teal-300 mt-1">'+t.gift+'</div>'
-     +'<div class="text-[10px] text-slate-500 mt-2">тень: '+t.shadow+'</div></div>';
+     +'<div class="text-[10px] text-slate-500 mt-2">тень: '+t.shadow+'</div>'
+     +(t.description?'<div class="text-[10px] text-slate-400 mt-2 leading-relaxed">'+t.description.substring(0,80)+(t.description.length>80?'…':'')+'</div>':'')
+     +'</div>';
   }
   el("mirrorBox").innerHTML=h+'</div></div>';
 }
@@ -245,7 +247,9 @@ function mApostles(){
     a=APOSTLES[AORDER[i]];
     h+='<div onclick="mPickA(\''+AORDER[i]+'\')" class="cursor-pointer bg-slate-700/40 hover:bg-slate-700 border border-slate-600 hover:border-teal-400 rounded-xl p-4 transition">'
      +'<div class="font-bold text-teal-400 text-sm">'+a.n+'</div>'
-     +'<div class="text-xs text-slate-300 mt-1">'+a.gift+'</div></div>';
+     +'<div class="text-xs text-slate-300 mt-1">'+a.gift+'</div>'
+     +(a.description?'<div class="text-[10px] text-slate-400 mt-2 leading-relaxed">'+a.description.substring(0,80)+(a.description.length>80?'…':'')+'</div>':'')
+     +'</div>';
   }
   el("mirrorBox").innerHTML=h+'</div></div>';
 }
@@ -282,10 +286,14 @@ function mResult(){
      +'<div class="grid md:grid-cols-2 gap-4">'
      +'<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-4">'
      +'<div class="text-xs uppercase text-amber-400 mb-2">Стояние · '+t.n+'</div>'
-     +'<div class="text-sm text-slate-300 space-y-1"><div><b>Дар:</b> '+t.gift+'</div><div><b class="text-red-400">Тень:</b> '+t.shadow+'</div><div><b>Призвание:</b> '+t.call+'</div></div></div>'
+     +'<div class="text-sm text-slate-300 space-y-1"><div><b>Дар:</b> '+t.gift+'</div><div><b class="text-red-400">Тень:</b> '+t.shadow+'</div><div><b>Призвание:</b> '+t.call+'</div>'
+     +(t.description?'<div class="text-xs text-slate-400 mt-2 italic">'+t.description+'</div>':'')
+     +'</div></div>'
      +'<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-4">'
      +'<div class="text-xs uppercase text-teal-400 mb-2">Поток · '+a.n+'</div>'
-     +'<div class="text-sm text-slate-300 space-y-1"><div><b>Дар:</b> '+a.gift+'</div><div><b class="text-red-400">Тень:</b> '+a.shadow+'</div><div><b>Призвание:</b> '+a.call+'</div></div></div></div>'
+     +'<div class="text-sm text-slate-300 space-y-1"><div><b>Дар:</b> '+a.gift+'</div><div><b class="text-red-400">Тень:</b> '+a.shadow+'</div><div><b>Призвание:</b> '+a.call+'</div>'
+     +(a.description?'<div class="text-xs text-slate-400 mt-2 italic">'+a.description+'</div>':'')
+     +'</div></div></div>'
      +'<div class="mt-4 bg-slate-900/60 border border-slate-700 rounded-lg p-4 text-sm text-slate-300">'
      +'<b class="text-slate-100">Рабочая гипотеза:</b> ты держишь «'+t.gift.toLowerCase()+'» и несёшь это через «'+a.gift.toLowerCase()+'». '
      +'Риск на стыке: '+t.shadow.toLowerCase()+' усиливается '+a.shadow.toLowerCase()+'. '
