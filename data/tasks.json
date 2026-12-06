@@ -1,0 +1,140 @@
+{
+  "schema": "tasks",
+  "version": "1.0.0",
+  "timestamp": "2026-12-06T00:00:00Z",
+  "items": [
+    {
+      "task_id": "task_003",
+      "task_type": "respond",
+      "title": "Ответить Алексею про дар и долг",
+      "description": "Разобрать ситуацию с руководителем через принцип #ЭКОМ_ДАР_ВЫХОД_01. Дар — когда из избытка, долг — когда из страха.",
+      "priority": "high",
+      "status": "pending",
+      "entity": {"type": "author", "id": "vk_123456", "name": "Алексей Петров"},
+      "linked_entities": [{"type": "ontocard", "id": "#ЭКОМ_ДАР_ВЫХОД_01"}],
+      "assigned_to": null,
+      "created_at": "2026-12-05T14:30:00Z",
+      "due_date": "2026-12-07T18:00:00Z",
+      "metadata": {"auto_created": true, "source_event_id": "evt_001"}
+    },
+    {
+      "task_id": "task_004",
+      "task_type": "crystallize",
+      "title": "Кристаллизовать инсайт про ностальгию",
+      "description": "Елена предложила тему: различение ностальгии и культурной памяти. Прогнать через #ПРОТОКОЛ_ИЗВОД_01, оформить как онтокарту.",
+      "priority": "medium",
+      "status": "pending",
+      "entity": {"type": "ontocard", "id": "#НАПРАВЛЕНИЕ_РУССКИЙ_ИСХОД_01", "name": "Русский исход"},
+      "linked_entities": [
+        {"type": "ontocard", "id": "#ПРОТОКОЛ_ИЗВОД_01"},
+        {"type": "author", "id": "tg_567890", "name": "Елена Волкова"}
+      ],
+      "assigned_to": null,
+      "created_at": "2026-12-03T17:00:00Z",
+      "due_date": "2026-12-10T18:00:00Z",
+      "metadata": {"auto_created": true, "source_event_id": "evt_009"}
+    },
+    {
+      "task_id": "task_005",
+      "task_type": "verify",
+      "title": "Верифицировать карту #ПРОТОКОЛ_ИЗВОД_01",
+      "description": "Карта прошла первичную модерацию. Проверить соответствие архонт-фильтру и 7 шагам протокола. Передать модератору типа Левий.",
+      "priority": "high",
+      "status": "in_progress",
+      "entity": {"type": "ontocard", "id": "#ПРОТОКОЛ_ИЗВОД_01", "name": "Протокол Извод"},
+      "linked_entities": [{"type": "moderator", "id": "mod_001", "name": "Левий-Иоанн"}],
+      "assigned_to": "mod_001",
+      "created_at": "2026-12-03T15:00:00Z",
+      "due_date": "2026-12-08T18:00:00Z",
+      "metadata": {"auto_created": false}
+    },
+    {
+      "task_id": "task_006",
+      "task_type": "scan_blogger",
+      "title": "Сканировать философский канал",
+      "description": "Дмитрий предлагает сотрудничество. Перед этим — прогнать его последние 50 постов через архонт-фильтр. Проверить на elitist_knowledge_trap и simulacrum_trap.",
+      "priority": "medium",
+      "status": "in_progress",
+      "entity": {"type": "blogger", "id": "blog_001", "name": "Философский канал"},
+      "linked_entities": [
+        {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_ИСХОД_01"},
+        {"type": "author", "id": "max_345678", "name": "Дмитрий Сидоров"}
+      ],
+      "assigned_to": null,
+      "created_at": "2026-12-04T18:45:00Z",
+      "due_date": "2026-12-09T18:00:00Z",
+      "metadata": {"auto_created": true, "source_event_id": "evt_003"}
+    },
+    {
+      "task_id": "task_007",
+      "task_type": "publish",
+      "title": "Опубликовать разбор про современный Египет",
+      "description": "Карта #АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01 верифицирована. Подготовить пост для ВК по таксономии #ПРОТОКОЛ_ИНТЕГРАЦИЯ_ВК_01. Соотношение 30/70 (диагностика/дар).",
+      "priority": "low",
+      "status": "pending",
+      "entity": {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01", "name": "Современный Египет"},
+      "linked_entities": [{"type": "ontocard", "id": "#ПРОТОКОЛ_ИНТЕГРАЦИЯ_ВК_01"}],
+      "assigned_to": null,
+      "created_at": "2026-12-05T11:30:00Z",
+      "due_date": "2026-12-12T18:00:00Z",
+      "metadata": {"auto_created": false}
+    },
+    {
+      "task_id": "task_008",
+      "task_type": "collaborate",
+      "title": "Ответить Сергею по проекту",
+      "description": "Сергей запустил проект по методологии. Дать обратную связь, предложить включение в соборную ячейку. Его тип ruvim-petr — нужен в контуре.",
+      "priority": "high",
+      "status": "in_progress",
+      "entity": {"type": "project", "id": "proj_001", "name": "Проект Сергея"},
+      "linked_entities": [{"type": "author", "id": "max_234567", "name": "Сергей Николаев"}],
+      "assigned_to": null,
+      "created_at": "2026-12-02T13:30:00Z",
+      "due_date": "2026-12-06T18:00:00Z",
+      "metadata": {"auto_created": true, "source_event_id": "evt_007"}
+    },
+    {
+      "task_id": "task_001",
+      "task_type": "respond",
+      "title": "Ответить Марии про архонтные паттерны",
+      "description": "Мария узнала себя в 'современном Египете'. Ответить с теплом (Левий), дать ссылку на протокол исхода.",
+      "priority": "high",
+      "status": "done",
+      "entity": {"type": "author", "id": "tg_789012", "name": "Мария Иванова"},
+      "linked_entities": [{"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01"}],
+      "assigned_to": null,
+      "created_at": "2026-12-05T12:00:00Z",
+      "due_date": "2026-12-05T18:00:00Z",
+      "metadata": {"auto_created": true, "source_event_id": "evt_002", "completed_at": "2026-12-04T17:30:00Z"}
+    },
+    {
+      "task_id": "task_002",
+      "task_type": "crystallize",
+      "title": "Кристаллизовать инсайт про архонтные паттерны",
+      "description": "Инсайт превращён в онтокарту #АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01. Задача закрыта.",
+      "priority": "medium",
+      "status": "done",
+      "entity": {"type": "ontocard", "id": "#АРХ_ЕГИПЕТ_СОВРЕМЕННЫЙ_01", "name": "Современный Египет"},
+      "linked_entities": [],
+      "assigned_to": null,
+      "created_at": "2026-12-01T10:00:00Z",
+      "due_date": "2026-12-03T18:00:00Z",
+      "metadata": {"auto_created": true, "completed_at": "2026-12-02T14:00:00Z"}
+    },
+    {
+      "task_id": "task_009",
+      "task_type": "respond",
+      "title": "Отклонить спам от Ивана",
+      "description": "Спам про криптовалюту. Архивировать, в чёрный список.",
+      "priority": "low",
+      "status": "cancelled",
+      "entity": {"type": "author", "id": "vk_901234", "name": "Иван Смирнов"},
+      "linked_entities": [],
+      "assigned_to": null,
+      "created_at": "2026-12-03T22:15:00Z",
+      "due_date": null,
+      "metadata": {"auto_created": false, "cancelled_at": "2026-12-03T22:20:00Z", "reason": "spam"}
+    }
+  ],
+  "honesty_note": "Демо-данные. ID задач task_001 и task_002 согласованы с events.json (evt_003 и evt_008). ID сущностей согласованы с inbox.json."
+}
