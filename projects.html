@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проекты · Соборное Тело</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="nav.js" defer></script>
+<style>
+  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  .fade{animation:f .2s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .st-ready{background:#22c55e;color:#fff}
+  .st-in_development{background:#fbbf24;color:#0f172a}
+  .st-postponed{background:#64748b;color:#fff}
+  .layer-core{border-left:4px solid #fbbf24}
+  .layer-interface{border-left:4px solid #14b8a6}
+  .layer-education{border-left:4px solid #a78bfa}
+  .layer-business{border-left:4px solid #f97316}
+  .layer-direction{border-left:4px solid #ef4444}
+  .layer-integration{border-left:4px solid #3b82f6}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+  <header class="space-y-2">
+    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Спецификация Рунет 2.0</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Проекты</h1>
+    <p id="subtitle" class="text-slate-400 text-sm">Загрузка проектов…</p>
+  </header>
+
+  <!-- СТАТИСТИКА -->
+  <section id="stats" class="grid grid-cols-2 md:grid-cols-5 gap-3 fade"></section>
+
+  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
+    <div class="grid md:grid-cols-[1fr_200px_200px] gap-3">
+      <input id="q" type="text" placeholder="Поиск по названию, описанию…"
+        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fStatus" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все статусы</option>
+        <option value="ready">Готово</option>
+        <option value="in_development">В разработке</option>
+        <option value="postponed">Отложено</option>
+      </select>
+      <select id="fLayer" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        <option value="">Все слои</option>
+        <option value="core">Ядро</option>
+        <option value="interface">Интерфейс</option>
+        <option value="education">Образование</option>
+        <option value="business">Бизнес</option>
+        <option value="direction">Направление</option>
+        <option value="integration">Интеграция</option>
+      </select>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="setView('cards')" class="vbtn text-xs px-3 py-1 rounded border transition">Карточки</button>
+      <button onclick="setView('list')" class="vbtn text-xs px-3 py-1 rounded border transition">Список</button>
+      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- ВЫВОД -->
+  <section id="out" class="fade"></section>
+
+  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+</main>
+
+<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+  Проекты · данные: data/projects.json · состояние вида в URL и браузере
+</footer>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
+  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
+    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
+      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+  </div>
+</div>
+
+<script>
+/* ============ СОСТОЯНИЕ ============ */
+var ALL = [];
+var SHOWN = [];
+var VIEW = 'cards';
+var LS = 'soma144_projects';
+
+function el(id){ return document.getElementById(id); }
+function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function statusName(s){ return {ready:'Готово',in_development:'В разработке',postponed:'Отложено'}[s]||s; }
+function layerName(l){ return {core:'Ядро',interface:'Интерфейс',education:'Образование',business:'Бизнес',direction:'Направление',integration:'Интеграция'}[l]||l; }
+
+/* ============ ЗАГРУЗКА ============ */
+function load(){
+  fetch('data/projects.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      ALL = d.projects || [];
+      restore();
+      el('honesty').textContent = d.honesty_note || '';
+      bind();
+      apply();
+    })
+    .catch(function(e){
+      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
+        + '<div class="text-red-400 font-bold mb-2">Проекты не загружены</div>'
+        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
+      el('subtitle').textContent = 'Ошибка загрузки';
+    });
+}
+
+/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
+function save(){
+  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW})); }catch(e){}
+}
+function restore(){
+  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
+  if(m) v = decodeURIComponent(m[1]);
+  try{
+    var s = localStorage.getItem(LS);
+    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; }
+  }catch(e){}
+  if(['cards','list'].indexOf(v)===-1) v='cards';
+  VIEW = v;
+}
+
+/* ============ ФИЛЬТРЫ ============ */
+function apply(){
+  var q = el('q').value.toLowerCase().trim();
+  var st = el('fStatus').value;
+  var ly = el('fLayer').value;
+  SHOWN = ALL.filter(function(p){
+    if(st && p.status!==st) return false;
+    if(ly && p.layer!==ly) return false;
+    if(q){
+      var hay = (p.name + ' ' + p.description + ' ' + p.id).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+  SHOWN.sort(function(a,b){
+    var so = {ready:0,in_development:1,postponed:2};
+    if(so[a.status]!==so[b.status]) return so[a.status]-so[b.status];
+    return b.progress - a.progress;
+  });
+  renderStats();
+  render();
+  markViewButtons();
+  save();
+}
+
+function renderStats(){
+  var c = {ready:0,in_development:0,postponed:0,total_progress:0};
+  for(var i=0;i<ALL.length;i++){
+    c[ALL[i].status] = (c[ALL[i].status]||0)+1;
+    c.total_progress += ALL[i].progress;
+  }
+  var avg = ALL.length>0 ? Math.round(c.total_progress/ALL.length) : 0;
+  var h = '';
+  h += statCard('Всего', ALL.length, 'text-slate-300');
+  h += statCard('Готово', c.ready, 'text-green-400');
+  h += statCard('В разработке', c.in_development, 'text-amber-400');
+  h += statCard('Отложено', c.postponed, 'text-slate-400');
+  h += statCard('Средний прогресс', avg+'%', 'text-teal-400');
+  el('stats').innerHTML = h;
+  el('subtitle').innerHTML = 'Показано <b class="text-teal-400">'+SHOWN.length+'</b> из <b class="text-slate-300">'+ALL.length+'</b>';
+}
+
+function statCard(label, count, cls){
+  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
+       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
+       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+}
+
+function setView(v){
+  VIEW = v;
+  var url = window.location.pathname + '?view=' + v;
+  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
+  markViewButtons(); render(); save();
+  window.dispatchEvent(new Event('navrefresh'));
+}
+
+function markViewButtons(){
+  var b = document.querySelectorAll('.vbtn'), i, on;
+  for(i=0;i<b.length;i++){
+    on = b[i].textContent.toLowerCase()===VIEW;
+    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
+      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
+          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
+  }
+}
+
+function resetFilters(){ el('q').value=''; el('fStatus').value=''; el('fLayer').value=''; apply(); }
+
+/* ============ КАРТОЧКИ ============ */
+function renderCards(){
+  if(!SHOWN.length) return empty();
+  var h = '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">', i, p;
+  for(i=0;i<SHOWN.length;i++){
+    p = SHOWN[i];
+    h += '<div onclick="openProject('+i+')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-amber-400 rounded-xl p-4 transition layer-'+p.layer+' space-y-3">'
+      +  '<div class="flex items-start justify-between gap-2">'
+      +  '<div class="flex-1 min-w-0">'
+      +  '<div class="flex items-center gap-2 flex-wrap mb-1">'
+      +  '<span class="st-'+p.status+' text-[10px] px-2 py-0.5 rounded font-bold uppercase">'+statusName(p.status)+'</span>'
+      +  '<span class="text-[10px] text-slate-500 font-mono">'+esc(p.id)+'</span>'
+      +  '</div>'
+      +  '<div class="font-bold text-amber-400 text-sm leading-snug">'+esc(p.name)+'</div>'
+      +  '</div></div>'
+      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc(p.description.substring(0,120))+(p.description.length>120?'…':'')+'</div>'
+      +  '<div class="space-y-1">'
+      +  '<div class="flex justify-between text-[10px] text-slate-500"><span>Прогресс</span><span>'+p.progress+'%</span></div>'
+      +  '<div class="h-1.5 bg-slate-700 rounded"><div class="h-1.5 bg-gradient-to-r from-amber-500 to-teal-400 rounded" style="width:'+p.progress+'%"></div></div>'
+      +  '</div>'
+      +  '<div class="flex justify-between items-center pt-2 border-t border-slate-700">'
+      +  '<span class="text-[10px] text-teal-400">'+layerName(p.layer)+'</span>'
+      +  '<span class="text-[10px] text-slate-500">'+p.modules.length+' мод.'+(p.ontocards.length>0?' · '+p.ontocards.length+' карт':'')+'</span>'
+      +  '</div>'
+      +  '</div>';
+  }
+  return h+'</div>';
+}
+
+/* ============ СПИСОК ============ */
+function renderList(){
+  if(!SHOWN.length) return empty();
+  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
+     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
+     + '<tr><th class="text-left px-3 py-2">Статус</th><th class="text-left px-3 py-2">Название</th>'
+     + '<th class="text-left px-3 py-2">Слой</th><th class="text-left px-3 py-2">Прогресс</th></tr></thead><tbody>', i, p;
+  for(i=0;i<SHOWN.length;i++){
+    p = SHOWN[i];
+    h += '<tr onclick="openProject('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer layer-'+p.layer+'">'
+      +  '<td class="px-3 py-2"><span class="st-'+p.status+' text-[10px] px-2 py-0.5 rounded font-bold uppercase">'+statusName(p.status)+'</span></td>'
+      +  '<td class="px-3 py-2 text-amber-400 text-xs">'+esc(p.name)+'</td>'
+      +  '<td class="px-3 py-2 text-teal-400 text-xs">'+layerName(p.layer)+'</td>'
+      +  '<td class="px-3 py-2 text-xs text-slate-300">'+p.progress+'%</td></tr>';
+  }
+  return h+'</tbody></table></div>';
+}
+
+function empty(){
+  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет проектов по выбранным фильтрам</div>';
+}
+
+function render(){
+  var map = {cards:renderCards, list:renderList};
+  el('out').innerHTML = (map[VIEW]||renderCards)();
+}
+
+/* ============ МОДАЛКА ============ */
+function openProject(i){
+  var p = SHOWN[i]; if(!p) return;
+  el('mTitle').textContent = p.name;
+  function row(label, val, cls){
+    if(val===undefined || val===null || val==='') return '';
+    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
+         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+  }
+  var mods = '', cards = '', deps = '';
+  if(p.modules.length>0){
+    mods = '<div class="flex flex-wrap gap-2">';
+    for(var j=0;j<p.modules.length;j++){ mods += '<span class="text-xs px-2 py-1 bg-slate-700 rounded text-slate-300">'+esc(p.modules[j])+'</span>'; }
+    mods += '</div>';
+  }
+  if(p.ontocards.length>0){
+    cards = '<div class="flex flex-wrap gap-2">';
+    for(var k=0;k<p.ontocards.length;k++){ cards += '<span class="text-xs px-2 py-1 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(p.ontocards[k])+'</span>'; }
+    cards += '</div>';
+  }
+  if(p.dependencies.length>0){
+    deps = '<div class="flex flex-wrap gap-2">';
+    for(var l=0;l<p.dependencies.length;l++){ deps += '<span class="text-xs px-2 py-1 bg-slate-700 rounded text-slate-400">'+esc(p.dependencies[l])+'</span>'; }
+    deps += '</div>';
+  }
+  
+  el('mBody').innerHTML =
+      '<div class="flex flex-wrap gap-2 mb-3">'
+    + '<span class="st-'+p.status+' text-xs px-2 py-1 rounded font-bold uppercase">'+statusName(p.status)+'</span>'
+    + '<span class="text-xs text-slate-500 font-mono">'+esc(p.id)+'</span>'
+    + '<span class="text-xs px-2 py-1 bg-slate-700 rounded text-teal-400">'+layerName(p.layer)+'</span>'
+    + '</div>'
+    + row('Описание', esc(p.description))
+    + '<div class="space-y-2">'
+    + '<div class="flex justify-between text-xs text-slate-500"><span>Прогресс</span><span>'+p.progress+'%</span></div>'
+    + '<div class="h-2 bg-slate-700 rounded"><div class="h-2 bg-gradient-to-r from-amber-500 to-teal-400 rounded" style="width:'+p.progress+'%"></div></div>'
+    + '</div>'
+    + '<div class="grid grid-cols-2 gap-4 text-xs">'
+    + row('Создан', new Date(p.created_at).toLocaleDateString('ru-RU'))
+    + row('Обновлён', new Date(p.updated_at).toLocaleDateString('ru-RU'))
+    + '</div>'
+    + (mods ? row('Модули', mods) : '')
+    + (cards ? row('Онтокарты', cards) : '')
+    + (deps ? row('Зависимости', deps) : '');
+  el('modal').classList.remove('hidden');
+  el('modal').classList.add('flex');
+}
+function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
+
+/* ============ СОБЫТИЯ ============ */
+function bind(){
+  el('q').addEventListener('input', apply);
+  el('fStatus').addEventListener('change', apply);
+  el('fLayer').addEventListener('change', apply);
+  var b=document.querySelectorAll('.vbtn'), i;
+  for(i=0;i<b.length;i++){
+    b[i].addEventListener('click', function(){ setView(this.textContent.toLowerCase()); });
+  }
+  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+}
+
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
