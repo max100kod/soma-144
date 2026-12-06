@@ -147,18 +147,18 @@
       "created_at": "2026-11-10T00:00:00Z",
       "updated_at": "2026-12-01T00:00:00Z"
     },
-    {
+     {
       "id": "PROJ_LINIARIUM_01",
       "name": "Линиарий · Карта бифуркаций",
-      "description": "Визуализация исторических узлов бифуркаций: Орда, Смута, Уложение 1649, Красный Египет, Цифровой Вавилон.",
-      "status": "postponed",
-      "progress": 10,
+      "description": "Интерактивная визуализация исторических узлов с режимами Линия/Гобелен/Матрица и встроенным архонт-фильтром.",
+      "status": "ready",
+      "progress": 100,
       "layer": "interface",
-      "modules": [],
+      "modules": ["liniarium.html", "data/liniarium_dataset.json"],
       "ontocards": ["#ИСТ_ОРДА_ЯРЛЫК_01", "#ИСТ_СМУТА_ШУЙСКИЕ_01", "#ИСТ_УЛОЖЕНИЕ_1649_01"],
       "dependencies": ["PROJ_RUS_EXODUS_01"],
       "created_at": "2026-11-20T00:00:00Z",
-      "updated_at": "2026-11-25T00:00:00Z"
+      "updated_at": "2026-12-06T00:00:00Z"
     },
     {
       "id": "PROJ_VK_01",
