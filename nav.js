@@ -32,7 +32,7 @@ var PAGES = [
   { id: "filter", file: "filter.html", title: "Архонт-фильтр", status: "live", sub: [] },
   { id: "projects", file: "projects.html", title: "Проекты", status: "live", sub: [] },
   { id: "exodus", file: "russian-exodus.html", title: "Русский исход", status: "live", sub: [] },
-  { id: "liniarium", file: "liniarium.html", title: "Линиарий", status: "live", sub: [] }
+  { id: "liniarium", file: "liniarium.html", title: "Линиарий", status: "live", sub: [] },
 ];
 
 function navCurrentFile() {
