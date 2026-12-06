@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ЛИНИАРИЙ · Карта культурных кодов</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
 <script src="nav.js" defer></script>
 <style>
 :root{
@@ -297,7 +298,7 @@ svg text{user-select:none;pointer-events:none}
   </div>
   <div class="hsp"></div>
   <span class="pill" id="storePill">хранилище</span>
-  <span class="pill" style="border-color:rgba(224,165,38,.5);color:var(--gold-hi);background:rgba(224,165,38,.08)">MVP v1.0</span>
+  <span class="pill" style="border-color:rgba(224,165,38,.5);color:var(--gold-hi);background:rgba(224,165,38,.08)">MVP v1.1</span>
  </div>
 </header>
 
@@ -428,7 +429,7 @@ svg text{user-select:none;pointer-events:none}
 </main>
 
 <footer>
- <span>ЛИНИАРИЙ · карта культурных кодов · самостоятельный проект · MVP</span>
+ <span>ЛИНИАРИЙ · карта культурных кодов · самостоятельный проект · MVP v1.1</span>
  <span>Код привязан к истории · узел = развилка · гобелен = пересечение</span>
 </footer>
 <div class="toast" id="toast"></div>
@@ -445,7 +446,7 @@ function cl(v,a,b){return Math.max(a,Math.min(b,v));}
 var STORE=(function(){var ok=false;try{localStorage.setItem('__lp','1');localStorage.removeItem('__lp');ok=true}catch(e){}var m={};return{get:function(k){if(ok){try{return localStorage.getItem(k)}catch(e){ok=false}}return m.hasOwnProperty(k)?m[k]:null},set:function(k,v){m[k]=v;if(ok){try{localStorage.setItem(k,v)}catch(e){ok=false}}},ok:function(){return ok}}})();
 function rj(k,f){try{var r=STORE.get(k);if(!r)return f;var p=JSON.parse(r);return p&&typeof p==='object'?p:f}catch(e){return f}}
 
-/* ═══ КОНСТАНТЫ (будут дополнены из JSON) ═══ */
+/* ═══ КОНСТАНТЫ ═══ */
 var TRIBES=[], APOS=[], CARDS=[], REGIONS={};
 var TI={}, AI={};
 var LV={root:{n:'корень',a:90,sh:'d',c:'#e0a526'},trunk:{n:'ствол',a:45,sh:'c',c:'#a08c5b'},branch:{n:'ветвь',a:15,sh:'p',c:'#9c907a'}};
@@ -554,6 +555,65 @@ function depthArc(it){var nd=it.nd,d=nd.depth||0;if(!d)return null;
   var fr=d/4,a0=-Math.PI/2,a1=a0+2*Math.PI*fr;
   var x0=it.x+rr*Math.cos(a0),y0=it.y+rr*Math.sin(a0),x1=it.x+rr*Math.cos(a1),y1=it.y+rr*Math.sin(a1);
   return el('path',{d:'M'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+rr+' '+rr+' 0 '+(fr>.5?1:0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1),fill:'none',stroke:'#e0a526','stroke-width':1.6,opacity:.75,'pointer-events':'none'});}
+
+/* ═══ ЗАГРУЗКА ДАННЫХ ═══ */
+function initData() {
+  fetch('data/liniarium_dataset.json?v=' + Date.now())
+    .then(function(r) {
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(json) {
+      TRIBES = json.matrix.tribes || [];
+      APOS = json.matrix.apostles || [];
+      CARDS = json.cards || [];
+      
+      REGIONS = {};
+      if(json.entities && json.entities.region) {
+        json.entities.region.forEach(function(reg) {
+          REGIONS[reg.id] = {
+            name: reg.name,
+            line: reg.line,
+            code: reg.code,
+            accent: reg.accent,
+            era: reg.era,
+            hinge: reg.hinge,
+            nodes: []
+          };
+        });
+      }
+      if(json.entities && json.entities.node) {
+        json.entities.node.forEach(function(node) {
+          if(REGIONS[node.region]) {
+            REGIONS[node.region].nodes.push(N(node));
+          }
+        });
+      }
+      
+      LAYERS = json.layers || [];
+      DETS = json.detectors || [];
+      RFLAGS = json.rflags || [];
+      GOB_SYNC = json.gobelin ? json.gobelin.sync || [] : [];
+      GOB_INFL = json.gobelin ? json.gobelin.influence || [] : [];
+      GOB_ANTI = json.gobelin ? json.gobelin.antipode || [] : [];
+      
+      TRIBES.forEach(function(t,i){t.ix=i;TI[t.id]=t;});
+      APOS.forEach(function(a,i){a.ix=i;AI[a.id]=a;});
+      Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
+      
+      buildFilters();
+      syncFilters();
+      try {
+        render();
+        fitView();
+      } catch(e) {
+        fault('первичная отрисовка', e);
+      }
+    })
+    .catch(function(e) {
+      fault('загрузка данных', e);
+    });
+}
 
 /* ═══ РЕНДЕР ЛИНИИ ═══ */
 function renderLine(){
@@ -886,7 +946,7 @@ function openNode(id,alt){
   if(a.flags.length)h+='<div style="margin-top:8px">'+a.flags.map(function(x){return'<div class="rf"><i></i><div><b>'+esc(x.n)+'</b><br><span>'+esc(x.hint)+'</span></div></div>';}).join('')+'</div>';
   h+='<div style="font-size:10px;color:#6d6355;margin-top:8px;line-height:1.5">Оценка построена по ключевым словам и служит подсказкой. Решение принимает краевед.</div></div>';
   if((nd.cards||[]).length){h+='<div class="f oc w"><h4>Онтокарты ядра</h4><div class="oclist">'
-  +nd.cards.map(function(c){var cc=CARDS.find(x=>x.id===c);return'<span class="octag" data-c="'+esc(c)+'" title="'+esc(cc?cc.n+' · '+cc.c:'карта вне реестра')+'">'+esc(c)+'</span>';}).join('')+'</div></div>';}
+  +nd.cards.map(function(c){var cc=CARDS.find(function(x){return x.id===c});return'<span class="octag" data-c="'+esc(c)+'" title="'+esc(cc?cc.n+' · '+cc.c:'карта вне реестра')+'">'+esc(c)+'</span>';}).join('')+'</div></div>';}
   if(nd.optics){h+='<div class="f w" style="border-left:3px solid #4f8f7b"><h4 style="color:#84cbb2">Оптики узла</h4><div class="ot">'
   +nd.optics.map(function(x){return'<button type="button" data-o="'+esc(x.id)+'">'+esc(x.n)+'</button>';}).join('')
   +'</div><div class="otx" id="otx"></div><div class="oau" id="oau"></div></div>';}
@@ -990,71 +1050,6 @@ function render(){
   renderRegs();renderChips();renderLayers();renderCards();renderNoteList();renderNodes();renderCap();renderLeg();syncHeader();
   if(!isMx){clampView();applyView();}}
 function setMode(m){MODE=m;pUI();$('#drawer').classList.remove('open');SEL=null;render();if(m!=='mx')fitView();}
-
-/* ═══ ЗАГРУЗКА ДАННЫХ И СТАРТ ═══ */
-function initData() {
-  return fetch('data/liniarium_dataset.json?v=' + Date.now())
-    .then(r => {
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(json => {
-      // Маппинг данных из JSON в глобальные переменные, ожидаемые логикой
-      TRIBES = json.matrix.tribes || [];
-      APOS = json.matrix.apostles || [];
-      CARDS = json.cards || [];
-      
-      // Преобразование массива регионов в объект REGIONS
-      REGIONS = {};
-      if(json.entities && json.entities.region) {
-        json.entities.region.forEach(reg => {
-          REGIONS[reg.id] = {
-            name: reg.name,
-            line: reg.line,
-            code: reg.code,
-            accent: reg.accent,
-            era: reg.era,
-            hinge: reg.hinge,
-            nodes: []
-          };
-        });
-      }
-      if(json.entities && json.entities.node) {
-        json.entities.node.forEach(node => {
-          if(REGIONS[node.region]) {
-            REGIONS[node.region].nodes.push(N(node));
-          }
-        });
-      }
-      
-      LAYERS = json.layers || [];
-      DETS = json.detectors || [];
-      RFLAGS = json.rflags || [];
-      GOB_SYNC = json.gobelin ? json.gobelin.sync || [] : [];
-      GOB_INFL = json.gobelin ? json.gobelin.influence || [] : [];
-      GOB_ANTI = json.gobelin ? json.gobelin.antipode || [] : [];
-      
-      // Инициализация индексов
-      TRIBES.forEach(function(t,i){t.ix=i;TI[t.id]=t;});
-      APOS.forEach(function(a,i){a.ix=i;AI[a.id]=a;});
-      Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
-      
-      buildFilters();
-      syncFilters();
-      try {
-        render();
-        fitView();
-      } catch(e) {
-        fault('первичная отрисовка', e);
-      }
-    })
-    .catch(e => {
-      fault('загрузка данных', e);
-      $('#out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Не удалось загрузить data/liniarium_dataset.json</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
-    });
-}
 
 /* ═══ СОБЫТИЯ ═══ */
 $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m);});});
