@@ -29,7 +29,8 @@ var PAGES = [
   { id: "inbox",    file: "inbox.html",    title: "Inbox",    status: "live", sub: [] },
   { id: "timeline", file: "timeline.html", title: "Таймлайн", status: "live", sub: [] },
   { id: "tasks",    file: "tasks.html",    title: "Задачи",   status: "live", sub: [] },
-  { id: "filter", file: "filter.html", title: "Архонт-фильтр", status: "live", sub: [] },   
+  { id: "filter", file: "filter.html", title: "Архонт-фильтр", status: "live", sub: [] },
+  { id: "projects", file: "projects.html", title: "Проекты", status: "live", sub: [] },
 ];
 
 function navCurrentFile() {
