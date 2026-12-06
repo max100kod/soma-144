@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Древо онтокарт · Соборное Тело</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="core-ui.css">
+  <script src="nav.js"></script>
+</head>
+<body class="min-h-screen">
+  <main class="onto-container">
+    <header class="mb-8">
+      <h1 class="text-4xl font-bold text-amber-400 mb-2">Древо онтокарт</h1>
+      <p class="text-slate-400">Онтологическое ядро v2.70 · 479 карт</p>
+    </header>
+
+    <div class="grid lg:grid-cols-[300px_1fr] gap-6">
+      <aside class="space-y-4">
+        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Поиск</label>
+          <input type="text" id="searchInput" placeholder="ID или название..." 
+                 class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Тип</label>
+          <select id="typeFilter" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+            <option value="all">Все типы</option>
+            <option value="принцип">Принципы</option>
+            <option value="протокол">Протоколы</option>
+            <option value="инструмент">Инструменты</option>
+            <option value="проект">Проекты</option>
+            <option value="направление">Направления</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+          <label class="block text-xs uppercase tracking-wider text-teal-400 mb-2">Чистота</label>
+          <select id="purityFilter" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+            <option value="0">Все</option>
+            <option value="75">≥ 75%</option>
+            <option value="85">≥ 85%</option>
+            <option value="95">≥ 95%</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4 text-sm">
+          <div class="text-slate-400">Всего: <span id="totalCount" class="text-amber-400 font-bold">0</span></div>
+          <div class="text-slate-400">Показано: <span id="filteredCount" class="text-teal-400 font-bold">0</span></div>
+        </div>
+      </aside>
+
+      <section id="treeContainer" class="space-y-4">
+        <div class="text-center py-12 text-slate-500">Загрузка каталога...</div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="if(event.target===this)closeModal()">
+    <div class="bg-slate-800 border border-slate-600 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-start mb-4">
+        <h2 id="modalTitle" class="text-2xl font-bold text-amber-400"></h2>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <div id="modalContent" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    let catalog = [];
+    let filtered = [];
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('data/catalog.json');
+        const data = await res.json();
+        catalog = data.cards || [];
+        filtered = [...catalog];
+        updateStats();
+        renderTree();
+      } catch (e) {
+        document.getElementById('treeContainer').innerHTML = 
+          '<div class="text-center py-12 text-red-400">Ошибка загрузки каталога</div>';
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('totalCount').textContent = catalog.length;
+      document.getElementById('filteredCount').textContent = filtered.length;
+    }
+
+    function renderTree() {
+      const container = document.getElementById('treeContainer');
+      
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="text-center py-12 text-slate-500">Нет карт по выбранным фильтрам</div>';
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(card => {
+        const cat = card.category || 'без категории';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(card);
+      });
+
+      let html = '';
+      Object.keys(groups).sort().forEach(cat => {
+        html += `
+          <div class="bg-slate-800/50 border border-slate-700 rounded-lg overflow-hidden">
+            <div class="px-4 py-3 bg-slate-700/50 border-b border-slate-600 flex justify-between items-center">
+              <h3 class="font-bold text-teal-400">${cat}</h3>
+              <span class="text-xs text-slate-400">${groups[cat].length} карт</span>
+            </div>
+            <div class="divide-y divide-slate-700">
+              ${groups[cat].map(card => `
+                <div onclick="openCard('${card.id}')" class="px-4 py-3 hover:bg-slate-700/30 cursor-pointer transition">
+                  <div class="flex justify-between items-start gap-4">
+                    <div class="flex-1">
+                      <div class="font-semibold text-amber-400">${card.name}</div>
+                      <div class="text-xs text-slate-500 mt-1">${card.id}</div>
+                      <div class="text-xs text-slate-400 mt-2">${card.description || ''}</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-xs text-teal-400">${card.type}</div>
+                      <div class="text-xs text-slate-400 mt-1">${card.purity}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openCard(id) {
+      const card = catalog.find(c => c.id === id);
+      if (!card) return;
+
+      document.getElementById('modalTitle').textContent = card.name;
+      document.getElementById('modalContent').innerHTML = `
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">ID</div>
+          <div class="text-slate-300 font-mono text-xs">${card.id}</div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Тип</div>
+          <div class="text-slate-300">${card.type}</div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Категория</div>
+          <div class="text-slate-300">${card.category}</div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Чистота</div>
+          <div class="text-teal-400 font-bold">${card.purity}</div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Описание</div>
+          <div class="text-slate-300">${card.description || 'Нет описания'}</div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-teal-400 mb-1">Якорь</div>
+          <div class="text-2xl text-amber-400">${card.armenian_anchor || '—'}</div>
+        </div>
+      `;
+      document.getElementById('modal').classList.remove('hidden');
+      document.getElementById('modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+      document.getElementById('modal').classList.remove('flex');
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+      const purity = parseInt(document.getElementById('purityFilter').value);
+
+      filtered = catalog.filter(card => {
+        if (search && !card.id.toLowerCase().includes(search) && !card.name.toLowerCase().includes(search)) return false;
+        if (type !== 'all' && card.type !== type) return false;
+        const p = parseInt(card.purity);
+        if (p < purity) return false;
+        return true;
+      });
+
+      updateStats();
+      renderTree();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('typeFilter').addEventListener('change', applyFilters);
+    document.getElementById('purityFilter').addEventListener('change', applyFilters);
+
+    document.addEventListener('DOMContentLoaded', loadCatalog);
+  </script>
+</body>
+</html>
