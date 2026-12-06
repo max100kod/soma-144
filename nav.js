@@ -27,8 +27,8 @@ var PAGES = [
     sub: []
   },
   { id: "inbox",    file: "inbox.html",    title: "Inbox",    status: "live", sub: [] },
-  { id: "timeline", file: "timeline.html", title: "Таймлайн", status: "planned", sub: [] },
-  { id: "tasks",    file: "tasks.html",    title: "Задачи",   status: "planned", sub: [] }
+  { id: "timeline", file: "timeline.html", title: "Таймлайн", status: "live", sub: [] },
+  { id: "tasks",    file: "tasks.html",    title: "Задачи",   status: "live", sub: [] }
 ];
 
 function navCurrentFile() {
