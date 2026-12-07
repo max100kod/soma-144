@@ -392,8 +392,11 @@ function N(o){o.integrity=o.integrity===undefined?.6:o.integrity;o.depth=o.depth
 function soulName(t,a){var k=t+'|'+a;if(NAMED[k])return NAMED[k];var T=TI[t],A=AI[a];if(!T||!A)return '—';return T.ar.split(' ')[0]+' · '+A.gift.split(' ')[0];}
 
 function analyze(d){
-var t=((d.essence&&d.essence.event||'')+' '+(d.essence&&d.essence.bifurcation_point||'')+' '+(d.essence&&d.essence.core||'')+' '+(d.essence&&d.essence.question||'')).toLowerCase();
-var hits=[],score=0;
+var ev=(d.essence&&d.essence.event)||(d.fact||'');
+var bp=(d.essence&&d.essence.bifurcation_point)||(d.alt||'');
+var co=(d.essence&&d.essence.core)||(d.pattern||'');
+var qu=(d.essence&&d.essence.question)||(d.question||'');
+var t=(ev+' '+bp+' '+co+' '+qu).toLowerCase();var hits=[],score=0;
 DETS.forEach(function(x){var n=0;x.kw.forEach(function(k){if(t.indexOf(k)>=0)n++;});if(n){hits.push({id:x.id,n:x.n,sev:x.sev,c:n});score+=x.w*Math.min(n,2);}});
 var fl=[];RFLAGS.forEach(function(f){var h=false;f.kw.forEach(function(k){if(t.indexOf(k)>=0)h=true;});if(h)fl.push(f);});
 score=cl(Math.round(score+fl.length*12),0,100);
@@ -410,7 +413,7 @@ var NOTES=rj(K_NOTES,null);
 if(!NOTES||typeof NOTES!=='object')NOTES={};
 RORDER.forEach(function(k){if(!Array.isArray(NOTES[k]))NOTES[k]=[];});
 var SCOPE='region';
-var F={q:'',tribe:'',apostle:'',line:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,card:'',sort:'year'};
+var F={q:'',tribe:'',apos:'',line:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,card:'',sort:'year'};
 Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
 var SEL=null,OPT='tim';
 var GEO={step:34,space:106,width:3,range:52,glow:55};
@@ -424,7 +427,7 @@ function pass(n){
 if(!F.levels[n.level])return false;
 if(!F.outs[n.outcome])return false;
 if(F.tribe&&n.tribe!==F.tribe)return false;
-if(F.apostle&&n.apostle!==F.apostle)return false;
+if(F.apos&&n.apos!==F.apos)return false;
 if(F.line&&(!n.lines||n.lines.indexOf(F.line)===-1))return false;
 if((n.depth||1)<F.depth)return false;
 if((n.integrity||0)*100<F.int)return false;
@@ -539,7 +542,7 @@ if(nd.terminal)g.appendChild(tx(x,y+66,'МЫ ЗДЕСЬ · фактически'
 var hit=el('circle',{cx:x,cy:y,r:22,fill:'transparent','pointer-events':'all'});
 hit.style.cursor='pointer';
 hit.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)pick(nd.id);});
-var tt=document.createElementNS(NS,'title');tt.textContent=nd.year+' · '+nd.title+'\n'+soulName(nd.tribe,nd.apostle)+' · риск '+a.score;
+var tt=document.createElementNS(NS,'title');tt.textContent=nd.year+' · '+nd.title+'\n'+soulName(nd.tribe,nd.apos)+' · риск '+a.score;
 hit.appendChild(tt);g.appendChild(hit);chart.appendChild(g);}
 
 function drawNotes(L){var list=NOTES[REGION]||[];
@@ -608,7 +611,7 @@ g.appendChild(el('circle',{cx:x,cy:y,r:rr,fill:OUT[nd.outcome].c,stroke:'#fff8e6
 if(ok&&a.risk==='hi')g.appendChild(el('circle',{cx:x+9,cy:y-9,r:3,fill:'#c4553d','pointer-events':'none'}));
 var h=el('circle',{cx:x,cy:y,r:13,fill:'transparent','pointer-events':'all'});h.style.cursor='pointer';
 h.addEventListener('click',function(e){e.stopPropagation();if(pan.moved)return;REGION=k;SEL=nd.id;pUI();render();openNode(nd.id);});
-var t=document.createElementNS(NS,'title');t.textContent=R.name+' · '+nd.year+' · '+nd.title+'\n'+soulName(nd.tribe,nd.apostle);h.appendChild(t);
+var t=document.createElementNS(NS,'title');t.textContent=R.name+' · '+nd.year+' · '+nd.title+'\n'+soulName(nd.tribe,nd.apos);h.appendChild(t);
 g.appendChild(h);chart.appendChild(g);});});
 var ly=612;chart.appendChild(tx(30,ly,'Легенда:',{fill:'#9c907a','font-size':10.5}));
 chart.appendChild(el('rect',{x:104,y:ly-11,width:17,height:13,rx:3,fill:'#c4553d',opacity:.3}));
@@ -626,28 +629,27 @@ renderMini();}
 function el2(tag,cls){var d=document.createElement(tag);if(cls)d.className=cls;return d;}
 function renderMx(){
 var ns=scopeNodes(),grid=$('#mxgrid');grid.innerHTML='';
-var counts={};ns.forEach(function(n){if(!pass(n))return;if(n.tribe&&n.apostle){var k=n.tribe+'|'+n.apostle;counts[k]=(counts[k]||0)+1;}});
-grid.appendChild(el2('div','mxcor'));
+var counts={};ns.forEach(function(n){if(!pass(n))return;if(n.tribe&&n.apos){var k=n.tribe+'|'+n.apos;counts[k]=(counts[k]||0)+1;}});grid.appendChild(el2('div','mxcor'));
 APOS.forEach(function(a){var h=el2('div','mxh');h.textContent=a.n;h.title=a.n+' — '+a.role;grid.appendChild(h);});
 TRIBES.forEach(function(t){
 var rh=el2('div','mxrh');rh.innerHTML='<i>'+t.sym+'</i>'+esc(t.n);rh.title=t.n+' — '+t.role+' · дар: '+t.gift;grid.appendChild(rh);
 APOS.forEach(function(a){
 var k=t.id+'|'+a.id,c=counts[k]||0;
-var cell=el2('div','mxc'+(c?' has':'')+(F.tribe===t.id&&F.apostle===a.id?' sel':''));
+var cell=el2('div','mxc'+(c?' has':'')+(F.tribe===t.id&&F.apos===a.id?' sel':''));
 cell.textContent=c||'';
 if(c){var alpha=cl(.24+c*.19,.24,1);cell.style.background='linear-gradient(150deg,rgba(224,165,38,'+alpha+'),rgba(255,215,106,'+(alpha*.85)+'))';cell.style.borderColor='rgba(255,215,106,.6)';}
 cell.title=t.n+' × '+a.n+'\n'+soulName(t.id,a.id)+'\n'+t.role+' / '+a.role+'\nузлов: '+c;
 cell.addEventListener('click',function(){
-if(F.tribe===t.id&&F.apostle===a.id){F.tribe='';F.apostle='';showToast('Отбор по типу снят');}
-else{F.tribe=t.id;F.apostle=a.id;showToast(t.n+' × '+a.n+' · '+soulName(t.id,a.id)+' · '+c+' узл.');}
+if(F.tribe===t.id&&F.apos===a.id){F.tribe='';F.apos='';showToast('Отбор по типу снят');}
+else{F.tribe=t.id;F.apos=a.id;showToast(t.n+' × '+a.n+' · '+soulName(t.id,a.id)+' · '+c+' узл.');}
 syncFilters();render();});
 grid.appendChild(cell);});});
 var bar=$('#mxbar');bar.innerHTML='';
 [0,1,2,3,4].forEach(function(c){var i=document.createElement('i');
 var al=c?cl(.24+c*.19,.24,1):0;i.style.background=c?'rgba(224,165,38,'+al+')':'#241d14';
 i.style.border='1px solid '+(c?'rgba(255,215,106,.5)':'#3a3126');bar.appendChild(i);});
-var tribes={},cells=0;ns.forEach(function(n){if(!pass(n))return;if(n.tribe)tribes[n.tribe]=1;if(n.tribe&&n.apostle)cells++;});
-var uniq={};ns.forEach(function(n){if(pass(n)&&n.tribe&&n.apostle)uniq[n.tribe+'|'+n.apostle]=1;});
+var tribes={},cells=0;ns.forEach(function(n){if(!pass(n))return;if(n.tribe)tribes[n.tribe]=1;if(n.tribe&&n.apos)cells++;});
+var uniq={};ns.forEach(function(n){if(pass(n)&&n.tribe&&n.apos)uniq[n.tribe+'|'+n.apos]=1;});
 var tc=Object.keys(tribes).length,uc=Object.keys(uniq).length;
 $('#maamL').textContent=tc+' / 12';$('#maamLF').style.width=(tc/12*100)+'%';
 $('#maamD').textContent=uc+' / 144';$('#maamDF').style.width=(uc/144*100)+'%';}
@@ -739,7 +741,7 @@ if(!vs.length){box.innerHTML='<div class="empty">Отбор не дал узло
 vs.forEach(function(n){var a=analyze(n);
 var b=el2('button','nrow'+(SEL===n.id?' on':''));b.type='button';
 b.innerHTML='<span class="ny">'+esc(n.year)+'</span><span class="nt">'+esc(n.title)+'</span><span class="nr '+a.risk+'">'+a.score+'</span>';
-b.title=(SCOPE==='all'?((REGIONS[n._r]?REGIONS[n._r].name:'')+' · '):'')+soulName(n.tribe,n.apostle)+' · глубина '+(n.depth||1)+'/4';
+b.title=(SCOPE==='all'?((REGIONS[n._r]?REGIONS[n._r].name:'')+' · '):'')+soulName(n.tribe,n.apos)+' · глубина '+(n.depth||1)+'/4';
 b.addEventListener('click',function(){if(SCOPE==='all'&&n._r!==REGION){REGION=n._r;pUI();}SEL=n.id;render();openNode(n.id)});
 box.appendChild(b)})}
 function syncHeader(){
@@ -764,14 +766,14 @@ for(var j=0;j<ns.length;j++)if(ns[j].id===id)return{n:ns[j],r:RORDER[i],i:j};}re
 function pick(id,alt){SEL=id;try{render()}catch(e){showToast('Сбой отрисовки: '+e.message,true);return}openNode(id,!!alt)}
 function openNode(id,alt){
 var f=findNode(id);if(!f)return;var nd=f.n,lv=LV[nd.level],o=OUT[nd.outcome],a=analyze(nd);
-var T=TI[nd.tribe],A=AI[nd.apostle];
+var T=TI[nd.tribe],A=AI[nd.apos];
 $('#dy').innerHTML=esc(nd.year)+'<small>'+esc(nd.id)+'</small>';
 $('#dtt').textContent=nd.title;
 $('#dbd').innerHTML='<span class="bg2 '+nd.level+'">'+(lv.sh==='d'?'◆':lv.sh==='c'?'●':'·')+' '+lv.n+' · '+lv.a+'°</span>'
 +(nd.key?'<span class="bg2 key">★ ключевой</span>':'')+(nd.terminal?'<span class="bg2 root">открыт</span>':'')
 +'<span class="bg2" style="border-color:'+o.c+';color:'+o.c+'">'+o.n+'</span>'
 +'<span class="bg2">глубина '+nd.depth+'/4</span>'
-+(T&&A?'<span class="bg2 mx">'+esc(T.sym)+' '+esc(soulName(nd.tribe,nd.apostle))+'</span>':'');
++(T&&A?'<span class="bg2 mx">'+esc(T.sym)+' '+esc(soulName(nd.tribe,nd.apos))+'</span>':'');
 
 var h='';
 
@@ -826,7 +828,7 @@ h+='</div>';
 
 /* ТИП ДУШИ */
 if(T&&A){h+='<div class="f mx w"><h4>Матрица 12×12 · тип души узла</h4><div class="soul"><div class="soulg">'+esc(T.sym)+'</div>'
-+'<div class="soult"><b>'+esc(soulName(nd.tribe,nd.apostle))+'</b><small>'+esc(T.n)+' × '+esc(A.n)+' · '+esc(T.role)+' / '+esc(A.role)+'</small></div></div>'
++'<div class="soult"><b>'+esc(soulName(nd.tribe,nd.apos))+'</b><small>'+esc(T.n)+' × '+esc(A.n)+' · '+esc(T.role)+' / '+esc(A.role)+'</small></div></div>'
 +'<div class="kv"><span>Дар: <b>'+esc(T.gift)+'</b></span><span>Вызов: <b>'+esc(T.ch)+'</b></span><span>Сезон: <b>'+esc(T.se||'—')+'</b></span><span>Модус: <b>'+esc(A.gift)+'</b></span></div></div>';}
 
 /* АРХОНТ-ФИЛЬТР */
@@ -886,10 +888,10 @@ $('#dcp').addEventListener('click',function(){copyNode(nd,f.r);});
 $('#drawer').classList.add('open');
 if(alt)setTimeout(function(){var x=$('#dbody .f.alt');if(x)x.scrollIntoView({behavior:'smooth',block:'nearest'});},80);}
 function closeNode(){$('#drawer').classList.remove('open');SEL=null;try{render()}catch(e){showToast('Сбой отрисовки: '+e.message,true)}}
-function copyNode(nd,r){var a=analyze(nd),T=TI[nd.tribe],A=AI[nd.apostle];
+function copyNode(nd,r){var a=analyze(nd),T=TI[nd.tribe],A=AI[nd.apos];
 var t=nd.year+' · '+nd.title+'\nРегион: '+(REGIONS[r]?REGIONS[r].name:'')+'\nУровень: '+LV[nd.level].n+' ('+LV[nd.level].a+'°) · исход: '+OUT[nd.outcome].n
 +'\nЦелостность '+Math.round(nd.integrity*100)+'% · глубина '+nd.depth+'/4'
-+(T&&A?'\nТип души: '+T.n+' × '+A.n+' — '+soulName(nd.tribe,nd.apostle):'')
++(T&&A?'\nТип души: '+T.n+' × '+A.n+' — '+soulName(nd.tribe,nd.apos):'')
 +'\nРиск фрагментации: '+a.score+'/100 · слои '+a.lp+'/'+a.lt
 +'\n\nСуть: '+(nd.essence?nd.essence.event:'')
 +'\nЯдро: '+(nd.essence?nd.essence.core:'')
@@ -928,7 +930,7 @@ var ob=$('#fOut');ob.innerHTML='';Object.keys(OUT).forEach(function(k){var b=el2
 b.textContent=OUT[k].n;b.dataset.k=k;
 b.addEventListener('click',function(){F.outs[k]=F.outs[k]?0:1;b.classList.toggle('on',!!F.outs[k]);render();});ob.appendChild(b);});}
 function syncFilters(){
-$('#fTribe').value=F.tribe;$('#fApos').value=F.apostle;$('#fLine').value=F.line;$('#q').value=F.q;$('#sort').value=F.sort;
+$('#fTribe').value=F.tribe;$('#fApos').value=F.apos;$('#fLine').value=F.line;$('#q').value=F.q;$('#sort').value=F.sort;
 $('#fDepth').value=F.depth;$('#oDepth').textContent=F.depth;
 $('#fInt').value=F.int;$('#oInt').textContent=F.int+'%';
 $('#fRisk').value=F.risk;$('#oRisk').textContent=F.risk;
@@ -937,7 +939,7 @@ $$('#fOut .ch').forEach(function(b){b.classList.toggle('on',!!F.outs[b.dataset.k
 
 /* ═══ ЗАГРУЗКА ДАННЫХ ═══ */
 var LAYER_FNS={
-1:function(d){return !!(d.tribe&&d.apostle);},
+1:function(d){return !!(d.tribe&&d.apos);},
 2:function(d){return d.essence&&(d.essence.bifurcation_point||'').length>28;},
 3:function(d){return d.essence&&(d.essence.event||'').length>28&&(d.essence.core||'').length>22&&d.essence.event!==d.essence.core;},
 4:function(d){return d.essence&&(d.essence.question||'').length>18;},
@@ -958,7 +960,7 @@ var bifData=results[1];
 var matrixData=results[2];
 
 TRIBES=matrixData.matrix&&matrixData.matrix.tribes?matrixData.matrix.tribes:[];
-APOS=matrixData.matrix&&matrixData.matrix.apostles?matrixData.matrix.apostles:[];
+APOS=matrixData.matrix&&matrixData.matrix.aposs?matrixData.matrix.aposs:[];
 CARDS=matrixData.cards||[];
 
 REGIONS={};
@@ -1026,12 +1028,12 @@ $('#scope').addEventListener('change',function(){SCOPE=this.value;pUI();render()
 $('#q').addEventListener('input',function(){F.q=this.value;render();});
 $('#fLine').addEventListener('change',function(){F.line=this.value;render();});
 $('#fTribe').addEventListener('change',function(){F.tribe=this.value;render();});
-$('#fApos').addEventListener('change',function(){F.apostle=this.value;render();});
+$('#fApos').addEventListener('change',function(){F.apos=this.value;render();});
 $('#sort').addEventListener('change',function(){F.sort=this.value;render();});
 $('#fDepth').addEventListener('input',function(){F.depth=+this.value;$('#oDepth').textContent=this.value;render();});
 $('#fInt').addEventListener('input',function(){F.int=+this.value;$('#oInt').textContent=this.value+'%';render();});
 $('#fRisk').addEventListener('input',function(){F.risk=+this.value;$('#oRisk').textContent=this.value;render();});
-$('#bClear').addEventListener('click',function(){F.q='';F.tribe='';F.apostle='';F.line='';F.card='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
+$('#bClear').addEventListener('click',function(){F.q='';F.tribe='';F.apos='';F.line='';F.card='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
 Object.keys(F.levels).forEach(function(k){F.levels[k]=1;});Object.keys(F.outs).forEach(function(k){F.outs[k]=1;});
 syncFilters();render();showToast('Отбор сброшен');});
 $('#zi').addEventListener('click',function(){zoomAt(0.82)});
