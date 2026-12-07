@@ -992,9 +992,19 @@ GOB_ANTI=matrixData.gobelin&&matrixData.gobelin.antipode?matrixData.gobelin.anti
 
 if(bifData.relations){
 bifData.relations.forEach(function(rel){
-if(rel.type==='sync')GOB_SYNC.push(rel);
-else if(rel.type==='influence')GOB_INFL.push(rel);
-else if(rel.type==='antipode')GOB_ANTI.push(rel);
+if(rel.type==='sync'){
+  /* Нормализация: members → nodes для совместимости с renderGob() */
+  var normalized={l:rel.label||'',n:rel.name||'',c:rel.color||'#c4553d',nodes:rel.members||[],p:rel.pattern||''};
+  GOB_SYNC.push(normalized);
+}
+else if(rel.type==='influence'){
+  var normalized={f:[rel.from_region||'ru',rel.from],t:[rel.to_region||'ru',rel.to],l:rel.label||''};
+  GOB_INFL.push(normalized);
+}
+else if(rel.type==='antipode'){
+  var normalized={a:[rel.a_region||'novgorod',rel.a],b:[rel.b_region||'ru',rel.b],l:rel.label||''};
+  GOB_ANTI.push(normalized);
+}
 });
 }
 
