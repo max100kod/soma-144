@@ -153,13 +153,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ---------- МОДАЛКИ ---------- */
 .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(6,5,3,.84);backdrop-filter:blur(6px);display:none;justify-content:center;align-items:flex-start;padding:110px 14px 40px;overflow-y:auto}
 .modal-overlay.open{display:flex}
-.modal-box{width:min(640px,100%);background:linear-gradient(180deg,var(--surface),#151108);border:1px solid var(--gold);border-radius:15px;flex:none;animation:rise .25s ease both}
+.modal-box{width:min(640px,100%);max-height:calc(100vh - 150px);background:linear-gradient(180deg,var(--surface),#151108);border:1px solid var(--gold);border-radius:15px;flex:none;display:flex;flex-direction:column;overflow:hidden;animation:rise .25s ease both}
 .modal-box.wide{width:min(880px,100%)}
-.modal-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(23,19,11,.98);border-radius:15px 15px 0 0;z-index:2}
+.modal-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(23,19,11,.98);flex-shrink:0;z-index:2}
 .modal-head h3{font-family:var(--ser);font-size:16px;color:var(--gold-hi);flex:1;margin:0}
 .modal-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;flex:none;font-size:14px;transition:.15s}
 .modal-close:hover{border-color:var(--ember);color:#eec978}
-.modal-body{padding:16px 18px 19px}
+.modal-body{padding:16px 18px 19px;overflow-y:auto;flex:1}
 .m-row{margin-bottom:12px}
 .m-row .m-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 .m-row .m-val{font-size:13px;color:var(--cream);line-height:1.6}
