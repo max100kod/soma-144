@@ -8,102 +8,177 @@
 <link rel="stylesheet" href="common.css">
 <script src="nav.js" defer></script>
 <style>
+body{background:var(--bg);color:var(--cream);font-family:var(--san);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 22px 60px}
+section{margin-bottom:48px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--verdhi);border:1px solid rgba(79,143,123,.45);padding:3px 9px;border-radius:999px}
+.sec-title{font-family:var(--ser);font-size:22px;color:var(--gold-hi);letter-spacing:.02em}
+.sec-sub{font-size:12px;color:var(--dim)}
 .node{cursor:pointer;transition:filter .15s}
 .node:hover{filter:brightness(1.35)}
-.layout{max-width:1620px;margin:0 auto;padding:18px 22px 54px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
-.stage{position:relative;background:linear-gradient(180deg,var(--surface),#191510);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 26px 64px rgba(0,0,0,.42);animation:rise .6s .06s ease both;display:flex;flex-direction:column;min-height:600px}
-.sbar{display:flex;align-items:center;gap:9px;padding:11px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:linear-gradient(90deg,rgba(224,165,38,.05),transparent 44%,rgba(95,143,180,.045))}
-.rtag{font-family:var(--ser);font-size:13.5px;color:var(--gold-hi);display:flex;align-items:center;gap:8px;min-width:0}
-.rdot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);flex:none}
-.sbar .sp{flex:1}
-.cwrap{position:relative;flex:1;min-height:420px;background:radial-gradient(820px 320px at 50% 0%,rgba(224,165,38,.03),transparent 70%),#12100d;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#sotaSvg{max-width:100%;height:auto}
-.rail{display:flex;flex-direction:column;gap:13px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;padding-right:2px}
-.rail::-webkit-scrollbar{width:10px}
-.rail::-webkit-scrollbar-track{background:var(--bg2);border-radius:6px}
-.rail::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--bronze),var(--gold));border-radius:6px;border:2px solid var(--bg2)}
-.cap{padding:10px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6;background:linear-gradient(90deg,rgba(224,165,38,.05),transparent 58%)}
-.cap b{color:var(--gold-hi)}
-.tg{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--verdhi);border:1px solid rgba(79,143,123,.45);padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:1px}
-.mxc{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;position:relative;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--dim);transition:.14s;min-height:34px}
-.mxc:hover{border-color:var(--gold-hi);transform:scale(1.09);z-index:3}
-.mxc.has{color:#1a1409;font-weight:700}
-.mxc.sel{outline:2px solid var(--gold-hi);outline-offset:1px;z-index:4}
-.mxcor{border:none;background:none}
-.mxgrid{display:grid;grid-template-columns:104px repeat(12,minmax(38px,1fr));gap:3px;min-width:660px}
-.mxh{font-size:9px;color:var(--muted);text-align:center;padding:4px 2px;line-height:1.2;letter-spacing:.02em;writing-mode:vertical-rl;transform:rotate(180deg);height:74px;display:flex;align-items:center;justify-content:flex-start}
-.mxrh{font-size:10.5px;color:var(--bronze);display:flex;align-items:center;gap:6px;padding-right:6px;font-family:var(--ser);white-space:nowrap}
-.mxrh i{font-style:normal;color:var(--gold);font-size:12px;width:14px;text-align:center}
-.drawer{position:absolute;left:0;right:0;bottom:0;max-height:74%;overflow-y:auto;z-index:30;background:linear-gradient(180deg,rgba(28,23,16,.99),rgba(16,13,9,.995));border-top:1px solid var(--gold);box-shadow:0 -20px 56px rgba(0,0,0,.62);transform:translateY(103%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
-.drawer.open{transform:translateY(0)}
-.dh{display:flex;align-items:flex-start;gap:13px;padding:13px 17px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(22,18,10,.98);backdrop-filter:blur(9px);z-index:2}
-.dy{font-family:var(--ser);font-size:22px;color:var(--gold-hi);line-height:1;min-width:74px}
-.dy small{display:block;font-size:9px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;margin-top:4px;font-family:var(--san)}
-.dti{flex:1;min-width:0}
-.dti h3{font-family:var(--ser);font-size:17px;margin-bottom:5px}
-.bdr{display:flex;gap:5px;flex-wrap:wrap}
-.bg2{font-size:9px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.bg2.root{border-color:var(--gold);color:var(--gold-hi)}
-.bg2.trunk{border-color:var(--bronze);color:#cdb98d}
-.bg2.key{border-color:var(--verd);color:var(--verdhi)}
-.bg2.mx{border-color:#9b7fc4;color:#c3aae6}
-.dc{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;flex:none;font-size:14px}
-.dc:hover{border-color:var(--ember);color:#eec978}
-.db3{padding:14px 17px 17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
-.f.w{grid-column:1/-1}
-.f h4{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.f p{font-size:12.5px;line-height:1.6}
-.f.alt{border-left:3px solid var(--ash)}.f.alt h4{color:var(--ash)}
-.f.q{border-left:3px solid var(--verd)}.f.q h4{color:var(--verdhi)}
-.f.mx{border-left:3px solid #9b7fc4}.f.mx h4{color:#c3aae6}
-.soul{display:flex;gap:11px;align-items:center;margin-bottom:8px}
-.soulg{width:44px;height:44px;border-radius:11px;border:1px solid #9b7fc4;display:grid;place-items:center;font-family:var(--ser);font-size:17px;color:#c3aae6;background:rgba(155,127,196,.12);flex:none}
-.soult b{display:block;font-family:var(--ser);font-size:14px;color:var(--cream)}
-.soult small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-.kv{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
-.kv b{color:var(--cream)}
-.oclist{display:flex;flex-wrap:wrap;gap:5px}
-.octag{font-family:var(--mono);font-size:9.5px;padding:3px 8px;border-radius:6px;border:1px solid rgba(155,127,196,.45);color:#c3aae6;background:rgba(155,127,196,.09);cursor:pointer}
-.octag:hover{border-color:#c3aae6;background:rgba(155,127,196,.2)}
-.df{grid-column:1/-1;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.df .at{flex:1;font-size:10px;color:var(--dim);min-width:150px}
-footer{max-width:1620px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-svg text{user-select:none;pointer-events:none}
-@media(max-width:1200px){.layout{grid-template-columns:1fr}.rail{position:static;max-height:none}}
-@media(max-width:640px){.layout{padding:12px 11px 40px}.db3{grid-template-columns:1fr}.cwrap{min-height:340px}}
+.fade{animation:rise .3s ease both}
+.sota-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
+.sota-canvas{background:linear-gradient(180deg,var(--surface),#191510);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#sotaSvg{width:100%;height:auto;display:block}
+.info-box{min-height:200px}
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
+@media(min-width:768px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.sota-grid{grid-template-columns:1fr}}
+.ctx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.ctx-grid{grid-template-columns:1fr}}
+.mirror-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:12px}
+.mirror-step{color:var(--dim)}
+.mirror-step.on{color:var(--gold-hi);font-weight:600}
+.mirror-arrow{color:var(--line)}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:768px){.choice-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.choice-grid{grid-template-columns:repeat(4,1fr)}}
+.choice{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.16s;text-align:left}
+.choice:hover{border-color:var(--bronze);transform:translateY(-1px)}
+.choice.tribe:hover{border-color:var(--gold)}
+.choice.apos:hover{border-color:var(--verd)}
+.choice .c-name{font-family:var(--ser);font-size:13px;color:var(--gold-hi);margin-bottom:4px}
+.choice.apos .c-name{color:var(--verdhi)}
+.choice .c-gift{font-size:11px;color:var(--muted);line-height:1.4}
+.choice .c-shadow{font-size:10px;color:var(--dim);margin-top:4px}
+.choice .c-desc{font-size:10px;color:var(--dim);margin-top:6px;line-height:1.4;font-style:italic}
+.hook-box{background:rgba(224,165,38,.06);border:1px solid rgba(224,165,38,.25);border-radius:12px;padding:14px;margin-bottom:14px}
+.hook-line{font-size:13px;color:var(--gold-hi);font-style:italic;line-height:1.5}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.result-grid{grid-template-columns:1fr}}
+.result-item{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;line-height:1.6;color:var(--cream)}
+.result-item b{color:var(--cream)}
+.result-item .lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px}
+.trap-box{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:12px}
+.trap-box h5{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.trap-list{font-size:11px;color:var(--muted);line-height:1.6;padding-left:16px}
+.need-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.need-chip{font-size:10px;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--cream)}
+.synth-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:12px;line-height:1.6;color:var(--cream)}
+.synth-note{font-size:10px;color:var(--dim);font-style:italic;margin-top:8px}
+.back-btn{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 0;font-family:var(--san);transition:.15s}
+.back-btn:hover{color:var(--gold-hi)}
+.proto-list{font-size:12px;color:var(--cream);line-height:1.7;padding-left:20px;counter-reset:proto}
+.proto-list li{margin-bottom:6px}
+.proto-list li::marker{color:var(--gold);font-weight:600}
+.cell-box{font-size:12px;color:var(--muted);line-height:1.6}
+.cell-box .cell-type{font-family:var(--ser);font-size:16px;color:var(--gold-hi);margin-bottom:6px}
+.cell-box .cell-name{font-size:11px;color:var(--verdhi);margin-bottom:8px}
+.cell-box .cell-shadow{font-size:11px;color:var(--muted);margin-bottom:8px}
+.q-progress{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);margin-bottom:8px}
+.q-bar{height:4px;background:var(--surface2);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.q-fill{height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));transition:width .3s;border-radius:2px}
+.q-title{font-family:var(--ser);font-size:17px;color:var(--cream);margin-bottom:14px;line-height:1.4}
+.q-option{width:100%;text-align:left;padding:11px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--cream);font-size:12px;cursor:pointer;transition:.16s;font-family:var(--san);margin-bottom:8px;line-height:1.5}
+.q-option:hover{border-color:var(--gold);color:var(--gold-hi);transform:translateY(-1px)}
+.cal-result{text-align:center;padding:20px 0}
+.cal-result h3{font-family:var(--ser);font-size:26px;color:var(--gold-hi);margin-bottom:8px}
+.cal-result .cal-name{font-size:14px;color:var(--verdhi);margin-bottom:12px}
+.cal-result .cal-note{font-size:11px;color:var(--dim);max-width:480px;margin:0 auto 16px;line-height:1.5}
+.cal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <div class="bgfx"></div>
 
-<main class="layout">
- <section class="stage">
-  <div class="sbar">
-   <span class="rtag"><span class="rdot"></span><span>Сота Маамада</span><em>матрица 12×12</em></span>
-   <div class="sp"></div>
-  </div>
-  <div class="cwrap">
-   <svg id="sotaSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
-  </div>
-  <div class="cap" id="cap"><span class="tg">сота</span>Шесть вершин — стояния. Шесть граней — потоки. Центр — <b>Ա</b>. Клик по узлу раскрывает его дар, ловушку и контур связи.</div>
- </section>
+<main class="wrap">
 
- <aside class="rail">
-  <div class="panel">
-   <h2 class="h-gold" style="font-size:14px;margin-bottom:8px">Информация</h2>
-   <div id="infoPanel" style="min-height:120px;font-size:12px;color:var(--muted);line-height:1.6">Нажмите на узел соты или карточку ниже.</div>
-  </div>
-  <div class="panel">
-   <h2 class="h-gold" style="font-size:14px;margin-bottom:8px">12 медиаторов</h2>
-   <div id="cardsBox" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
-  </div>
- </aside>
+  <header style="text-align:center;margin-bottom:40px" class="fade">
+    <div class="sec-tag" style="margin-bottom:10px">Сота Маамада</div>
+    <h1 style="font-family:var(--ser);font-size:clamp(28px,5vw,42px);color:var(--gold-hi);line-height:1.15;margin-bottom:12px">У соборной ячейки <span style="color:var(--gold)">нет частной стенки</span></h1>
+    <p style="font-size:14px;color:var(--muted);max-width:640px;margin:0 auto;line-height:1.6">12 колен · 12 апостолов · 144 комбинации. Найди своё место в узоре и узнай, кто нужен рядом, чтобы контур замкнулся.</p>
+  </header>
+
+  <!-- I. СОТА -->
+  <section id="sota">
+    <div class="sec-head">
+      <span class="sec-tag">I · Анатомия соборности</span>
+      <span class="sec-title">Сота: 6 стояний и 6 потоков</span>
+    </div>
+    <div class="sota-grid">
+      <div class="sota-canvas">
+        <svg id="sotaSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div>
+        <div class="panel info-box" id="infoPanel"></div>
+        <div class="cards-grid" id="cardsBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. КОНТЕКСТ -->
+  <section id="context">
+    <div class="sec-head">
+      <span class="sec-tag">II · Контекст</span>
+      <span class="sec-title">Тело и Маамад</span>
+    </div>
+    <div class="ctx-grid">
+      <div class="panel">
+        <h3 class="h-gold" style="font-size:14px;margin-bottom:8px">Две оси</h3>
+        <p style="font-size:12px;color:var(--cream);line-height:1.6">Колено — <b>стояние</b>: что ты держишь. Апостол — <b>поток</b>: как ты это несёшь. Тип души есть их пересечение, а не сумма достоинств.</p>
+      </div>
+      <div class="panel">
+        <h3 class="h-gold" style="font-size:14px;margin-bottom:8px">Маамад</h3>
+        <p style="font-size:12px;color:var(--cream);line-height:1.6">Минимум 2 свидетеля. Локально 12 типов. Распределённо 144. Полнота достигается взаимодополняемостью, а не одинаковостью.</p>
+      </div>
+      <div class="panel">
+        <h3 class="h-gold" style="font-size:14px;margin-bottom:8px">Честность</h3>
+        <p style="font-size:12px;color:var(--cream);line-height:1.6">Полные тексты есть для 12 типов диагонали. Остальные 132 показаны как синтез осей и помечены явно. Тип не является пропуском или барьером.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. ЗЕРКАЛО -->
+  <section id="mirror">
+    <div class="sec-head">
+      <span class="sec-tag">III · Зеркало 144</span>
+      <span class="sec-title">Колено → Апостол → Тип</span>
+    </div>
+    <div class="mirror-nav" id="mirrorNav"></div>
+    <div class="panel" id="mirrorBox" style="min-height:420px"></div>
+  </section>
+
+  <!-- III.5 ПРИЗЫВ -->
+  <section id="call">
+    <div class="sec-head">
+      <span class="sec-tag">III.5 · Призыв 144</span>
+      <span class="sec-title">Сборка ячейки</span>
+    </div>
+    <div class="result-grid">
+      <div class="panel">
+        <h3 class="h-gold" style="font-size:14px;margin-bottom:10px">Протокол сборки</h3>
+        <ol class="proto-list">
+          <li>Определи свой тип через Калибровщик или Зеркало.</li>
+          <li>Найди свою тень — то, что ты не закроешь собой.</li>
+          <li>Позови не похожего, а недостающего.</li>
+          <li>Замкни контур: минимум 2 свидетеля, локально 12.</li>
+          <li>Проверяй состав раз в полгода: дар не застывает.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 class="h-gold" style="font-size:14px;margin-bottom:10px">Твоя ячейка сейчас</h3>
+        <div class="cell-box" id="cellBox">Тип не выбран. Пройди Калибровщик или выбери в Зеркале.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. КАЛИБРОВЩИК -->
+  <section id="cal">
+    <div class="sec-head">
+      <span class="sec-tag">IV · Калибровщик</span>
+      <span class="sec-title">7 вопросов</span>
+      <span class="sec-sub">Отвечай как есть, а не как правильно. Результат сохраняется в этом браузере.</span>
+    </div>
+    <div class="panel" id="calBox"></div>
+  </section>
+
 </main>
 
 <footer>
- <span>СОБОРНОЕ ТЕЛО · 144 · статика на GitHub Pages · vanilla JS</span>
- <span>сота = анатомия соборности · зеркало = диагностика · калибровщик = вопрос</span>
+  <span>СОБОРНОЕ ТЕЛО · 144 · статика на GitHub Pages · vanilla JS</span>
+  <span>сота = анатомия · зеркало = диагностика · калибровщик = вопрос</span>
 </footer>
 
 <script>
@@ -112,33 +187,37 @@ var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 /* ================= ДАННЫЕ ================= */
-var M = {}, VO = [], EO = [], PAIRS = [];
-var TRIBES = {}, APOSTLES = {}, FULL = {}, SCEN = [];
-var TORDER = ["ruvim","simeon","levi","iuda","dan","neffalim","gad","asir","issahar","zavulon","iosif","veniamin"];
-var AORDER = ["petr","andrey","iakov_zev","ioann","filipp","varfolomey","foma","matfey","iakov_alf","faddey","simon","matfiy"];
+var M={},VO=[],EO=[],PAIRS=[];
+var TRIBES={},APOSTLES={},FULL={},SCEN=[];
+var TORDER=["ruvim","simeon","levi","iuda","dan","neffalim","gad","asir","issahar","zavulon","iosif","veniamin"];
+var AORDER=["petr","andrey","iakov_zev","ioann","filipp","varfolomey","foma","matfey","iakov_alf","faddey","simon","matfiy"];
 
-function loadData() {
+function loadData(){
   return Promise.all([
-    fetch('data/mediators.json?v=' + Date.now()).then(function(r){return r.json();}),
-    fetch('data/tribes.json?v=' + Date.now()).then(function(r){return r.json();}),
-    fetch('data/apostles.json?v=' + Date.now()).then(function(r){return r.json();}),
-    fetch('data/full-types.json?v=' + Date.now()).then(function(r){return r.json();}),
-    fetch('data/scenarios.json?v=' + Date.now()).then(function(r){return r.json();})
-  ]).then(function(results) {
-    var med = results[0];
-    M = med.M; VO = med.VO; EO = med.EO; PAIRS = med.PAIRS;
-    TRIBES = results[1].TRIBES;
-    APOSTLES = results[2].APOSTLES;
-    FULL = results[3].FULL;
-    SCEN = results[4].SCEN;
-    geom(); drawSota(); drawInfo(); drawCards();
-  }).catch(function(e) {
-    console.error('Ошибка загрузки данных:', e);
+    fetch('data/mediators.json?v='+Date.now()).then(function(r){return r.json();}),
+    fetch('data/tribes.json?v='+Date.now()).then(function(r){return r.json();}),
+    fetch('data/apostles.json?v='+Date.now()).then(function(r){return r.json();}),
+    fetch('data/full-types.json?v='+Date.now()).then(function(r){return r.json();}),
+    fetch('data/scenarios.json?v='+Date.now()).then(function(r){return r.json();})
+  ]).then(function(results){
+    var med=results[0];
+    M=med.M;VO=med.VO;EO=med.EO;PAIRS=med.PAIRS;
+    TRIBES=results[1].TRIBES;
+    APOSTLES=results[2].APOSTLES;
+    FULL=results[3].FULL;
+    SCEN=results[4].SCEN;
+    geom();drawSota();drawInfo();drawCards();
+    loadCell();drawMirror();drawCell();calStart();
+  }).catch(function(e){
+    console.error('[СОТА] ошибка загрузки данных',e);
+    $('.wrap').innerHTML='<div class="panel" style="text-align:center;color:var(--ember)">Не удалось загрузить данные. Проверьте папку data/.</div>';
   });
 }
 
 /* ================= СОСТОЯНИЕ ================= */
-var selected=null, verts=[], edges=[];
+var selected=null,verts=[],edges=[];
+var mStep=1,mTribe=null,mApostle=null;
+var calIdx=0,calAns=[],calT={},calA={};
 
 function col(id,al){var m=M[id];return "hsla("+m.hue+",70%,"+(m.kind==="v"?42:52)+"%,"+(al===undefined?1:al)+")";}
 
@@ -154,7 +233,7 @@ function geom(){
   }
 }
 function drawSota(){
-  var svg=$('#sotaSvg'), h="",i,j,p;
+  var svg=$('#sotaSvg'),h="",i,j,p;
   h+='<polygon points="';
   for(i=0;i<verts.length;i++){h+=verts[i].x+","+verts[i].y+" ";}
   h+='" fill="rgba(224,165,38,0.04)" stroke="#3a352c" stroke-width="2"/>';
@@ -178,17 +257,18 @@ function drawSota(){
 }
 function drawInfo(){
   var b=$('#infoPanel'),m,p,i,pt="";
-  if(!selected){b.innerHTML='<span style="color:var(--dim)">Нажмите на узел соты или карточку ниже.</span>';return;}
+  if(!selected){b.innerHTML='<div style="text-align:center;padding:40px 0;color:var(--dim);font-size:12px">Нажми на узел соты или карточку ниже.<br><span style="font-size:10px">Круг — стояние (колено). Меньший круг — поток (грань).</span></div>';return;}
   m=M[selected];
-  for(i=0;i<PAIRS.length;i++){p=PAIRS[i];if(p.v1===selected||p.v2===selected||p.e===selected){pt='<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--verdhi)"><b>Контур '+M[p.v1].n+' → '+M[p.e].n+' → '+M[p.v2].n+':</b> '+p.why+'</div>';break;}}
-  b.innerHTML='<div style="animation:rise .3s ease both">'
-   +'<div style="font-size:18px;font-weight:600;color:var(--gold-hi);font-family:var(--ser)">'+m.n+'</div>'
-   +'<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:2px">'+(m.kind==="v"?"стояние":"поток")+' · '+m.role+'</div>'
-   +'<div style="margin-top:10px;font-size:12px;line-height:1.6;color:var(--cream)">'
+  for(i=0;i<PAIRS.length;i++){p=PAIRS[i];if(p.v1===selected||p.v2===selected||p.e===selected){pt='<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--verdhi);line-height:1.6"><b>Контур '+M[p.v1].n+' → '+M[p.e].n+' → '+M[p.v2].n+':</b> '+p.why+'</div>';break;}}
+  b.innerHTML='<div class="fade">'
+   +'<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">'
+   +'<h3 style="font-family:var(--ser);font-size:20px;color:var(--gold-hi)">'+m.n+'</h3>'
+   +'<span class="pill">'+(m.kind==="v"?"стояние":"поток")+'</span></div>'
+   +'<div style="font-size:12px;color:var(--muted);margin:6px 0 12px">'+m.role+'</div>'
+   +'<div style="font-size:12px;line-height:1.7;color:var(--cream)">'
    +'<div><b style="color:var(--cream)">Функция:</b> '+m.f+'</div>'
    +'<div><b style="color:var(--verdhi)">Дар сети:</b> '+m.g+'</div>'
-   +'<div><b style="color:#eec978">Ловушка:</b> '+m.sh+'</div>'
-   +'</div>'+pt+'</div>';
+   +'<div><b style="color:#eec978">Ловушка:</b> '+m.sh+'</div></div>'+pt+'</div>';
 }
 function drawCards(){
   var all=VO.concat(EO),box=$('#cardsBox'),h="",i,m;
@@ -202,8 +282,171 @@ function drawCards(){
 }
 function pick(id){selected=(selected===id?null:id);drawSota();drawInfo();drawCards();}
 
+/* ================= ЗЕРКАЛО ================= */
+function drawMirror(){
+  var nav=$('#mirrorNav'),labels=["1 · Колено","2 · Апостол","3 · Тип"],i;
+  var h='';
+  for(i=0;i<3;i++){
+    h+='<span class="mirror-step'+(mStep===i+1?' on':'')+'">'+labels[i]+'</span>';
+    if(i<2)h+='<span class="mirror-arrow">→</span>';
+  }
+  if(mStep>1)h+='<button class="btn" style="margin-left:auto;padding:5px 12px;font-size:11px" onclick="mReset()">Сбросить</button>';
+  nav.innerHTML=h;
+  if(mStep===1)mTribes();else if(mStep===2)mApostles();else mResult();
+}
+function mTribes(){
+  var box=$('#mirrorBox'),h='<div class="fade"><p style="font-size:12px;color:var(--muted);margin-bottom:14px">Колено — ось стояния. Что ты держишь по своей природе.</p><div class="choice-grid">',i,t;
+  for(i=0;i<TORDER.length;i++){
+    t=TRIBES[TORDER[i]];
+    h+='<button class="choice tribe" onclick="mPickT(\''+TORDER[i]+'\')">'
+     +'<div class="c-name">'+t.n+'</div>'
+     +'<div class="c-gift">'+t.gift+'</div>'
+     +'<div class="c-shadow">тень: '+t.shadow+'</div>'
+     +(t.description?'<div class="c-desc">'+esc(t.description.substring(0,80))+(t.description.length>80?'…':'')+'</div>':'')
+     +'</button>';
+  }
+  box.innerHTML=h+'</div></div>';
+}
+function mPickT(id){mTribe=id;mStep=2;drawMirror();}
+function mApostles(){
+  var box=$('#mirrorBox'),h='<div class="fade"><button class="back-btn" onclick="mBack()">← к коленам</button>'
+   +'<div style="font-size:12px;color:var(--muted);margin:8px 0 14px">Колено: <b style="color:var(--gold-hi)">'+TRIBES[mTribe].n+'</b> · Апостол — ось потока. Как ты несёшь то, что держишь.</p>'
+   +'<div class="choice-grid">',i,a;
+  for(i=0;i<AORDER.length;i++){
+    a=APOSTLES[AORDER[i]];
+    h+='<button class="choice apos" onclick="mPickA(\''+AORDER[i]+'\')">'
+     +'<div class="c-name">'+a.n+'</div>'
+     +'<div class="c-gift">'+a.gift+'</div>'
+     +(a.description?'<div class="c-desc">'+esc(a.description.substring(0,80))+(a.description.length>80?'…':'')+'</div>':'')
+     +'</button>';
+  }
+  box.innerHTML=h+'</div></div>';
+}
+function mPickA(id){mApostle=id;mStep=3;drawMirror();saveCell();}
+function mBack(){if(mStep===3){mStep=2;}else if(mStep===2){mStep=1;mTribe=null;}drawMirror();}
+function mReset(){mStep=1;mTribe=null;mApostle=null;drawMirror();}
+function mResult(){
+  var box=$('#mirrorBox'),k=mTribe+"-"+mApostle,f=FULL[k],t=TRIBES[mTribe],a=APOSTLES[mApostle],h,i;
+  h='<div class="fade"><button class="back-btn" onclick="mBack()">← к апостолам</button>';
+  if(f){
+    h+='<div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--verdhi);margin:8px 0 4px">полный текст · диагональ</div>'
+     +'<h3 style="font-family:var(--ser);font-size:22px;color:var(--gold-hi);margin-bottom:4px">'+f.name+'</h3>'
+     +'<div style="font-size:11px;color:var(--dim);margin-bottom:14px">'+t.n+' + '+a.n+'</div>'
+     +'<div class="hook-box">';
+    for(i=0;i<f.hook.length;i++){h+='<div class="hook-line">'+f.hook[i]+'</div>';}
+    h+='</div><div class="result-grid">'
+     +'<div class="result-item"><span class="lbl">Суть</span>'+f.es+'</div>'
+     +'<div class="result-item"><span class="lbl">Видишь</span>'+f.see+'</div>'
+     +'<div class="result-item"><span class="lbl" style="color:var(--ember)">Задевает</span>'+f.hurt+'</div>'
+     +'<div class="result-item"><span class="lbl" style="color:var(--verdhi)">Радость</span>'+f.joy+'</div></div>'
+     +'<div class="trap-box"><h5>Дар</h5><div style="font-size:12px;color:var(--cream)">'+f.gift+'</div>'
+     +'<h5 style="margin-top:10px;color:var(--ember)">Ловушка «'+f.trap.n+'»</h5><ul class="trap-list">';
+    for(i=0;i<f.trap.s.length;i++){h+='<li>'+f.trap.s[i]+'</li>';}
+    h+='</ul></div>'
+     +'<div class="need-row" style="align-items:center"><span style="font-size:11px;color:var(--verdhi);font-weight:600;margin-right:6px">Кого не хватает в ячейке:</span>';
+    for(i=0;i<f.need.length;i++){h+='<span class="need-chip">'+M[f.need[i].id].n+' — '+f.need[i].w+'</span>';}
+    h+='</div><div class="result-grid" style="margin-top:12px">'
+     +'<div class="result-item"><span class="lbl">Практика</span><ul style="padding-left:16px;font-size:12px;color:var(--cream);line-height:1.7">';
+    for(i=0;i<f.pr.length;i++){h+='<li>'+f.pr[i]+'</li>';}
+    h+='</ul></div>'
+     +'<div class="result-item" style="border-left:3px solid var(--ember)"><span class="lbl" style="color:var(--ember)">Не делай</span>'+f.not+'</div></div>';
+  }else{
+    h+='<div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#c3aae6;margin:8px 0 4px">синтез осей · полный текст в разработке</div>'
+     +'<h3 style="font-family:var(--ser);font-size:22px;color:var(--gold-hi);margin-bottom:14px">'+t.n+' + '+a.n+'</h3>'
+     +'<div class="result-grid">'
+     +'<div class="result-item"><span class="lbl">Стояние · '+t.n+'</span>'
+     +'<div><b>Дар:</b> '+t.gift+'</div><div><b style="color:var(--ember)">Тень:</b> '+t.shadow+'</div><div><b>Призвание:</b> '+t.call+'</div>'
+     +(t.description?'<div style="margin-top:8px;font-style:italic;color:var(--muted)">'+t.description+'</div>':'')+'</div>'
+     +'<div class="result-item"><span class="lbl" style="color:var(--verdhi)">Поток · '+a.n+'</span>'
+     +'<div><b>Дар:</b> '+a.gift+'</div><div><b style="color:var(--ember)">Тень:</b> '+a.shadow+'</div><div><b>Призвание:</b> '+a.call+'</div>'
+     +(a.description?'<div style="margin-top:8px;font-style:italic;color:var(--muted)">'+a.description+'</div>':'')+'</div></div>'
+     +'<div class="synth-box"><b style="color:var(--cream)">Рабочая гипотеза:</b> ты держишь «'+t.gift.toLowerCase()+'» и несёшь это через «'+a.gift.toLowerCase()+'». '
+     +'Риск на стыке: '+t.shadow.toLowerCase()+' усиливается '+a.shadow.toLowerCase()+'. '
+     +'Проверь на трёх реальных решениях последнего месяца.'
+     +'<div class="synth-note">Это синтез двух осей, а не верифицированный полный текст. Требует соборной проверки.</div></div>';
+  }
+  box.innerHTML=h+'</div>';
+}
+
+/* ================= ЯЧЕЙКА ================= */
+function saveCell(){
+  var d={tribe:mTribe,apostle:mApostle,at:new Date().toISOString()};
+  try{localStorage.setItem("soma144_cell",JSON.stringify(d));}catch(e){}
+  drawCell();
+}
+function loadCell(){
+  try{var s=localStorage.getItem("soma144_cell");if(s){var d=JSON.parse(s);if(d.tribe&&d.apostle){mTribe=d.tribe;mApostle=d.apostle;mStep=3;}}}catch(e){}
+}
+function drawCell(){
+  var b=$('#cellBox');
+  if(!mTribe||!mApostle){b.innerHTML='Тип не выбран. Пройди Калибровщик или выбери в Зеркале.';return;}
+  var t=TRIBES[mTribe],a=APOSTLES[mApostle],f=FULL[mTribe+"-"+mApostle],h,i;
+  h='<div><div style="font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase">Твой тип</div>'
+   +'<div class="cell-type">'+t.n+' + '+a.n+'</div>'
+   +'<div class="cell-name">'+(f?f.name:t.gift+" через "+a.gift)+'</div>'
+   +'<div class="cell-shadow">Твоя тень: '+t.shadow+' / '+a.shadow+'</div>'
+   +'<div style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--verdhi);font-weight:600;margin:8px 0 6px">Позови недостающего</div>'
+   +'<div class="need-row" style="margin-top:0">';
+  if(f){for(i=0;i<f.need.length;i++){h+='<span class="need-chip">'+M[f.need[i].id].n+'</span>';}}
+  else{h+='<span class="need-chip">определяется соборно</span>';}
+  h+='</div><button class="btn" style="margin-top:12px;font-size:11px;padding:6px 14px" onclick="clearCell()">Сбросить</button></div>';
+  b.innerHTML=h;
+}
+function clearCell(){try{localStorage.removeItem("soma144_cell");}catch(e){}mTribe=null;mApostle=null;mStep=1;drawMirror();drawCell();}
+
+/* ================= КАЛИБРОВЩИК ================= */
+function calStart(){calIdx=0;calAns=[];calT={};calA={};calDraw();}
+function calDraw(){
+  var b=$('#calBox'),h,i,s,pct;
+  if(calIdx>=SCEN.length){calResult();return;}
+  s=SCEN[calIdx];pct=Math.round(calIdx/SCEN.length*100);
+  h='<div class="fade"><div class="q-progress"><span>Вопрос '+(calIdx+1)+' из '+SCEN.length+'</span><span>'+pct+'%</span></div>'
+   +'<div class="q-bar"><div class="q-fill" style="width:'+pct+'%"></div></div>'
+   +'<div class="q-title">'+s.q+'</div>';
+  for(i=0;i<s.o.length;i++){
+    h+='<button class="q-option" onclick="calPick('+i+')">'+s.o[i].x+'</button>';
+  }
+  h+='</div>';
+  if(calIdx>0)h+='<button class="back-btn" onclick="calPrev()">← назад</button>';
+  b.innerHTML=h;
+}
+function calPick(i){
+  var o=SCEN[calIdx].o[i],k;
+  calAns.push(i);
+  for(k in o.t){calT[k]=(calT[k]||0)+o.t[k];}
+  for(k in o.a){calA[k]=(calA[k]||0)+o.a[k];}
+  calIdx++;calDraw();
+}
+function calPrev(){
+  if(calIdx===0)return;
+  calIdx--;
+  var i=calAns.pop(),o=SCEN[calIdx].o[i],k;
+  for(k in o.t){calT[k]-=o.t[k];}
+  for(k in o.a){calA[k]-=o.a[k];}
+  calDraw();
+}
+function topKey(obj,order){
+  var best=null,bv=-1,i,k;
+  for(i=0;i<order.length;i++){k=order[i];if((obj[k]||0)>bv){bv=obj[k]||0;best=k;}}
+  return best;
+}
+function calResult(){
+  var t=topKey(calT,TORDER),a=topKey(calA,AORDER);
+  mTribe=t;mApostle=a;mStep=3;saveCell();drawMirror();
+  var f=FULL[t+"-"+a];
+  $('#calBox').innerHTML='<div class="cal-result fade">'
+   +'<div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--verdhi);margin-bottom:10px">результат калибровки</div>'
+   +'<h3>'+TRIBES[t].n+' + '+APOSTLES[a].n+'</h3>'
+   +'<div class="cal-name">'+(f?f.name:TRIBES[t].gift+" через "+APOSTLES[a].gift)+'</div>'
+   +'<div class="cal-note">'+(f?"Полный текст доступен в Зеркале.":"Для этой комбинации пока синтез осей. Требует соборной проверки.")+'</div>'
+   +'<div class="cal-actions">'
+   +'<a href="#mirror" class="btn pri" style="text-decoration:none">Открыть в Зеркале</a>'
+   +'<button class="btn" onclick="calStart()">Пройти снова</button></div>'
+   +'<div style="font-size:10px;color:var(--dim);margin-top:14px">Результат сохранён в этом браузере. Это гипотеза о даре, не диагноз и не пропуск.</div></div>';
+}
+
 /* ================= СТАРТ ================= */
-document.addEventListener('DOMContentLoaded', loadData);
+document.addEventListener('DOMContentLoaded',loadData);
 </script>
 </body>
 </html>
