@@ -745,21 +745,18 @@ b.title=(SCOPE==='all'?((REGIONS[n._r]?REGIONS[n._r].name:'')+' · '):'')+soulNa
 b.addEventListener('click',function(){if(SCOPE==='all'&&n._r!==REGION){REGION=n._r;pUI();}SEL=n.id;render();openNode(n.id)});
 box.appendChild(b)})}
 function syncHeader(){
-var R=REGIONS[REGION];
-var t=$('#rtag');t.style.setProperty('--rc',R?R.accent:'#e0a526');
-$('#rtname').textContent=MODE==='mx'?('Матрица · '+(SCOPE==='all'?'вся сеть':(R?R.name:''))):(MODE==='gob'?'Гобелен · все регионы':(R?R.name+' · '+R.line:''));
-$('#rtmeta').textContent=MODE==='mx'?'12 колен × 12 апостолов':(MODE==='gob'?RORDER.length+' нитей':(R?R.code:''));
-$('#sReg').textContent=RORDER.length;
-$('#sLine').textContent=Object.keys(LINES).length;
-$('#sNode').textContent=totalNodes();
-$('#sType').textContent=uniqueKraeveds();
-$('#fCount').textContent=visible().length+' / '+scopeNodes().length;
-$('#nBdg').textContent=visible().length;
-$('#scopeBdg').textContent='охват: '+(SCOPE==='all'?'вся сеть':(R?R.name:''));
-var sp=$('#storePill'),ok=STORE.ok();
-sp.textContent=ok?'💾 сохраняется':'◷ память сессии';sp.className='pill'+(ok?'':' sess');
-sp.title=ok?'Данные записаны в localStorage этого браузера.':'Хранилище недоступно. Данные живут в памяти сессии.'}
-
+  var R=REGIONS[REGION];
+  var t=$('#rtag');if(t)t.style.setProperty('--rc',R?R.accent:'#e0a526');
+  var rtname=$('#rtname');if(rtname)rtname.textContent=MODE==='mx'?('Матрица · '+(SCOPE==='all'?'вся сеть':(R?R.name:''))):(MODE==='gob'?'Гобелен · все регионы':(R?R.name+' · '+R.line:''));
+  var rtmeta=$('#rtmeta');if(rtmeta)rtmeta.textContent=MODE==='mx'?'12 колен × 12 апостолов':(MODE==='gob'?RORDER.length+' нитей':(R?R.code:''));
+  var sReg=$('#sReg');if(sReg)sReg.textContent=RORDER.length;
+  var sLine=$('#sLine');if(sLine)sLine.textContent=Object.keys(LINES).length;
+  var sNode=$('#sNode');if(sNode)sNode.textContent=totalNodes();
+  var sType=$('#sType');if(sType)sType.textContent=uniqueKraeveds();
+  var fCount=$('#fCount');if(fCount)fCount.textContent=visible().length+' / '+scopeNodes().length;
+  var nBdg=$('#nBdg');if(nBdg)nBdg.textContent=visible().length;
+  var scopeBdg=$('#scopeBdg');if(scopeBdg)scopeBdg.textContent='охват: '+(SCOPE==='all'?'вся сеть':(R?R.name:''));
+}
 /* ═══ КАРТОЧКА УЗЛА ═══ */
 function findNode(id){for(var i=0;i<RORDER.length;i++){if(!REGIONS[RORDER[i]])continue;var ns=REGIONS[RORDER[i]].nodes;
 for(var j=0;j<ns.length;j++)if(ns[j].id===id)return{n:ns[j],r:RORDER[i],i:j};}return null;}
