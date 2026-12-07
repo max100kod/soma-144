@@ -79,14 +79,6 @@
 .st{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 5px;text-align:center}
 .st b{display:block;font-family:var(--ser);font-size:17px;color:var(--gold-hi);line-height:1.1}
 .st small{font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
-.regs{display:flex;flex-direction:column;gap:6px}
-.reg{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.16s;text-align:left;width:100%;font-family:var(--san)}
-.reg:hover{border-color:var(--bronze);transform:translateX(2px)}
-.reg.on{border-color:var(--rc);box-shadow:inset 3px 0 0 var(--rc),0 6px 18px rgba(0,0,0,.4);background:var(--surface2)}
-.reg .bx{min-width:0;flex:1}
-.reg b{display:block;font-family:var(--ser);font-size:12.5px;color:var(--cream)}
-.reg small{display:block;font-size:10px;color:var(--muted);margin-top:1px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.reg .cn{font-family:var(--mono);font-size:10.5px;color:var(--rc);flex:none;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
 .fld{margin-bottom:9px}
 .fld label{display:block;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between}
 .fld label output{color:var(--gold-hi);font-family:var(--mono);letter-spacing:0;text-transform:none;font-size:10.5px}
@@ -125,7 +117,7 @@ input[type=range]:focus-visible{outline:2px solid var(--gold-hi);outline-offset:
 .ocard .oid{font-family:var(--mono);font-size:9.5px;color:#c3aae6;flex:none;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ocard .onm{flex:1;font-size:10.5px;color:var(--mut);line-height:1.35;min-width:0}
 .ocard .ocn{font-family:var(--mono);font-size:10px;color:var(--dim);flex:none}
-.nlist{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow-y:auto;padding-right:3px}
+.nlist{display:flex;flex-direction:column;gap:5px;max-height:380px;overflow-y:auto;padding-right:3px}
 .nrow{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:.14s;width:100%;text-align:left;font-family:var(--san)}
 .nrow:hover{border-color:var(--bronze)}
 .nrow.on{border-color:var(--gold);background:rgba(224,165,38,.1)}
@@ -276,90 +268,147 @@ svg text{user-select:none;pointer-events:none}
   </div>
  </section>
 
+ <!-- ═══ ПРАВАЯ ПАНЕЛЬ: 4 БЛОКА ═══ -->
  <aside class="rail">
+
+  <!-- 1. НАВИГАТОР -->
   <div class="panel">
-   <h2>Каркас карты<span class="bdg" id="scopeBdg">охват: регион</span></h2>
-   <div class="sub">Код привязан к истории через узлы-развилки. Ниже — объём и покрытие.</div>
+   <h2>Навигатор</h2>
+   <div class="sub">Объём сети и охват просмотра.</div>
    <div class="stats">
     <div class="st"><b id="sReg">0</b><small>регионов</small></div>
     <div class="st"><b id="sLine">0</b><small>линий</small></div>
     <div class="st"><b id="sNode">0</b><small>узлов</small></div>
     <div class="st"><b id="sType">0</b><small>типов</small></div>
    </div>
-   <div class="fld"><label>Охват матрицы и фильтра</label>
-    <select id="scope"><option value="region">Текущий регион</option><option value="all">Вся сеть</option></select></div>
-   <div class="regs" id="regs"></div>
+   <div class="fld">
+    <label>Регион</label>
+    <select id="fRegion"></select>
+   </div>
+   <div class="fld">
+    <label>Охват <span class="bdg" id="scopeBdg" style="margin-left:auto">регион</span></label>
+    <select id="scope">
+     <option value="region">Текущий регион</option>
+     <option value="all">Вся сеть</option>
+    </select>
+   </div>
+   <div class="fld">
+    <label>Поиск</label>
+    <input type="text" id="q" placeholder="год, название, факт…" autocomplete="off">
+   </div>
   </div>
 
+  <!-- 2. ФИЛЬТРЫ -->
   <div class="panel">
-   <h2>Отбор узлов<span class="bdg" id="fCount">0</span></h2>
+   <h2>Фильтры<span class="bdg" id="fCount">0</span></h2>
    <div class="sub">Все параметры применяются мгновенно к линии, гобелену и матрице.</div>
-   <div class="fld"><label>Поиск</label><input type="text" id="q" placeholder="год, название, факт…" autocomplete="off"></div>
-   <div class="fld"><label>Линия</label><select id="fLine"><option value="">Все линии</option></select></div>
-   <div class="row2">
-    <div class="fld"><label>Колено</label><select id="fTribe"></select></div>
-    <div class="fld"><label>Апостол</label><select id="fApos"></select></div>
+   <div class="fld">
+    <label>Линия</label>
+    <select id="fLine"><option value="">Все линии</option></select>
    </div>
-   <div class="fld"><label>Уровень узла</label><div class="chips" id="fLevel"></div></div>
-   <div class="fld"><label>Исход</label><div class="chips" id="fOut"></div></div>
    <div class="row2">
-    <div class="fld"><label>Глубина от <output id="oDepth">1</output></label><input type="range" id="fDepth" min="1" max="4" step="1" value="1"></div>
-    <div class="fld"><label>Целостность от <output id="oInt">0%</output></label><input type="range" id="fInt" min="0" max="100" step="5" value="0"></div>
+    <div class="fld">
+     <label>Колено</label>
+     <select id="fTribe"></select>
+    </div>
+    <div class="fld">
+     <label>Апостол</label>
+     <select id="fApos"></select>
+    </div>
    </div>
-   <div class="fld"><label>Порог риска фрагментации <output id="oRisk">100</output></label><input type="range" id="fRisk" min="0" max="100" step="5" value="100"></div>
-   <div class="fld"><label>Сортировка</label><select id="sort">
-    <option value="year">По хронологии</option><option value="int">По целостности ↓</option>
-    <option value="depth">По глубине ↓</option><option value="title">По названию</option></select></div>
-   <div class="br"><button type="button" class="btn" id="bClear">↺ Сбросить отбор</button></div>
+   <div class="fld">
+    <label>Уровень узла</label>
+    <div class="chips" id="fLevel"></div>
+   </div>
+   <div class="fld">
+    <label>Исход</label>
+    <div class="chips" id="fOut"></div>
+   </div>
+   <div class="row2">
+    <div class="fld">
+     <label>Глубина от <output id="oDepth">1</output></label>
+     <input type="range" id="fDepth" min="1" max="4" step="1" value="1">
+    </div>
+    <div class="fld">
+     <label>Целостность от <output id="oInt">0%</output></label>
+     <input type="range" id="fInt" min="0" max="100" step="5" value="0">
+    </div>
+   </div>
+   <div class="fld">
+    <label>Порог риска фрагментации <output id="oRisk">100</output></label>
+    <input type="range" id="fRisk" min="0" max="100" step="5" value="100">
+   </div>
+   <div class="fld">
+    <label>Сортировка</label>
+    <select id="sort">
+     <option value="year">По хронологии</option>
+     <option value="int">По целостности ↓</option>
+     <option value="depth">По глубине ↓</option>
+     <option value="title">По названию</option>
+    </select>
+   </div>
+   <div class="br"><button type="button" class="btn" id="bClear">↺ Сбросить</button></div>
   </div>
 
+  <!-- 3. РЕЗУЛЬТАТЫ (табы) -->
   <div class="panel">
-   <h2>Архонт-фильтр</h2>
-   <div class="sub">Слои 1–6 — проверка полноты узла. Слой 7 отключён. Детекторы — эвристика по тексту.</div>
-   <div class="layers" id="layers"></div>
-   <div class="dets" id="dets"></div>
+   <h2>Результаты<span class="bdg" id="nBdg">0</span></h2>
+   <div class="sub">Клик по узлу — карточка развилки. Клик по онтокарте — отбор узлов.</div>
+   <div class="chips" style="margin-bottom:10px">
+    <button type="button" class="ch on" data-tab="nodes">Узлы</button>
+    <button type="button" class="ch" data-tab="cards">Онтокарты</button>
+   </div>
+   <div id="tabNodes">
+    <div class="nlist" id="nlist"></div>
+   </div>
+   <div id="tabCards" style="display:none">
+    <div id="ocards" style="max-height:400px;overflow-y:auto;padding-right:3px"></div>
+   </div>
   </div>
 
+  <!-- 4. ИНСТРУМЕНТЫ (свернутые) -->
   <div class="panel">
-   <h2>Онтокарты ядра<span class="bdg" id="ocBdg">0</span></h2>
-   <div class="sub">Связь узла с картами онтологического ядра. Клик — отбор узлов по карте.</div>
-   <div id="ocards" style="max-height:230px;overflow-y:auto;padding-right:3px"></div>
-  </div>
-
-  <div class="panel">
-   <h2>Узлы охвата<span class="bdg" id="nBdg">0</span></h2>
-   <div class="sub">Клик — карточка.</div>
-   <div class="nlist" id="nlist"></div>
-  </div>
-
-  <div class="panel">
-   <h2>Методика краеведа</h2>
-   <div class="sub">Протокол «Онтокод моей малой родины» · цвет_нации v1.7.2.</div>
-   <details><summary><span class="ico">◈</span>5 шагов внесения узла<em class="arr">▸</em></summary>
+   <h2>Инструменты</h2>
+   <details>
+    <summary><span class="ico">◈</span>Архонт-фильтр<em class="arr">▸</em></summary>
     <div class="db2">
-     <div class="stp"><i>1</i><div><b>Факт</b><span>Что произошло? Чистое событие без оценок.</span></div></div>
-     <div class="stp"><i>2</i><div><b>Точка бифуркации</b><span>Где была развилка? Что решалось?</span></div></div>
-     <div class="stp"><i>3</i><div><b>Упущенная альтернатива</b><span>Прямой путь, который не был взят.</span></div></div>
-     <div class="stp"><i>4</i><div><b>Повторяющийся узор</b><span>Механика, не виновник.</span></div></div>
-     <div class="stp"><i>5</i><div><b>Вопрос современнику</b><span>Что это меняет для живущего здесь?</span></div></div>
+     <div class="sub">Слои 1–6 — проверка полноты узла. Слой 7 отключён. Детекторы — эвристика по тексту.</div>
+     <div class="layers" id="layers"></div>
+     <div class="dets" id="dets"></div>
     </div>
    </details>
-   <details><summary><span class="ico">⚑</span>5 проверок кланового эгоизма<em class="arr">▸</em></summary>
+   <details>
+    <summary><span class="ico">⚑</span>Методика краеведа<em class="arr">▸</em></summary>
     <div class="db2">
-     <div class="rf"><i></i><div><b>Кровь выше служения</b><br><span>«наш род лучше» вместо служения целому.</span></div></div>
-     <div class="rf"><i></i><div><b>Территория выше целостности</b><br><span>Изоляция вместо восстановления связи.</span></div></div>
-     <div class="rf"><i></i><div><b>Ностальгия выше настоящего</b><br><span>«раньше было лучше» вместо действия сейчас.</span></div></div>
-     <div class="rf"><i></i><div><b>Фольклорное идолопоклонство</b><br><span>Обряд важнее смысла, символ вместо Источника.</span></div></div>
-     <div class="rf"><i></i><div><b>Исторический некроменеджмент</b><br><span>Сакрализация предков без честного диалога.</span></div></div>
+     <div class="sub">Протокол «Онтокод моей малой родины» · цвет_нации v1.7.2.</div>
+     <details><summary><span class="ico">◈</span>5 шагов внесения узла<em class="arr">▸</em></summary>
+      <div class="db2">
+       <div class="stp"><i>1</i><div><b>Факт</b><span>Что произошло? Чистое событие без оценок.</span></div></div>
+       <div class="stp"><i>2</i><div><b>Точка бифуркации</b><span>Где была развилка? Что решалось?</span></div></div>
+       <div class="stp"><i>3</i><div><b>Упущенная альтернатива</b><span>Прямой путь, который не был взят.</span></div></div>
+       <div class="stp"><i>4</i><div><b>Повторяющийся узор</b><span>Механика, не виновник.</span></div></div>
+       <div class="stp"><i>5</i><div><b>Вопрос современнику</b><span>Что это меняет для живущего здесь?</span></div></div>
+      </div>
+     </details>
+     <details><summary><span class="ico">⚑</span>5 проверок кланового эгоизма<em class="arr">▸</em></summary>
+      <div class="db2">
+       <div class="rf"><i></i><div><b>Кровь выше служения</b><br><span>«наш род лучше» вместо служения целому.</span></div></div>
+       <div class="rf"><i></i><div><b>Территория выше целостности</b><br><span>Изоляция вместо восстановления связи.</span></div></div>
+       <div class="rf"><i></i><div><b>Ностальгия выше настоящего</b><br><span>«раньше было лучше» вместо действия сейчас.</span></div></div>
+       <div class="rf"><i></i><div><b>Фольклорное идолопоклонство</b><br><span>Обряд важнее смысла, символ вместо Источника.</span></div></div>
+       <div class="rf"><i></i><div><b>Исторический некроменеджмент</b><br><span>Сакрализация предков без честного диалога.</span></div></div>
+      </div>
+     </details>
+     <div class="grant"><b>Задел для гранта:</b> методика изучения бифуркаций и наработанная карта как методический блок для заявок по краеведению.</div>
     </div>
    </details>
-   <div class="grant"><b>Задел для гранта:</b> методика изучения бифуркаций и наработанная карта как методический блок для заявок по краеведению.</div>
   </div>
+
  </aside>
 </main>
 
 <footer>
- <span>ЛИНИАРИЙ · карта культурных кодов · самостоятельный проект · v2.0</span>
+ <span>ЛИНИАРИЙ · карта культурных кодов · v2.0</span>
  <span>Код привязан к истории · узел = развилка · гобелен = пересечение</span>
 </footer>
 <div class="toast" id="toast"></div>
@@ -396,7 +445,8 @@ var ev=(d.essence&&d.essence.event)||(d.fact||'');
 var bp=(d.essence&&d.essence.bifurcation_point)||(d.alt||'');
 var co=(d.essence&&d.essence.core)||(d.pattern||'');
 var qu=(d.essence&&d.essence.question)||(d.question||'');
-var t=(ev+' '+bp+' '+co+' '+qu).toLowerCase();var hits=[],score=0;
+var t=(ev+' '+bp+' '+co+' '+qu).toLowerCase();
+var hits=[],score=0;
 DETS.forEach(function(x){var n=0;x.kw.forEach(function(k){if(t.indexOf(k)>=0)n++;});if(n){hits.push({id:x.id,n:x.n,sev:x.sev,c:n});score+=x.w*Math.min(n,2);}});
 var fl=[];RFLAGS.forEach(function(f){var h=false;f.kw.forEach(function(k){if(t.indexOf(k)>=0)h=true;});if(h)fl.push(f);});
 score=cl(Math.round(score+fl.length*12),0,100);
@@ -406,7 +456,7 @@ return{score:score,hits:hits,flags:fl,lp:lp,lt:lt,risk:score>=60?'hi':score>=28?
 /* ═══ СОСТОЯНИЕ ═══ */
 var K_UI='liniarium_proj_v1',K_NOTES='liniarium_proj_notes_v1';
 var ui0=rj(K_UI,{region:'ru'});
-var RORDER=['ru','taman','volga','don','novgorod','siberia','ural','spb'];
+var RORDER=['ru','taman','volga','don','novgorod','siberia','ural','spb','litva'];
 var REGION=RORDER.indexOf(ui0.region)>=0?ui0.region:'ru';
 var MODE='line';
 var NOTES=rj(K_NOTES,null);
@@ -582,7 +632,7 @@ chart.setAttribute('font-family',"Georgia,'Times New Roman',serif");
 chart.appendChild(el('rect',{x:-500,y:-500,width:2400,height:1700,fill:'#12100d'}));
 chart.appendChild(tx(34,38,'ЛИНИАРИЙ',{fill:'#e0a526','font-size':13,'letter-spacing':'3'}));
 chart.appendChild(tx(690,38,'ГОБЕЛЕН · пересечение кодов регионов',{fill:'#ece0c6','font-size':20,'text-anchor':'middle','letter-spacing':'1'}));
-chart.appendChild(tx(690,60,'узор из восьми нитей · соборность без центра',{fill:'#9c907a','font-size':11.5,'text-anchor':'middle'}));
+chart.appendChild(tx(690,60,'узор из нитей · соборность без центра',{fill:'#9c907a','font-size':11.5,'text-anchor':'middle'}));
 var mx=0;RORDER.forEach(function(k){if(REGIONS[k]&&REGIONS[k].nodes)mx=Math.max(mx,REGIONS[k].nodes.length);});
 var x0=210,x1=1290,st=mx>1?(x1-x0)/(mx-1):0,rh=(530-84)/Math.max(1,RORDER.length-1);
 GOB_SYNC.forEach(function(s){var xs=[],ys=[];s.nodes.forEach(function(p){var q=gpos(p[0],p[1]);if(q){xs.push(q.x);ys.push(q.y);}});
@@ -622,14 +672,15 @@ chart.appendChild(el('circle',{cx:308,cy:ly-4,r:7,fill:'none',stroke:'#9b7fc4','
 chart.appendChild(tx(320,ly,'тип души назначен',{fill:'#9c907a','font-size':10.5}));
 chart.appendChild(el('line',{x1:452,y1:ly-4,x2:474,y2:ly-4,stroke:'#c4553d','stroke-width':2,'stroke-dasharray':'8 4',opacity:.7}));
 chart.appendChild(tx(480,ly,'антикод',{fill:'#9c907a','font-size':10.5}));
-chart.appendChild(tx(690,638,'у России нет одного кода — есть узор из восьми · нить = регион, переплетение = соборность',{fill:'#6d6355','font-size':10.5,'text-anchor':'middle'}));
+chart.appendChild(tx(690,638,'у России нет одного кода — есть узор из нитей · нить = регион, переплетение = соборность',{fill:'#6d6355','font-size':10.5,'text-anchor':'middle'}));
 renderMini();}
 
 /* ═══ МАТРИЦА ═══ */
 function el2(tag,cls){var d=document.createElement(tag);if(cls)d.className=cls;return d;}
 function renderMx(){
 var ns=scopeNodes(),grid=$('#mxgrid');grid.innerHTML='';
-var counts={};ns.forEach(function(n){if(!pass(n))return;if(n.tribe&&n.apos){var k=n.tribe+'|'+n.apos;counts[k]=(counts[k]||0)+1;}});grid.appendChild(el2('div','mxcor'));
+var counts={};ns.forEach(function(n){if(!pass(n))return;if(n.tribe&&n.apos){var k=n.tribe+'|'+n.apos;counts[k]=(counts[k]||0)+1;}});
+grid.appendChild(el2('div','mxcor'));
 APOS.forEach(function(a){var h=el2('div','mxh');h.textContent=a.n;h.title=a.n+' — '+a.role;grid.appendChild(h);});
 TRIBES.forEach(function(t){
 var rh=el2('div','mxrh');rh.innerHTML='<i>'+t.sym+'</i>'+esc(t.n);rh.title=t.n+' — '+t.role+' · дар: '+t.gift;grid.appendChild(rh);
@@ -693,16 +744,18 @@ chart.addEventListener('click',function(){if(MODE!=='mx'&&!pan.moved&&$('#drawer
 /* ═══ ПАНЕЛИ ═══ */
 function totalNodes(){var n=0;RORDER.forEach(function(k){if(REGIONS[k]&&REGIONS[k].nodes)n+=REGIONS[k].nodes.length});return n}
 function uniqueKraeveds(){var s={};RORDER.forEach(function(k){if(REGIONS[k]&&REGIONS[k].nodes)REGIONS[k].nodes.forEach(function(nd){if(nd.kraeved)s[nd.kraeved]=1})});return Object.keys(s).length}
-function renderRegs(){var b=$('#regs');b.innerHTML='';
-RORDER.forEach(function(k){if(!REGIONS[k])return;var R=REGIONS[k],n=R.nodes.filter(pass).length;
-var btn=el2('button','reg'+(REGION===k?' on':''));btn.type='button';btn.style.setProperty('--rc',R.accent);
-btn.innerHTML='<span class="bx"><b>'+esc(R.name)+' · '+esc(R.line)+'</b><small>'+esc(R.code)+'</small></span><span class="cn">'+n+'/'+R.nodes.length+'</span>';
-btn.addEventListener('click',function(){REGION=k;SEL=null;$('#drawer').classList.remove('open');pUI();render();fitView();showToast('Регион: '+R.name);});
-b.appendChild(btn);});}
+function renderRegions(){var b=$('#fRegion');if(!b)return;
+var cur=b.value||REGION;
+var opts='';
+RORDER.forEach(function(k){if(!REGIONS[k])return;var R=REGIONS[k];
+opts+='<option value="'+esc(k)+'">'+esc(R.name)+' · '+esc(R.line)+'</option>';});
+b.innerHTML=opts;
+b.value=cur;
+b.onchange=function(){REGION=this.value;SEL=null;pUI();render();fitView();showToast('Регион: '+(REGIONS[REGION]?REGIONS[REGION].name:''));};}
 function renderCap(){
 if(MODE==='mx'){$('#cap').innerHTML='<span class="tg">матрица</span>Каждая ячейка — комбинация колена и апостола, то есть <b>тип души</b>. Заполненность показывает, какие типы проявлены в узлах охвата. <b>Маамад локальный</b> — 12 колен для устойчивой ячейки; <b>распределённый</b> — 144 типа как полнота сети.';}
-else if(MODE==='gob'){$('#cap').innerHTML='<span class="tg">гобелен</span>Восемь нитей-регионов на одной оси. <b>Полосы</b> — синхроны, <b>диагонали</b> — влияния, <b>красный пунктир</b> — антикоды. Фиолетовое кольцо означает, что узлу назначен тип души; приглушённые узлы отсечены фильтром.';}
-else{$('#cap').innerHTML='<span class="tg">как читать</span>Излом линии — точка бифуркации: <b>90°</b> смена кода, <b>45°</b> институты, <b>15°</b> тактика. <b>Серая горизонталь</b> — путь, который мог продолжиться прямо. <b>Золотая дуга</b> — глубина проработки, <b>точка справа сверху</b> — риск фрагментации по архонт-фильтру, <b>фиолетовый символ</b> — колено типа души.';}}
+else if(MODE==='gob'){$('#cap').innerHTML='<span class="tg">гобелен</span>Нити регионов на одной оси. <b>Полосы</b> — синхроны, <b>диагонали</b> — влияния, <b>красный пунктир</b> — антикоды. Фиолетовое кольцо — узлу назначен тип души; приглушённые узлы отсечены фильтром.';}
+else{$('#cap').innerHTML='<span class="tg">как читать</span>Излом линии — точка бифуркации: <b>90°</b> смена кода, <b>45°</b> институты, <b>15°</b> тактика. <b>Серая горизонталь</b> — путь, который мог продолжиться прямо. <b>Золотая дуга</b> — глубина проработки, <b>точка справа сверху</b> — риск фрагментации, <b>фиолетовый символ</b> — колено типа души.';}}
 function renderLeg(){
 if(MODE==='mx'){$('#leg').innerHTML='<span><i class="dt" style="background:#9b7fc4"></i>тип души</span><span><i class="sw" style="background:linear-gradient(90deg,#a08c5b,#ffd76a)"></i>плотность узлов</span><span>Маамад: 12 локально · 144 глобально</span>';return}
 var h='<span><i class="sw" style="background:#e0a526"></i>активный путь</span>'
@@ -712,22 +765,22 @@ var h='<span><i class="sw" style="background:#e0a526"></i>активный пу�
 +'<span><i class="ar"></i>глубина</span><span><i class="dt" style="background:#c4553d"></i>риск</span>'
 +'<span><i class="dt" style="background:#9b7fc4"></i>тип души</span><span><i class="sw" style="background:#5f8fb4"></i>пометки</span>';
 $('#leg').innerHTML=h}
-function renderLayers(){var vs=visible(),box=$('#layers');box.innerHTML='';
+function renderLayers(){var vs=visible(),box=$('#layers');if(!box)return;box.innerHTML='';
 LAYERS.forEach(function(L){var ok=0;vs.forEach(function(n){if(!L.off&&L.fn&&L.fn(n))ok++;});
 var pct=vs.length?Math.round(ok/vs.length*100):0;
 var d=el2('div','lyr'+(L.off?' off':''));
 d.innerHTML='<span class="ln">'+L.n+'</span><span class="nm">'+esc(L.name)+'</span><span class="pc">'+(L.off?'off':pct+'%')+'</span>';
 d.title=L.code+'\n'+L.test;box.appendChild(d)});
-var db=$('#dets');db.innerHTML='';var agg={};
+var db=$('#dets');if(!db)return;db.innerHTML='';var agg={};
 vs.forEach(function(n){analyze(n).hits.forEach(function(h){agg[h.id]=(agg[h.id]||0)+1;});});
 var order=DETS.slice().sort(function(a,b){return(agg[b.id]||0)-(agg[a.id]||0);}).slice(0,6);
 order.forEach(function(x){var c=agg[x.id]||0;var d=el2('div','det '+(x.sev==='crit'?'crit':x.sev==='high'?'high':'med'));
 d.innerHTML='<i></i><span class="dn">'+esc(x.n)+'</span><span class="dc">'+c+'</span>';
 d.title='детектор '+x.id+' · вес '+x.w+' · узлов задето: '+c;db.appendChild(d)});
 if(!vs.length)db.innerHTML='<div class="empty">Нет узлов в отборе.</div>'}
-function renderCards(){var box=$('#ocards');box.innerHTML='';var an=allNodes(),cnt={};
+function renderCards(){var box=$('#ocards');if(!box)return;box.innerHTML='';var an=allNodes(),cnt={};
 an.forEach(function(n){(n.cards||[]).forEach(function(c){cnt[c]=(cnt[c]||0)+1;});});
-$('#ocBdg').textContent=Object.keys(cnt).length+' связано';
+var ocBdg=$('#ocBdg');if(ocBdg)ocBdg.textContent=Object.keys(cnt).length+' связано';
 var list=CARDS.slice().sort(function(a,b){return(cnt[b.id]||0)-(cnt[a.id]||0);});
 list.forEach(function(c){var n=cnt[c.id]||0;
 var b=el2('button','ocard'+(F.card===c.id?' on':''));b.type='button';
@@ -736,7 +789,7 @@ b.title=c.c+' · узлов: '+n;
 b.addEventListener('click',function(){F.card=F.card===c.id?'':c.id;if(F.card&&SCOPE!=='all'){SCOPE='all';$('#scope').value='all';pUI();}
 render();showToast(F.card?'Отбор по онтокарте '+c.id:'Отбор по онтокарте снят');});
 box.appendChild(b)})}
-function renderNodes(){var box=$('#nlist'),vs=visible();box.innerHTML='';
+function renderNodes(){var box=$('#nlist'),vs=visible();if(!box)return;box.innerHTML='';
 if(!vs.length){box.innerHTML='<div class="empty">Отбор не дал узлов. Ослабьте фильтры или сбросьте отбор.</div>';return}
 vs.forEach(function(n){var a=analyze(n);
 var b=el2('button','nrow'+(SEL===n.id?' on':''));b.type='button';
@@ -745,18 +798,18 @@ b.title=(SCOPE==='all'?((REGIONS[n._r]?REGIONS[n._r].name:'')+' · '):'')+soulNa
 b.addEventListener('click',function(){if(SCOPE==='all'&&n._r!==REGION){REGION=n._r;pUI();}SEL=n.id;render();openNode(n.id)});
 box.appendChild(b)})}
 function syncHeader(){
-  var R=REGIONS[REGION];
-  var t=$('#rtag');if(t)t.style.setProperty('--rc',R?R.accent:'#e0a526');
-  var rtname=$('#rtname');if(rtname)rtname.textContent=MODE==='mx'?('Матрица · '+(SCOPE==='all'?'вся сеть':(R?R.name:''))):(MODE==='gob'?'Гобелен · все регионы':(R?R.name+' · '+R.line:''));
-  var rtmeta=$('#rtmeta');if(rtmeta)rtmeta.textContent=MODE==='mx'?'12 колен × 12 апостолов':(MODE==='gob'?RORDER.length+' нитей':(R?R.code:''));
-  var sReg=$('#sReg');if(sReg)sReg.textContent=RORDER.length;
-  var sLine=$('#sLine');if(sLine)sLine.textContent=Object.keys(LINES).length;
-  var sNode=$('#sNode');if(sNode)sNode.textContent=totalNodes();
-  var sType=$('#sType');if(sType)sType.textContent=uniqueKraeveds();
-  var fCount=$('#fCount');if(fCount)fCount.textContent=visible().length+' / '+scopeNodes().length;
-  var nBdg=$('#nBdg');if(nBdg)nBdg.textContent=visible().length;
-  var scopeBdg=$('#scopeBdg');if(scopeBdg)scopeBdg.textContent='охват: '+(SCOPE==='all'?'вся сеть':(R?R.name:''));
-}
+var R=REGIONS[REGION];
+var t=$('#rtag');if(t)t.style.setProperty('--rc',R?R.accent:'#e0a526');
+var rtname=$('#rtname');if(rtname)rtname.textContent=MODE==='mx'?('Матрица · '+(SCOPE==='all'?'вся сеть':(R?R.name:''))):(MODE==='gob'?'Гобелен · все регионы':(R?R.name+' · '+R.line:''));
+var rtmeta=$('#rtmeta');if(rtmeta)rtmeta.textContent=MODE==='mx'?'12 колен × 12 апостолов':(MODE==='gob'?RORDER.length+' нитей':(R?R.code:''));
+var sReg=$('#sReg');if(sReg)sReg.textContent=RORDER.length;
+var sLine=$('#sLine');if(sLine)sLine.textContent=Object.keys(LINES).length;
+var sNode=$('#sNode');if(sNode)sNode.textContent=totalNodes();
+var sType=$('#sType');if(sType)sType.textContent=uniqueKraeveds();
+var fCount=$('#fCount');if(fCount)fCount.textContent=visible().length+' / '+scopeNodes().length;
+var nBdg=$('#nBdg');if(nBdg)nBdg.textContent=visible().length;
+var scopeBdg=$('#scopeBdg');if(scopeBdg)scopeBdg.textContent=SCOPE==='all'?'вся сеть':(R?R.name:'регион');}
+
 /* ═══ КАРТОЧКА УЗЛА ═══ */
 function findNode(id){for(var i=0;i<RORDER.length;i++){if(!REGIONS[RORDER[i]])continue;var ns=REGIONS[RORDER[i]].nodes;
 for(var j=0;j<ns.length;j++)if(ns[j].id===id)return{n:ns[j],r:RORDER[i],i:j};}return null;}
@@ -774,7 +827,6 @@ $('#dbd').innerHTML='<span class="bg2 '+nd.level+'">'+(lv.sh==='d'?'◆':lv.sh==
 
 var h='';
 
-/* СУТЬ */
 if(nd.essence){
 h+='<div class="f essence w"><h4>Суть события</h4>'
 +'<p style="color:var(--cream);line-height:1.7">'+esc(nd.essence.event)+'</p>'
@@ -784,13 +836,15 @@ h+='<div class="f essence w"><h4>Суть события</h4>'
 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">'
 +'<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px">Точка развилки</div>'
 +'<p style="color:var(--cream);line-height:1.7">'+esc(nd.essence.bifurcation_point)+'</p></div>'
++(nd.essence.alt?'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">'
++'<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin-bottom:5px">Упущенная альтернатива</div>'
++'<p style="color:var(--cream);line-height:1.7;font-style:italic">'+esc(nd.essence.alt)+'</p></div>':'')
 +'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">'
 +'<div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--verdhi);margin-bottom:5px">Вопрос современнику</div>'
 +'<p style="color:var(--verdhi);line-height:1.7;font-style:italic">'+esc(nd.essence.question)+'</p></div>'
 +'</div>';
 }
 
-/* ПРОЧТЕНИЯ */
 if(nd.readings&&nd.readings.length>0){
 h+='<div class="f w" style="border-left:3px solid var(--lapis)"><h4 style="color:var(--lapishi)">Прочтения по линиям ('+nd.readings.length+')</h4>'
 +'<div style="font-size:10px;color:var(--dim);margin-bottom:10px;font-style:italic">Одно событие видится каждой линией по-своему. Звёздочкой ★ отмечено наиболее точное прочтение.</div>';
@@ -823,12 +877,10 @@ h+='</div>';
 h+='</div>';
 }
 
-/* ТИП ДУШИ */
 if(T&&A){h+='<div class="f mx w"><h4>Матрица 12×12 · тип души узла</h4><div class="soul"><div class="soulg">'+esc(T.sym)+'</div>'
 +'<div class="soult"><b>'+esc(soulName(nd.tribe,nd.apos))+'</b><small>'+esc(T.n)+' × '+esc(A.n)+' · '+esc(T.role)+' / '+esc(A.role)+'</small></div></div>'
 +'<div class="kv"><span>Дар: <b>'+esc(T.gift)+'</b></span><span>Вызов: <b>'+esc(T.ch)+'</b></span><span>Сезон: <b>'+esc(T.se||'—')+'</b></span><span>Модус: <b>'+esc(A.gift)+'</b></span></div></div>';}
 
-/* АРХОНТ-ФИЛЬТР */
 var rc=a.risk==='hi'?'#c4553d':a.risk==='md'?'#d9a441':'#4f8f7b';
 h+='<div class="f af w"><h4>Архонт-фильтр v3.7.1 · эвристика</h4>'
 +'<div class="kv"><span>Риск фрагментации: <b style="color:'+rc+'">'+a.score+' / 100</b></span><span>Слои полноты: <b>'+a.lp+' / '+a.lt+'</b></span></div>'
@@ -838,25 +890,20 @@ else h+='<div class="empty">Детекторы не сработали на те
 if(a.flags.length)h+='<div style="margin-top:8px">'+a.flags.map(function(x){return'<div class="rf"><i></i><div><b>'+esc(x.n)+'</b><br><span>'+esc(x.hint)+'</span></div></div>';}).join('')+'</div>';
 h+='<div style="font-size:10px;color:#6d6355;margin-top:8px;line-height:1.5">Оценка построена по ключевым словам и служит подсказкой. Решение принимает краевед.</div></div>';
 
-/* ОНТОКАРТЫ */
 if((nd.cards||[]).length){h+='<div class="f oc w"><h4>Онтокарты ядра</h4><div class="oclist">'
 +nd.cards.map(function(c){var cc=null;for(var i=0;i<CARDS.length;i++){if(CARDS[i].id===c){cc=CARDS[i];break;}}return'<span class="octag" data-c="'+esc(c)+'" title="'+esc(cc?cc.n+' · '+cc.c:'карта вне реестра')+'">'+esc(c)+'</span>';}).join('')+'</div></div>';}
 
-/* ОПТИКИ */
 if(nd.optics&&nd.optics.length){h+='<div class="f w" style="border-left:3px solid #4f8f7b"><h4 style="color:#84cbb2">Оптики узла</h4><div class="ot">'
 +nd.optics.map(function(x){return'<button type="button" data-o="'+esc(x.id)+'">'+esc(x.n)+'</button>';}).join('')
 +'</div><div class="otx" id="otx"></div><div class="oau" id="oau"></div></div>';}
 
-/* НОСИТЕЛЬ */
 h+='<div class="f w"><h4>Носитель и слой туризма</h4><div class="kv"><span>Краевед: <b>'+esc(nd.kraeved||'—')+'</b></span>'
 +'<span>Регион: <b>'+esc(REGIONS[f.r]?REGIONS[f.r].name:'')+'</b></span><span>Тур: <b>'+esc(nd.tour||'—')+'</b></span></div></div>';
 
-/* ПОМЕТКИ */
 h+='<div class="nf"><label for="nin">Пометка краеведа</label><input type="text" id="nin" maxlength="140" placeholder="источник, мысль, возражение — появится на карте"><button type="button" class="btn pri" id="nadd" style="flex:none;min-width:96px">＋ Добавить</button></div>';
 var ns=(NOTES[f.r]||[]).filter(function(n){return n.node===nd.id});
 if(ns.length){h+='<div class="notes">'+ns.map(function(n){return'<div class="note"><p>'+esc(n.text)+'</p><button type="button" data-del="'+esc(n.id)+'">✕</button></div>';}).join('')+'</div>';}
 
-/* НАВИГАЦИЯ */
 h+='<div class="df"><span class="at">'+esc(nd.id)+' · '+esc(REGIONS[f.r]?REGIONS[f.r].name:'')+'</span>'
 +'<button type="button" class="btn" id="dp" style="flex:none;min-width:72px">← пред.</button>'
 +'<button type="button" class="btn" id="dn" style="flex:none;min-width:72px">след. →</button>'
@@ -893,6 +940,7 @@ var t=nd.year+' · '+nd.title+'\nРегион: '+(REGIONS[r]?REGIONS[r].name:'')
 +'\n\nСуть: '+(nd.essence?nd.essence.event:'')
 +'\nЯдро: '+(nd.essence?nd.essence.core:'')
 +'\nРазвилка: '+(nd.essence?nd.essence.bifurcation_point:'')
++(nd.essence&&nd.essence.alt?'\nАльтернатива: '+nd.essence.alt:'')
 +'\nВопрос: '+(nd.essence?nd.essence.question:'')
 +(nd.cards&&nd.cards.length?'\n\nОнтокарты: '+nd.cards.join(', '):'')
 +(nd.tour?'\nТур: '+nd.tour:'')+'\nКраевед: '+(nd.kraeved||'—');
@@ -900,7 +948,6 @@ var ns=(NOTES[r]||[]).filter(function(n){return n.node===nd.id});
 if(ns.length)t+='\n\nПометки:\n'+ns.map(function(n){return'• '+n.text}).join('\n');
 t+='\n\n— ЛИНИАРИЙ · карта культурных кодов · v2.0';copyText(t,'Карточка узла скопирована')}
 
-/* ═══ УТИЛИТЫ ═══ */
 function copyText(t,msg){
 var ok=function(){showToast(msg)};
 var fallback=function(){try{var ta=document.createElement('textarea');ta.value=t;
@@ -957,7 +1004,7 @@ var bifData=results[1];
 var matrixData=results[2];
 
 TRIBES=matrixData.matrix&&matrixData.matrix.tribes?matrixData.matrix.tribes:[];
-APOS=matrixData.matrix&&matrixData.matrix.aposs?matrixData.matrix.aposs:[];
+APOS=matrixData.matrix&&matrixData.matrix.apostles?matrixData.matrix.apostles:[];
 CARDS=matrixData.cards||[];
 
 REGIONS={};
@@ -993,7 +1040,6 @@ GOB_ANTI=matrixData.gobelin&&matrixData.gobelin.antipode?matrixData.gobelin.anti
 if(bifData.relations){
 bifData.relations.forEach(function(rel){
 if(rel.type==='sync'){
-  /* Нормализация: members → nodes для совместимости с renderGob() */
   var normalized={l:rel.label||'',n:rel.name||'',c:rel.color||'#c4553d',nodes:rel.members||[],p:rel.pattern||''};
   GOB_SYNC.push(normalized);
 }
@@ -1012,6 +1058,7 @@ TRIBES.forEach(function(t,i){t.ix=i;TI[t.id]=t;});
 APOS.forEach(function(a,i){a.ix=i;AI[a.id]=a;});
 Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
 buildFilters();syncFilters();
+renderRegions();
 try{render();fitView()}catch(e){showToast('Сбой первичной отрисовки: '+e.message,true)}
 })
 .catch(function(e){showToast('Сбой загрузки данных: '+e.message,true);});}
@@ -1025,7 +1072,7 @@ $('#miniWrap').style.display=isMx?'none':'flex';
 ['zo','zi','zf','zv'].forEach(function(k){$('#'+k).style.display=isMx?'none':'';});
 cwrap.classList.toggle('stat',isMx);
 if(isMx)renderMx();else if(MODE==='gob')renderGob();else renderLine();
-renderRegs();renderLayers();renderCards();renderNodes();renderCap();renderLeg();syncHeader();
+renderLayers();renderCards();renderNodes();renderCap();renderLeg();syncHeader();
 if(!isMx){clampView();applyView();}}
 function setMode(m){MODE=m;pUI();$('#drawer').classList.remove('open');SEL=null;render();if(m!=='mx')fitView();}
 
@@ -1056,6 +1103,23 @@ $('#zi').addEventListener('click',function(){zoomAt(0.82)});
 $('#zo').addEventListener('click',function(){zoomAt(1.22)});
 $('#zf').addEventListener('click',function(){fitView();showToast('Линия вписана в экран')});
 $('#dcl').addEventListener('click',closeNode);
+
+/* Переключение табов Результаты */
+$$('[data-tab]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var tab=this.getAttribute('data-tab');
+    $$('[data-tab]').forEach(function(b){b.classList.remove('on');});
+    this.classList.add('on');
+    if(tab==='nodes'){
+      $('#tabNodes').style.display='block';
+      $('#tabCards').style.display='none';
+    }else{
+      $('#tabNodes').style.display='none';
+      $('#tabCards').style.display='block';
+    }
+  });
+});
+
 document.addEventListener('keydown',function(e){
 var tg=e.target&&e.target.tagName;
 if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
@@ -1067,8 +1131,9 @@ var rT=null;
 window.addEventListener('resize',function(){
   if(typeof clearTimeout==='function')clearTimeout(rT);
   rT=setTimeout(function(){try{render();}catch(e){console.error('Сбой подгонки:',e);}},180);
-}); 
- /* ═══ СТАРТ ═══ */
+});
+
+/* ═══ СТАРТ ═══ */
 initData();
 </script>
 </body>
