@@ -744,14 +744,37 @@ chart.addEventListener('click',function(){if(MODE!=='mx'&&!pan.moved&&$('#drawer
 /* ═══ ПАНЕЛИ ═══ */
 function totalNodes(){var n=0;RORDER.forEach(function(k){if(REGIONS[k]&&REGIONS[k].nodes)n+=REGIONS[k].nodes.length});return n}
 function uniqueKraeveds(){var s={};RORDER.forEach(function(k){if(REGIONS[k]&&REGIONS[k].nodes)REGIONS[k].nodes.forEach(function(nd){if(nd.kraeved)s[nd.kraeved]=1})});return Object.keys(s).length}
-function renderRegions(){var b=$('#fRegion');if(!b)return;
-var cur=b.value||REGION;
-var opts='';
-RORDER.forEach(function(k){if(!REGIONS[k])return;var R=REGIONS[k];
-opts+='<option value="'+esc(k)+'">'+esc(R.name)+' · '+esc(R.line)+'</option>';});
-b.innerHTML=opts;
-b.value=cur;
-b.onchange=function(){REGION=this.value;SEL=null;pUI();render();fitView();showToast('Регион: '+(REGIONS[REGION]?REGIONS[REGION].name:''));};}
+function renderRegions(){
+  var b=$('#fRegion');if(!b)return;
+  var cur=b.value||REGION;
+
+  /* Группировка регионов по странам */
+  var countries={};
+  RORDER.forEach(function(k){
+    if(!REGIONS[k])return;
+    var R=REGIONS[k];
+    var country=R.country||'Другие';
+    if(!countries[country])countries[country]=[];
+    countries[country].push({id:k,name:R.name,line:R.line});
+  });
+
+  /* Построение HTML с optgroup */
+  var opts='';
+  Object.keys(countries).sort().forEach(function(country){
+    opts+='<optgroup label="'+esc(country)+'">';
+    countries[country].forEach(function(r){
+      opts+='<option value="'+esc(r.id)+'">'+esc(r.name)+' · '+esc(r.line)+'</option>';
+    });
+    opts+='</optgroup>';
+  });
+
+  b.innerHTML=opts;
+  b.value=cur;
+  b.onchange=function(){
+    REGION=this.value;SEL=null;pUI();render();fitView();
+    showToast('Регион: '+(REGIONS[REGION]?REGIONS[REGION].name:''));
+  };
+}
 function renderCap(){
 if(MODE==='mx'){$('#cap').innerHTML='<span class="tg">матрица</span>Каждая ячейка — комбинация колена и апостола, то есть <b>тип души</b>. Заполненность показывает, какие типы проявлены в узлах охвата. <b>Маамад локальный</b> — 12 колен для устойчивой ячейки; <b>распределённый</b> — 144 типа как полнота сети.';}
 else if(MODE==='gob'){$('#cap').innerHTML='<span class="tg">гобелен</span>Нити регионов на одной оси. <b>Полосы</b> — синхроны, <b>диагонали</b> — влияния, <b>красный пунктир</b> — антикоды. Фиолетовое кольцо — узлу назначен тип души; приглушённые узлы отсечены фильтром.';}
