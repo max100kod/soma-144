@@ -1047,9 +1047,8 @@ if(e.key==='Escape'){closeNode();return;}
 if(MODE!=='mx'){if(e.key==='+'||e.key==='='){zoomAt(0.82);return;}if(e.key==='-'){zoomAt(1.22);return;}if(e.key==='0'){fitView();return;}}
 if($('#drawer').classList.contains('open')&&SEL){var vs=visible(),ix=-1;for(var i=0;i<vs.length;i++){if(vs[i].id===SEL){ix=i;break;}}
 if(ix>=0){if(e.key==='ArrowRight')pick(vs[(ix+1)%vs.length].id);if(e.key==='ArrowLeft')pick(vs[(ix-1+vs.length)%vs.length].id);}}});
-var rT=null;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){try{render()}catch(e){showToast('Сбой подгонки: '+e.message,true)}},180);});
-
-/* ═══ СТАРТ ═══ */
+window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){try{render()}catch(e){showToast('Сбой подгонки: '+e.message,true)}},180);});
+ /* ═══ СТАРТ ═══ */
 initData();
 </script>
 </body>
