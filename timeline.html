@@ -2,44 +2,57 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Таймлайн · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .2s ease}
-  @keyframes f{from{opacity:0}to{opacity:1}}
-  .evt-inbox_message{background:#4c75a3}
-  .evt-ontocard_created{background:#fbbf24}
-  .evt-ontocard_verified{background:#22c55e}
-  .evt-task_completed{background:#14b8a6}
-  .evt-scan_completed{background:#a78bfa}
-  .evt-insight_captured{background:#f97316}
-  .timeline-line{position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#475569 0%,#334155 100%)}
-  .timeline-node{position:absolute;left:14px;top:24px;width:14px;height:14px;border-radius:50%;border:2px solid #0f172a}
+/* ---------- Уникальные стили Таймлайна ---------- */
+.evt-inbox_message{background:var(--lapis);color:#fff}
+.evt-ontocard_created{background:var(--gold);color:#12100d}
+.evt-ontocard_verified{background:var(--verd);color:#fff}
+.evt-task_completed{background:var(--verdhi);color:#12100d}
+.evt-scan_completed{background:var(--vio);color:#fff}
+.evt-insight_captured{background:var(--amber);color:#12100d}
+.timeline-container{position:relative;padding-left:40px}
+.timeline-line{position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold) 0%,var(--verd) 50%,var(--vio) 100%)}
+.timeline-node{position:absolute;left:8px;top:24px;width:16px;height:16px;border-radius:50%;border:3px solid var(--bg);cursor:pointer;transition:all .2s;z-index:2}
+.timeline-node:hover{transform:scale(1.3);box-shadow:0 0 20px rgba(224,165,38,.5)}
+.evt-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.16s;margin-bottom:16px;cursor:pointer}
+.evt-card:hover{border-color:var(--gold)}
+.evt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px}
+.evt-title{font-family:var(--ser);font-size:14px;color:var(--gold-hi);margin:6px 0 4px}
+.evt-content{font-size:12px;color:var(--cream);line-height:1.6}
+.evt-bifurcation{font-size:11px;color:var(--muted);font-style:italic;margin-top:6px}
+.evt-links{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.evt-link{font-size:9px;padding:3px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--verdhi)}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+<main class="wrap-wide">
 
-  <header class="space-y-2">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">История взаимодействий</div>
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Таймлайн</h1>
-    <p id="subtitle" class="text-slate-400 text-sm">Загрузка событий…</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">История взаимодействий</span>
+      <span class="sec-title">Таймлайн</span>
+    </div>
+    <p class="sec-sub" id="subtitle">Загрузка событий…</p>
   </header>
 
-  <!-- СТАТИСТИКА -->
-  <section id="stats" class="grid grid-cols-2 md:grid-cols-6 gap-3 fade"></section>
+  <!-- Статистика -->
+  <section id="stats">
+    <div class="stats cols-6" id="statsRow"></div>
+  </section>
 
-  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
-    <div class="grid md:grid-cols-[1fr_200px_200px] gap-3">
-      <input id="q" type="text" placeholder="Поиск по сущности, содержимому…"
-        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-      <select id="fType" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+  <!-- Фильтры и виды -->
+  <section id="filters">
+    <div class="filters">
+      <input type="text" id="q" placeholder="Поиск по сущности, содержимому…" autocomplete="off">
+      <select id="fType">
         <option value="">Все типы</option>
         <option value="inbox_message">Сообщения</option>
         <option value="ontocard_created">Создание карты</option>
@@ -48,51 +61,47 @@
         <option value="scan_completed">Сканирование</option>
         <option value="insight_captured">Захват инсайта</option>
       </select>
-      <select id="fEntity" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-        <option value="">Все сущности</option>
-      </select>
+      <select id="fEntity"><option value="">Все сущности</option></select>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <button onclick="setView('timeline')" class="vbtn text-xs px-3 py-1 rounded border transition">Таймлайн</button>
-      <button onclick="setView('list')" class="vbtn text-xs px-3 py-1 rounded border transition">Список</button>
-      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    <div class="viewbar">
+      <span class="lbl">Вид</span>
+      <button class="chip" data-v="timeline">Таймлайн</button>
+      <button class="chip" data-v="list">Список</button>
+      <button class="btn sm" style="margin-left:auto" onclick="resetFilters()">Сбросить</button>
     </div>
   </section>
 
-  <!-- ВЫВОД -->
+  <!-- Вывод -->
   <section id="out" class="fade"></section>
 
-  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+  <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
+
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Таймлайн · данные: data/events.json · состояние вида в URL и браузере
+<footer>
+  <span>Таймлайн · данные: data/events.json</span>
+  <span>состояние вида в URL и браузере</span>
 </footer>
 
-<!-- МОДАЛКА -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
-  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
-    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
-      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
-      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+<!-- Модалка -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="mTitle">—</h3>
+      <button class="modal-close" onclick="closeModal('#modal')">✕</button>
     </div>
-    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+    <div class="modal-body" id="mBody"></div>
   </div>
 </div>
 
 <script>
+'use strict';
+
 /* ============ СОСТОЯНИЕ ============ */
-var ALL = [];
+var DATA = {};
 var SHOWN = [];
 var VIEW = 'timeline';
-var LS = 'soma144_timeline';
 
-function el(id){ return document.getElementById(id); }
-function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
-function fmtDate(iso){
-  var d = new Date(iso);
-  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-}
 function typeName(t){
   return {
     inbox_message:'Сообщение',
@@ -103,61 +112,74 @@ function typeName(t){
     insight_captured:'Захват инсайта'
   }[t]||t;
 }
+function typeColor(t){
+  return {
+    inbox_message:'var(--lapis)',
+    ontocard_created:'var(--gold)',
+    ontocard_verified:'var(--verd)',
+    task_completed:'var(--verdhi)',
+    scan_completed:'var(--vio)',
+    insight_captured:'var(--amber)'
+  }[t]||'var(--dim)';
+}
+function fmtDate(iso){
+  var d = new Date(iso);
+  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+}
 
 /* ============ ЗАГРУЗКА ============ */
 function load(){
   fetch('data/events.json?v=' + Date.now())
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(d){
-      ALL = d.items || [];
+      DATA = d;
       restore();
       fillEntities();
-      el('honesty').textContent = d.honesty_note || '';
+      $('#honesty').textContent = d.honesty_note || '';
       bind();
       apply();
     })
     .catch(function(e){
-      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Таймлайн не загружен</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
-      el('subtitle').textContent = 'Ошибка загрузки';
+      $('#out').innerHTML = '<div class="panel" style="color:var(--ember)">Таймлайн не загружен: '+esc(e.message)+'</div>';
+      $('#subtitle').textContent = 'Ошибка загрузки';
     });
 }
 
+function restore(){
+  var v = getViewFromURL();
+  try{
+    var s = STORE.get('soma144_timeline_view');
+    if(s) v = s;
+  }catch(e){}
+  if(['timeline','list'].indexOf(v)===-1) v = 'timeline';
+  VIEW = v;
+}
+
+function save(){
+  try{ STORE.set('soma144_timeline_view', VIEW); }catch(e){}
+}
+
 function fillEntities(){
-  var seen={}, i, e;
-  for(i=0;i<ALL.length;i++){
-    e = ALL[i].entity;
+  var seen = {}, i, e;
+  var items = DATA.items || [];
+  for(i=0;i<items.length;i++){
+    e = items[i].entity;
     if(e && e.name) seen[e.name] = 1;
   }
   var opts = '<option value="">Все сущности</option>';
   Object.keys(seen).sort().forEach(function(k){
     opts += '<option value="'+esc(k)+'">'+esc(k)+'</option>';
   });
-  el('fEntity').innerHTML = opts;
-}
-
-/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
-function save(){
-  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW})); }catch(e){}
-}
-function restore(){
-  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
-  if(m) v = decodeURIComponent(m[1]);
-  try{
-    var s = localStorage.getItem(LS);
-    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; }
-  }catch(e){}
-  if(['timeline','list'].indexOf(v)===-1) v='timeline';
-  VIEW = v;
+  $('#fEntity').innerHTML = opts;
 }
 
 /* ============ ФИЛЬТРЫ ============ */
 function apply(){
-  var q = el('q').value.toLowerCase().trim();
-  var t = el('fType').value;
-  var e = el('fEntity').value;
-  SHOWN = ALL.filter(function(ev){
+  var q = $('#q').value.toLowerCase().trim();
+  var t = $('#fType').value;
+  var e = $('#fEntity').value;
+  var items = DATA.items || [];
+  SHOWN = items.filter(function(ev){
     if(t && ev.event_type!==t) return false;
     if(e && ev.entity.name!==e) return false;
     if(q){
@@ -169,77 +191,67 @@ function apply(){
   SHOWN.sort(function(a,b){ return new Date(b.timestamp) - new Date(a.timestamp); });
   renderStats();
   render();
-  markViewButtons();
+  markView();
   save();
 }
 
 function renderStats(){
-  var counts = {inbox_message:0,ontocard_created:0,ontocard_verified:0,task_completed:0,scan_completed:0,insight_captured:0};
-  for(var i=0;i<ALL.length;i++){ counts[ALL[i].event_type] = (counts[ALL[i].event_type]||0)+1; }
-  var h = '';
-  h += statCard('Всего', ALL.length, 'text-slate-300');
-  h += statCard('Сообщения', counts.inbox_message, 'text-blue-400');
-  h += statCard('Создание', counts.ontocard_created, 'text-amber-400');
-  h += statCard('Верификация', counts.ontocard_verified, 'text-green-400');
-  h += statCard('Задачи', counts.task_completed, 'text-teal-400');
-  h += statCard('Инсайты', counts.insight_captured, 'text-orange-400');
-  el('stats').innerHTML = h;
-  el('subtitle').innerHTML = 'Показано <b class="text-teal-400">'+SHOWN.length+'</b> из <b class="text-slate-300">'+ALL.length+'</b>';
-}
-
-function statCard(label, count, cls){
-  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
-       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
-       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+  var c = {inbox_message:0,ontocard_created:0,ontocard_verified:0,task_completed:0,scan_completed:0,insight_captured:0};
+  var items = DATA.items || [];
+  for(var i=0;i<items.length;i++){ c[items[i].event_type] = (c[items[i].event_type]||0)+1; }
+  $('#statsRow').innerHTML = 
+      renderStat('Всего', items.length, 'var(--cream)')
+    + renderStat('Сообщения', c.inbox_message, 'var(--lapishi)')
+    + renderStat('Создание', c.ontocard_created, 'var(--gold-hi)')
+    + renderStat('Верификация', c.ontocard_verified, 'var(--verdhi)')
+    + renderStat('Задачи', c.task_completed, 'var(--verdhi)')
+    + renderStat('Инсайты', c.insight_captured, 'var(--amber)');
+  $('#subtitle').innerHTML = 'Показано <b style="color:var(--verdhi)">'+SHOWN.length+'</b> из <b style="color:var(--cream)">'+(DATA.items||[]).length+'</b>';
 }
 
 function setView(v){
   VIEW = v;
-  var url = window.location.pathname + '?view=' + v;
-  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
-  markViewButtons(); render(); save();
-  window.dispatchEvent(new Event('navrefresh'));
+  syncViewToURL(VIEW);
+  render();
+  markView();
+  save();
 }
 
-function markViewButtons(){
-  var b = document.querySelectorAll('.vbtn'), i, on;
-  for(i=0;i<b.length;i++){
-    on = b[i].textContent.toLowerCase()===VIEW;
-    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
-      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
-          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
-  }
+function markView(){
+  $$('.viewbar .chip').forEach(function(b){
+    var on = b.getAttribute('data-v')===VIEW;
+    b.className = 'chip'+(on?' on':'');
+  });
 }
 
-function resetFilters(){ el('q').value=''; el('fType').value=''; el('fEntity').value=''; apply(); }
+function resetFilters(){ 
+  $('#q').value=''; 
+  $('#fType').value=''; 
+  $('#fEntity').value=''; 
+  apply(); 
+}
 
 /* ============ ТАЙМЛАЙН ============ */
 function renderTimeline(){
-  if(!SHOWN.length) return empty();
-  var h = '<div class="relative pl-12 space-y-6">', i, ev;
-  h += '<div class="timeline-line"></div>';
+  if(!SHOWN.length) return '<div class="empty">Нет событий по выбранным фильтрам</div>';
+  var h = '<div class="timeline-container"><div class="timeline-line"></div>', i, ev;
   for(i=0;i<SHOWN.length;i++){
     ev = SHOWN[i];
-    h += '<div class="relative">'
-      +  '<div class="timeline-node evt-'+ev.event_type+'"></div>'
-      +  '<div onclick="openEvent('+i+')" class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 hover:border-slate-600 transition cursor-pointer space-y-2">'
-      +  '<div class="flex items-start justify-between gap-3">'
-      +  '<div class="flex-1">'
-      +  '<div class="flex items-center gap-2 flex-wrap">'
-      +  '<span class="evt-'+ev.event_type+' text-white text-[10px] px-2 py-0.5 rounded font-medium">'+typeName(ev.event_type)+'</span>'
-      +  '<span class="text-sm font-medium text-slate-200">'+esc(ev.entity.name)+'</span>'
+    h += '<div style="position:relative">'
+      +  '<div class="timeline-node evt-'+ev.event_type+'" onclick="openEvent('+i+')"></div>'
+      +  '<div class="evt-card" onclick="openEvent('+i+')">'
+      +  '<div class="evt-meta">'
+      +  '<span class="pill evt-'+ev.event_type+'">'+typeName(ev.event_type)+'</span>'
+      +  '<span class="text-dim">'+fmtDate(ev.timestamp)+'</span>'
       +  '</div>'
-      +  '<div class="text-xs text-slate-500 mt-1">'+esc(ev.entity.type)+'</div>'
-      +  '</div>'
-      +  '<div class="text-[10px] text-slate-500 shrink-0">'+fmtDate(ev.timestamp)+'</div>'
-      +  '</div>'
-      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(ev.content)+'</div>';
+      +  '<div class="evt-title">'+esc(ev.entity.name)+'</div>'
+      +  '<div class="evt-content">'+esc(ev.content)+'</div>';
     
     if(ev.linked_entities && ev.linked_entities.length>0){
-      h += '<div class="flex flex-wrap gap-1 pt-2 border-t border-slate-700">';
+      h += '<div class="evt-links">';
       for(var j=0;j<ev.linked_entities.length;j++){
         var le = ev.linked_entities[j];
-        h += '<span class="text-[10px] px-2 py-0.5 bg-slate-700 rounded text-teal-400">'+esc(le.id)+'</span>';
+        h += '<span class="evt-link">'+esc(le.id)+'</span>';
       }
       h += '</div>';
     }
@@ -251,87 +263,85 @@ function renderTimeline(){
 
 /* ============ СПИСОК ============ */
 function renderList(){
-  if(!SHOWN.length) return empty();
-  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
-     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
-     + '<tr><th class="text-left px-3 py-2">Дата</th><th class="text-left px-3 py-2">Тип</th>'
-     + '<th class="text-left px-3 py-2">Сущность</th><th class="text-left px-3 py-2">Содержание</th></tr></thead><tbody>', i, ev;
+  if(!SHOWN.length) return '<div class="empty">Нет событий по выбранным фильтрам</div>';
+  var h='<div class="tblwrap"><table class="tbl"><thead>'
+     +'<tr><th>Дата</th><th>Тип</th><th>Сущность</th><th>Содержание</th></tr>'
+     +'</thead><tbody>', i, ev;
   for(i=0;i<SHOWN.length;i++){
     ev = SHOWN[i];
-    h += '<tr onclick="openEvent('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer">'
-      +  '<td class="px-3 py-2 text-xs text-slate-500 whitespace-nowrap">'+fmtDate(ev.timestamp)+'</td>'
-      +  '<td class="px-3 py-2"><span class="evt-'+ev.event_type+' text-white text-[10px] px-2 py-0.5 rounded">'+typeName(ev.event_type)+'</span></td>'
-      +  '<td class="px-3 py-2 text-amber-400 text-xs">'+esc(ev.entity.name)+'</td>'
-      +  '<td class="px-3 py-2 text-slate-300 text-xs">'+esc(ev.content.substring(0,80))+(ev.content.length>80?'…':'')+'</td></tr>';
+    h += '<tr class="clickable" onclick="openEvent('+i+')">'
+      +  '<td style="white-space:nowrap;font-size:11px;color:var(--muted)">'+fmtDate(ev.timestamp)+'</td>'
+      +  '<td><span class="pill evt-'+ev.event_type+'" style="font-size:9px;padding:3px 8px">'+typeName(ev.event_type)+'</span></td>'
+      +  '<td style="color:var(--gold-hi);font-size:11px">'+esc(ev.entity.name)+'</td>'
+      +  '<td style="font-size:11px;color:var(--cream)">'+esc(ev.content.substring(0,80))+(ev.content.length>80?'…':'')+'</td>'
+      +  '</tr>';
   }
   return h+'</tbody></table></div>';
 }
 
-function empty(){
-  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет событий по выбранным фильтрам</div>';
-}
-
 function render(){
   var map = {timeline:renderTimeline, list:renderList};
-  el('out').innerHTML = (map[VIEW]||renderTimeline)();
+  $('#out').innerHTML = (map[VIEW]||renderTimeline)();
 }
 
 /* ============ МОДАЛКА ============ */
 function openEvent(i){
   var ev = SHOWN[i]; if(!ev) return;
-  el('mTitle').textContent = typeName(ev.event_type) + ': ' + ev.entity.name;
-  function row(label, val, cls){
+  $('#mTitle').textContent = typeName(ev.event_type) + ': ' + ev.entity.name;
+  
+  function row(label, val){
     if(!val) return '';
-    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
-         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+    return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
   }
+  
   var linked = '';
   if(ev.linked_entities && ev.linked_entities.length>0){
-    linked = '<div class="flex flex-wrap gap-2">';
+    linked = '<div class="evt-links">';
     for(var j=0;j<ev.linked_entities.length;j++){
       var le = ev.linked_entities[j];
-      linked += '<span class="text-xs px-3 py-1 bg-slate-700 rounded text-teal-400">'+esc(le.type)+': '+esc(le.id)+'</span>';
+      linked += '<span class="evt-link">'+esc(le.type)+': '+esc(le.id)+'</span>';
     }
     linked += '</div>';
   }
   
   var meta = '';
   if(ev.metadata && Object.keys(ev.metadata).length>0){
-    meta = '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Метаданные</div>'
-         + '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 space-y-1">';
+    meta = '<div class="m-row"><div class="m-lbl">Метаданные</div><div class="m-note" style="margin-top:0">';
     for(var k in ev.metadata){
-      meta += '<div class="flex justify-between text-xs"><span class="text-slate-500">'+esc(k)+'</span><span class="text-slate-300">'+esc(ev.metadata[k])+'</span></div>';
+      meta += '<div class="flex justify-between" style="font-size:11px;margin-bottom:4px"><span class="text-dim">'+esc(k)+'</span><span style="color:var(--cream)">'+esc(ev.metadata[k])+'</span></div>';
     }
     meta += '</div></div>';
   }
   
-  el('mBody').innerHTML =
-      row('ID', '<span class="font-mono text-xs">'+esc(ev.event_id)+'</span>')
-    + row('Тип', '<span class="evt-'+ev.event_type+' text-white text-xs px-2 py-0.5 rounded">'+typeName(ev.event_type)+'</span>')
+  $('#mBody').innerHTML =
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">'
+    + '<span class="pill evt-'+ev.event_type+'">'+typeName(ev.event_type)+'</span>'
+    + '<span class="bdg">'+esc(ev.event_id)+'</span>'
+    + '<span class="pill" style="color:var(--muted)">'+layerName(ev.entity.type)+'</span>'
+    + '</div>'
     + row('Время', fmtDate(ev.timestamp))
-    + '<div class="grid grid-cols-2 gap-4">'
-    + row('Сущность', esc(ev.entity.name), 'text-amber-400')
+    + '<div class="m-grid">'
+    + row('Сущность', '<span style="color:var(--gold-hi)">'+esc(ev.entity.name)+'</span>')
     + row('Тип сущности', esc(ev.entity.type))
     + '</div>'
     + row('Содержание', esc(ev.content))
     + (linked ? row('Связанные сущности', linked) : '')
     + meta;
-  el('modal').classList.remove('hidden');
-  el('modal').classList.add('flex');
+  openModal('#modal');
 }
-function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
+
+function layerName(t){
+  return {author:'Автор',ontocard:'Онтокарта',task:'Задача',blogger:'Блогер',insight:'Инсайт',moderator:'Модератор',project:'Проект'}[t]||t;
+}
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
-  el('q').addEventListener('input', apply);
-  el('fType').addEventListener('change', apply);
-  el('fEntity').addEventListener('change', apply);
-  var b=document.querySelectorAll('.vbtn'), i;
-  for(i=0;i<b.length;i++){
-    b[i].addEventListener('click', function(){ setView(this.textContent.toLowerCase()); });
-  }
-  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  $('#q').addEventListener('input', apply);
+  $('#fType').addEventListener('change', apply);
+  $('#fEntity').addEventListener('change', apply);
+  $$('.viewbar .chip').forEach(function(b){
+    b.addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', load);
