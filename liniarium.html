@@ -1033,7 +1033,16 @@ function setMode(m){MODE=m;pUI();$('#drawer').classList.remove('open');SEL=null;
 $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m);});});
 $('#scope').addEventListener('change',function(){SCOPE=this.value;pUI();render();});
 $('#q').addEventListener('input',function(){F.q=this.value;render();});
-$('#fLine').addEventListener('change',function(){F.line=this.value;render();});
+$('#fLine').addEventListener('change',function(){
+  F.line=this.value;
+  if(this.value){
+    SCOPE='all';
+    $('#scope').value='all';
+    pUI();
+    showToast('Охват переключён на "Вся сеть" для отображения линии');
+  }
+  render();
+});
 $('#fTribe').addEventListener('change',function(){F.tribe=this.value;render();});
 $('#fApos').addEventListener('change',function(){F.apos=this.value;render();});
 $('#sort').addEventListener('change',function(){F.sort=this.value;render();});
