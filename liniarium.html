@@ -227,49 +227,31 @@ details[open] summary .arr{transform:rotate(90deg)}
 .note button:hover{border-color:var(--ember);color:#eec978}
 .df{grid-column:1/-1;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .df .at{flex:1;font-size:10px;color:var(--dim);min-width:150px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);z-index:95;background:var(--overlay);border:1px solid var(--gold);color:var(--gold-hi);padding:11px 18px;border-radius:12px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:92vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.err2{border-color:var(--ember);color:#eec978}
 footer{max-width:1620px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .hit{cursor:pointer}
 svg text{user-select:none;pointer-events:none}
 @media(max-width:1200px){.layout{grid-template-columns:1fr}.rail{position:static;max-height:none}}
-@media(max-width:640px){.hw{padding:10px 12px}.layout{padding:12px 11px 40px}.db3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tabs button{padding:7px 10px;font-size:11px}.dy{font-size:18px;min-width:58px}.cwrap{min-height:340px}}
+@media(max-width:640px){.layout{padding:12px 11px 40px}.db3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tabs button{padding:7px 10px;font-size:11px}.dy{font-size:18px;min-width:58px}.cwrap{min-height:340px}}
 </style>
 </head>
 <body>
 <div class="bgfx"></div><div class="aur"></div>
 
-<header>
- <div class="hw">
-  <div class="mk">
-   <div class="gly">
-    <svg width="25" height="25" viewBox="0 0 26 26" fill="none">
-     <path d="M2 8h9v10h13" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M11 8h13" stroke="#8a8578" stroke-width="1.5" stroke-dasharray="3 3"/>
-     <path d="M11 5.4 13.6 8 11 10.6 8.4 8Z" fill="#ffd76a"/><circle cx="24" cy="18" r="2.1" fill="#fff8e6"/>
-    </svg>
-   </div>
-   <div class="wm"><b>ЛИНИАРИЙ</b><small>карта культурных кодов</small></div>
-  </div>
-  <div class="hsp"></div>
- </div>
-</header>
 <main class="layout">
  <section class="stage">
   <div class="sbar">
- <span class="rtag" id="rtag"><span class="rdot"></span><span id="rtname">—</span><em id="rtmeta"></em></span>
- <div class="sp"></div>
- <div class="tabs" id="tabs">
-  <button type="button" data-m="line" class="on">Линия</button>
-  <button type="button" data-m="gob">Гобелен</button>
-  <button type="button" data-m="mx">Матрица<i>12×12</i></button>
- </div>
- <button type="button" class="zb" id="zo" title="Отдалить">−</button>
- <span class="zv" id="zv">100%</span>
- <button type="button" class="zb" id="zi" title="Приблизить">+</button>
- <button type="button" class="zb w" id="zf">вписать</button>
- </div>
+   <span class="rtag" id="rtag"><span class="rdot"></span><span id="rtname">—</span><em id="rtmeta"></em></span>
+   <div class="sp"></div>
+   <div class="tabs" id="tabs">
+    <button type="button" data-m="line" class="on">Линия</button>
+    <button type="button" data-m="gob">Гобелен</button>
+    <button type="button" data-m="mx">Матрица<i>12×12</i></button>
+   </div>
+   <button type="button" class="zb" id="zo" title="Отдалить">−</button>
+   <span class="zv" id="zv">100%</span>
+   <button type="button" class="zb" id="zi" title="Приблизить">+</button>
+   <button type="button" class="zb w" id="zf">вписать</button>
+  </div>
   <div class="cwrap" id="cwrap"><svg id="chart" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div id="mxwrap">
    <div class="mxhead"><h3>Матрица 12×12 · типы душ в коде</h3><p>12 колен × 12 апостолов. Ячейка = тип, проявленный в узлах выбранного охвата.</p></div>
@@ -428,7 +410,7 @@ var NOTES=rj(K_NOTES,null);
 if(!NOTES||typeof NOTES!=='object')NOTES={};
 RORDER.forEach(function(k){if(!Array.isArray(NOTES[k]))NOTES[k]=[];});
 var SCOPE='region';
-var F={q:'',tribe:'',apos:'',line:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,card:'',sort:'year'};
+var F={q:'',tribe:'',apostle:'',line:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,card:'',sort:'year'};
 Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
 var SEL=null,OPT='tim';
 var GEO={step:34,space:106,width:3,range:52,glow:55};
@@ -442,7 +424,7 @@ function pass(n){
 if(!F.levels[n.level])return false;
 if(!F.outs[n.outcome])return false;
 if(F.tribe&&n.tribe!==F.tribe)return false;
-if(F.apos&&n.apostle!==F.apos)return false;
+if(F.apostle&&n.apostle!==F.apostle)return false;
 if(F.line&&(!n.lines||n.lines.indexOf(F.line)===-1))return false;
 if((n.depth||1)<F.depth)return false;
 if((n.integrity||0)*100<F.int)return false;
@@ -651,13 +633,13 @@ TRIBES.forEach(function(t){
 var rh=el2('div','mxrh');rh.innerHTML='<i>'+t.sym+'</i>'+esc(t.n);rh.title=t.n+' — '+t.role+' · дар: '+t.gift;grid.appendChild(rh);
 APOS.forEach(function(a){
 var k=t.id+'|'+a.id,c=counts[k]||0;
-var cell=el2('div','mxc'+(c?' has':'')+(F.tribe===t.id&&F.apos===a.id?' sel':''));
+var cell=el2('div','mxc'+(c?' has':'')+(F.tribe===t.id&&F.apostle===a.id?' sel':''));
 cell.textContent=c||'';
 if(c){var alpha=cl(.24+c*.19,.24,1);cell.style.background='linear-gradient(150deg,rgba(224,165,38,'+alpha+'),rgba(255,215,106,'+(alpha*.85)+'))';cell.style.borderColor='rgba(255,215,106,.6)';}
 cell.title=t.n+' × '+a.n+'\n'+soulName(t.id,a.id)+'\n'+t.role+' / '+a.role+'\nузлов: '+c;
 cell.addEventListener('click',function(){
-if(F.tribe===t.id&&F.apos===a.id){F.tribe='';F.apos='';showToast('Отбор по типу снят');}
-else{F.tribe=t.id;F.apos=a.id;showToast(t.n+' × '+a.n+' · '+soulName(t.id,a.id)+' · '+c+' узл.');}
+if(F.tribe===t.id&&F.apostle===a.id){F.tribe='';F.apostle='';showToast('Отбор по типу снят');}
+else{F.tribe=t.id;F.apostle=a.id;showToast(t.n+' × '+a.n+' · '+soulName(t.id,a.id)+' · '+c+' узл.');}
 syncFilters();render();});
 grid.appendChild(cell);});});
 var bar=$('#mxbar');bar.innerHTML='';
@@ -849,7 +831,7 @@ if(T&&A){h+='<div class="f mx w"><h4>Матрица 12×12 · тип души у
 
 /* АРХОНТ-ФИЛЬТР */
 var rc=a.risk==='hi'?'#c4553d':a.risk==='md'?'#d9a441':'#4f8f7b';
-h+='<div class="f af w"><h4>Архонт-фильтр v3.7 · эвристика</h4>'
+h+='<div class="f af w"><h4>Архонт-фильтр v3.7.1 · эвристика</h4>'
 +'<div class="kv"><span>Риск фрагментации: <b style="color:'+rc+'">'+a.score+' / 100</b></span><span>Слои полноты: <b>'+a.lp+' / '+a.lt+'</b></span></div>'
 +'<div class="riskbar"><div class="riskfill" style="width:'+a.score+'%;background:'+rc+'"></div></div>';
 if(a.hits.length)h+='<div class="dets">'+a.hits.map(function(x){return'<div class="det '+(x.sev==='crit'?'crit':x.sev==='high'?'high':'med')+'"><i></i><span class="dn">'+esc(x.n)+'</span><span class="dc">×'+x.c+'</span></div>';}).join('')+'</div>';
@@ -883,7 +865,6 @@ h+='<div class="df"><span class="at">'+esc(nd.id)+' · '+esc(REGIONS[f.r]?REGION
 
 $('#dbody').innerHTML=h;
 
-/* Обработчики */
 $$('#dbody .octag').forEach(function(t){t.addEventListener('click',function(){F.card=t.dataset.c;SCOPE='all';$('#scope').value='all';pUI();render();showToast('Отбор по онтокарте '+F.card);});});
 if(nd.optics&&nd.optics.length){var setO=function(oid){OPT=oid;var x=null;for(var i=0;i<nd.optics.length;i++){if(nd.optics[i].id===oid){x=nd.optics[i];break;}}if(!x)x=nd.optics[0];
 $('#otx').textContent=x.t;$('#oau').textContent=x.au;
@@ -947,7 +928,7 @@ var ob=$('#fOut');ob.innerHTML='';Object.keys(OUT).forEach(function(k){var b=el2
 b.textContent=OUT[k].n;b.dataset.k=k;
 b.addEventListener('click',function(){F.outs[k]=F.outs[k]?0:1;b.classList.toggle('on',!!F.outs[k]);render();});ob.appendChild(b);});}
 function syncFilters(){
-$('#fTribe').value=F.tribe;$('#fApos').value=F.apos;$('#fLine').value=F.line;$('#q').value=F.q;$('#sort').value=F.sort;
+$('#fTribe').value=F.tribe;$('#fApos').value=F.apostle;$('#fLine').value=F.line;$('#q').value=F.q;$('#sort').value=F.sort;
 $('#fDepth').value=F.depth;$('#oDepth').textContent=F.depth;
 $('#fInt').value=F.int;$('#oInt').textContent=F.int+'%';
 $('#fRisk').value=F.risk;$('#oRisk').textContent=F.risk;
@@ -976,12 +957,10 @@ var linesData=results[0];
 var bifData=results[1];
 var matrixData=results[2];
 
-/* Матрица 12x12 */
 TRIBES=matrixData.matrix&&matrixData.matrix.tribes?matrixData.matrix.tribes:[];
 APOS=matrixData.matrix&&matrixData.matrix.apostles?matrixData.matrix.apostles:[];
 CARDS=matrixData.cards||[];
 
-/* Регионы */
 REGIONS={};
 if(matrixData.entities&&matrixData.entities.region){
 matrixData.entities.region.forEach(function(reg){
@@ -989,7 +968,6 @@ REGIONS[reg.id]={name:reg.name,line:reg.line,code:reg.code,accent:reg.accent,era
 });
 }
 
-/* Линии */
 LINES={};
 if(linesData.lines){
 linesData.lines.forEach(function(l){
@@ -997,7 +975,6 @@ LINES[l.id]=l;
 });
 }
 
-/* Бифуркации */
 if(bifData.bifurcations){
 bifData.bifurcations.forEach(function(node){
 if(REGIONS[node.region]){
@@ -1006,7 +983,6 @@ REGIONS[node.region].nodes.push(N(node));
 });
 }
 
-/* Связи */
 LAYERS=matrixData.layers||[];
 LAYERS.forEach(function(L){L.fn=LAYER_FNS[L.n]||function(){return false;};});
 DETS=matrixData.detectors||[];
@@ -1015,7 +991,6 @@ GOB_SYNC=matrixData.gobelin&&matrixData.gobelin.sync?matrixData.gobelin.sync:[];
 GOB_INFL=matrixData.gobelin&&matrixData.gobelin.influence?matrixData.gobelin.influence:[];
 GOB_ANTI=matrixData.gobelin&&matrixData.gobelin.antipode?matrixData.gobelin.antipode:[];
 
-/* Также добавляем связи из bifurcations.json */
 if(bifData.relations){
 bifData.relations.forEach(function(rel){
 if(rel.type==='sync')GOB_SYNC.push(rel);
@@ -1051,12 +1026,12 @@ $('#scope').addEventListener('change',function(){SCOPE=this.value;pUI();render()
 $('#q').addEventListener('input',function(){F.q=this.value;render();});
 $('#fLine').addEventListener('change',function(){F.line=this.value;render();});
 $('#fTribe').addEventListener('change',function(){F.tribe=this.value;render();});
-$('#fApos').addEventListener('change',function(){F.apos=this.value;render();});
+$('#fApos').addEventListener('change',function(){F.apostle=this.value;render();});
 $('#sort').addEventListener('change',function(){F.sort=this.value;render();});
 $('#fDepth').addEventListener('input',function(){F.depth=+this.value;$('#oDepth').textContent=this.value;render();});
 $('#fInt').addEventListener('input',function(){F.int=+this.value;$('#oInt').textContent=this.value+'%';render();});
 $('#fRisk').addEventListener('input',function(){F.risk=+this.value;$('#oRisk').textContent=this.value;render();});
-$('#bClear').addEventListener('click',function(){F.q='';F.tribe='';F.apos='';F.line='';F.card='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
+$('#bClear').addEventListener('click',function(){F.q='';F.tribe='';F.apostle='';F.line='';F.card='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
 Object.keys(F.levels).forEach(function(k){F.levels[k]=1;});Object.keys(F.outs).forEach(function(k){F.outs[k]=1;});
 syncFilters();render();showToast('Отбор сброшен');});
 $('#zi').addEventListener('click',function(){zoomAt(0.82)});
