@@ -1,10 +1,10 @@
 {
   "name": "Принципы построения интерфейсов Соборного Тела",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "timestamp": "2026-12-06T00:00:00Z",
   "purpose": "Единый источник истины для ИИ при создании и правке страниц",
   "principles": [
-    {"id": "P-001", "name": "Единая навигация через nav.js", "rule": "Меню не встраивается в HTML страниц, а генерируется nav.js.", "anti_pattern": "Встраивание <nav> в каждую страницу"},
+    {"id": "P-001", "name": "Единая навигация через nav.js", "rule": "Меню не встраивается в HTML страниц, а генерируется nav.js из data/navigation.json.", "anti_pattern": "Встраивание <nav> в каждую страницу"},
     {"id": "P-002", "name": "Tailwind CSS v4 через CDN", "rule": "Подключать через CDN там, где нужны утилиты. Страницы с собственной палитрой используют common.css."},
     {"id": "P-003", "name": "Vanilla JS без фреймворков", "rule": "Чистый ES5-совместимый JS. Запрещены Alpine, React, Vue."},
     {"id": "P-004", "name": "Данные в JSON отдельно от кода", "rule": "Все данные, включая реестр навигации, живут в data/*.json. Код читает их через fetch().", "applies_to": ["catalog", "navigation", "mediators", "tribes", "apostles", "full-types", "scenarios", "inbox", "events", "tasks", "filter", "projects", "liniarium_dataset", "style_symbolism"]},
@@ -16,8 +16,8 @@
     {"id": "P-010", "name": "Декларативные интерфейсы", "rule": "Интерфейс читает реестр. Пользовательское состояние в localStorage с префиксом."},
     {"id": "P-011", "name": "SVG через строки", "rule": "SVG генерируется через createElementNS и строки. Без D3."},
     {"id": "P-012", "name": "Фиксация работы над ошибками", "rule": "Каждая ошибка получает запись в findings_registry и извлекается в принцип."},
-    {"id": "P-013", "name": "Реестр навигации — единственное место регистрации", "rule": "Новая страница добавляется только в data/navigation.json. Массив в nav.js не хардкодится.", "supersedes": "P-013 v1.0 (реестр в nav.js)", "cause_of": "f_nav_hardcode"},
-    {"id": "P-014", "name": "Трёхуровневая архитектура навигации по БЭМ", "rule": "Уровень 1 — сквозное меню (лого системы + разделы). Уровень 2 — блок страницы (лого + меню страницы), как у Яндекса. Уровень 3 — переключатели режимов холста, живут в странице. Уровни 1–2 рендерит nav.js из JSON, уровень 3 описан в JSON с rendered_by page."},
+    {"id": "P-013", "name": "Реестр навигации — единственное место регистрации", "rule": "Новая страница добавляется только в data/navigation.json. Массив в nav.js не хардкодится.", "cause_of": "f_nav_hardcode"},
+    {"id": "P-014", "name": "Трёхуровневая архитектура навигации по БЭМ", "rule": "Уровень 1 — сквозное меню (лого системы + разделы). Уровень 2 — блок страницы (лого + меню страницы). Уровень 3 — переключатели режимов холста, живут в странице. Уровни 1–2 рендерит nav.js из JSON."},
     {"id": "P-015", "name": "Много представлений одних данных", "rule": "Одна страница — несколько видов. Вид в URL и localStorage."},
     {"id": "P-016", "name": "URL стабилен, имя меняется", "rule": "Переименование раздела меняет title в navigation.json, но не имя файла."},
     {"id": "P-017", "name": "Не заявлять несуществующее", "rule": "Ссылки на несозданные страницы не рендерятся. Статусы: live / planned."},
@@ -26,14 +26,14 @@
     {"id": "P-020", "name": "Минимальный интерфейс — только нужное", "rule": "Элементы, не используемые в текущем сценарии, убираются из интерфейса. Функции могут оставаться в коде как утилиты."},
     {"id": "P-021", "name": "Разделение навигации и состояния вида", "rule": "Если переключение меняет URL — это навигация, описывается в navigation.json и рендерится nav.js. Если переключение меняет только состояние холста без смены URL — это режим вида, живёт в странице, описывается в navigation.json как modes с rendered_by page.", "cause_of": "f_nav_hardcode"},
     {"id": "P-022", "name": "Стили компонента встроены в компонент", "rule": "nav.js встраивает собственные стили и не зависит от того, подключён ли на странице Tailwind или common.css. Компонент самодостаточен.", "cause_of": "f_liniarium_menu_styles"},
-    {"id": "P-023", "name": "Graceful degradation навигации", "rule": "Если navigation.json не загрузился, nav.js рендерит логотип и явное сообщение об ошибке, а не пустоту и не выдуманный список."}
-    {"id": "P-024", "name": "Единый интерфейсный слой", "rule": "Все повторяющиеся интерфейсные компоненты (модалки, тосты, чипы, фильтры, карточки, таблицы, кнопки, формы) живут в common.css и common.js. Страница содержит только уникальные для неё стили и логику. Изменение компонента в одном месте применяется ко всем страницам.", "anti_pattern": "Дублирование стилей модалки в каждой странице",  "cause_of": "f_styles_duplication"
-}
+    {"id": "P-023", "name": "Graceful degradation навигации", "rule": "Если navigation.json не загрузился, nav.js рендерит логотип и явное сообщение об ошибке, а не пустоту и не выдуманный список."},
+    {"id": "P-024", "name": "Единый интерфейсный слой", "rule": "Все повторяющиеся интерфейсные компоненты (модалки, тосты, чипы, фильтры, карточки, таблицы, кнопки, формы, статистика, секции) живут в common.css и common.js. Страница содержит только уникальные для неё стили и логику. Изменение компонента в одном месте применяется ко всем страницам.", "anti_pattern": "Дублирование стилей модалки или тостов в каждой странице", "cause_of": "f_styles_duplication"},
+    {"id": "P-025", "name": "Модалки блокируют прокрутку фона", "rule": "Открытие модалки через common.js устанавливает body.overflow=hidden. Закрытие — возвращает. Прокрутка колеса работает внутри модалки, а не фона. z-index модалки выше навигации.", "cause_of": "f_modal_scroll"}
   ],
   "findings_registry": [
     {"id": "f_nav_01", "severity": "critical", "finding": "Созданная страница не появилась в меню", "fix": "Реестр страниц", "principle_id": ["P-013", "P-017"], "status": "resolved"},
     {"id": "f_nav_02", "severity": "medium", "finding": "Смешаны навигация по лендингу и навигация по страницам", "fix": "Уровни навигации", "principle_id": ["P-014"], "status": "resolved"},
-    {"id": "f_nav_hardcode", "severity": "high", "finding": "Реестр PAGES захардкожен внутри nav.js, хотя декларирован принцип разделения данных и кода", "cause": "При переделке nav.js данные оставлены в коде", "fix": "Реестр вынесен в data/navigation.json, nav.js читает через fetch и предоставляет window.SOMANAV", "principle_id": ["P-004", "P-013", "P-021"], "status": "resolved"},
+    {"id": "f_nav_hardcode", "severity": "high", "finding": "Реестр PAGES захардкожен внутри nav.js", "fix": "Реестр вынесен в data/navigation.json", "principle_id": ["P-004", "P-013", "P-021"], "status": "resolved"},
     {"id": "f_menu_dup", "severity": "high", "finding": "На главной было собственное меню", "fix": "Убран блок, подключён nav.js", "principle_id": ["P-001"], "status": "resolved"},
     {"id": "f_json_comment", "severity": "critical", "finding": "Комментарий внутри массива ломал JSON", "fix": "Примечания только в полях", "principle_id": ["P-004"], "status": "resolved", "rule": "JSON не знает комментариев. Никогда."},
     {"id": "f_json_spaces", "severity": "critical", "finding": "Пробелы в ключах JSON при заявленном auto_trim", "fix": "Процедурная очистка перед выводом", "principle_id": ["P-004", "P-008"], "status": "resolved"},
@@ -43,15 +43,17 @@
     {"id": "f_liniarium_ternary", "severity": "critical", "finding": "Синтаксическая ошибка тернарного оператора", "fix": "Исправлен приоритет операторов", "principle_id": [], "status": "resolved"},
     {"id": "f_liniarium_menu_styles", "severity": "medium", "finding": "Меню без стилей на странице с собственными классами", "fix": "nav.js встраивает собственные стили", "principle_id": ["P-022"], "status": "resolved"},
     {"id": "f_liniarium_styles_01", "severity": "medium", "finding": "Символика стилей не была зафиксирована", "fix": "Создан data/style_symbolism.json", "principle_id": ["P-019"], "status": "resolved"},
-    {"id": "f_styles_divergent", "severity": "medium", "finding": "Страницы остались в старой сине-серой палитре после принятия палитры Линиария", "fix": "common.css + последовательная конвертация страниц", "principle_id": ["P-005"], "status": "in_progress", "note": "index.html конвертирован, остальные в очереди"}
+    {"id": "f_modal_scroll", "severity": "high", "finding": "Модалка Онтокартотеки заезжала под меню, прокрутка колеса крутила фон вместо окна", "cause": "z-index ниже меню, малый отступ сверху, нет блокировки прокрутки тела", "fix": "z-index 200, padding-top 110px, body.overflow hidden при открытии, вынесено в common.js", "principle_id": ["P-025", "P-024"], "status": "resolved"},
+    {"id": "f_styles_duplication", "severity": "high", "finding": "Каждая страница содержит собственный блок стилей с дублирующимися компонентами (модалки, тосты, чипы, фильтры). Правка одного компонента требует правки всех страниц.", "cause": "common.css v1.0 был минимальным, специфичные стили оставались в страницах", "fix": "Создан common.css v2.0 с полным набором компонентов и common.js с общей логикой. Страницы мигрируются по очереди.", "principle_id": ["P-024"], "status": "in_progress"}
   ],
   "conversion_queue": {
-    "purpose": "Очередь конвертации страниц под общую палитру Линиария",
+    "purpose": "Очередь миграции страниц на единый интерфейсный слой",
     "done": ["liniarium.html", "liniarium_editor.html", "index.html"],
-    "pending": ["registry.html", "quick-capture.html", "inbox.html", "timeline.html", "tasks.html", "filter.html", "projects.html", "russian-exodus.html"]
+    "pending": ["registry.html", "quick-capture.html", "inbox.html", "timeline.html", "tasks.html", "filter.html", "projects.html", "russian-exodus.html"],
+    "note": "Линиарий и редактор самодостаточны по решению владельца. Миграция остальных — по одной странице за шаг."
   },
   "file_structure": {
-    "root": ["index.html", "registry.html", "quick-capture.html", "inbox.html", "timeline.html", "tasks.html", "filter.html", "projects.html", "russian-exodus.html", "liniarium.html", "liniarium_editor.html", "nav.js", "common.css", "design_principles.json"],
+    "root": ["index.html", "registry.html", "quick-capture.html", "inbox.html", "timeline.html", "tasks.html", "filter.html", "projects.html", "russian-exodus.html", "liniarium.html", "liniarium_editor.html", "nav.js", "common.js", "common.css", "design_principles.json"],
     "data/": ["navigation.json", "style_symbolism.json", "catalog.json", "mediators.json", "tribes.json", "apostles.json", "full-types.json", "scenarios.json", "inbox.json", "events.json", "tasks.json", "filter.json", "projects.json", "russian-exodus.json", "liniarium_dataset.json"]
   },
   "for_ai_agents": {
@@ -64,13 +66,15 @@
       "Палитра из style_symbolism.json?",
       "Навигация vs режим вида разграничены (P-021)?",
       "Ссылки только на существующие страницы?",
-      "Ошибки зафиксированы и извлечены в принципы?"
+      "Ошибки зафиксированы и извлечены в принципы?",
+      "Повторяющиеся компоненты вынесены в common.css / common.js (P-024)?"
     ]
   },
   "changelog": [
     {"version": "1.0.0", "date": "2026-12-06", "change": "12 базовых принципов"},
     {"version": "1.1.0", "date": "2026-12-06", "change": "+P-013..P-017, findings"},
     {"version": "1.2.0", "date": "2026-12-06", "change": "+P-018..P-020, символика стилей, БЭМ"},
-    {"version": "1.3.0", "date": "2026-12-06", "change": "+P-021..P-023, реестр навигации вынесен в JSON, разграничение навигации и состояния вида, самодостаточность компонента, graceful degradation"}
+    {"version": "1.3.0", "date": "2026-12-06", "change": "+P-021..P-023, реестр навигации вынесен в JSON"},
+    {"version": "1.4.0", "date": "2026-12-06", "change": "+P-024..P-025, единый интерфейсный слой, модалки блокируют прокрутку фона"}
   ]
 }
