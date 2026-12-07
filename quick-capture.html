@@ -2,78 +2,87 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Быстрый захват · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .25s ease}
-  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- Уникальные стили Быстрого захвата ---------- */
+.voice-status{font-size:11px;color:var(--dim);font-family:var(--mono);transition:.2s}
+.insight-text{font-size:13px;color:var(--cream);line-height:1.7;min-height:120px}
+.suggested-label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.suggested-label input{width:auto;margin-top:3px;accent-color:var(--gold);flex:none}
+.suggested-name{display:block;font-size:12px;color:var(--gold-hi);line-height:1.4}
+.suggested-id{display:block;font-size:9px;color:var(--dim);font-family:var(--mono);margin-top:2px}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-3xl mx-auto px-4 py-10 space-y-8">
+<main class="wrap">
 
-  <header class="text-center space-y-3 pt-4">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Мобильный захват</div>
-    <h1 class="text-3xl md:text-4xl font-bold">Быстрый захват инсайта</h1>
-    <p class="text-slate-400 text-sm max-w-md mx-auto">Зафиксируйте мысль в 1-2 касания. Голосом или текстом. Система предложит связанные онтокарты и создаст задачу на кристаллизацию.</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">Мобильный захват</span>
+      <span class="sec-title">Быстрый захват инсайта</span>
+    </div>
+    <p class="sec-sub">Зафиксируйте мысль в 1-2 касания. Голосом или текстом. Система предложит связанные онтокарты и создаст задачу на кристаллизацию.</p>
   </header>
 
   <!-- Форма захвата -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="text-lg font-bold text-amber-400">Новый инсайт</h2>
-      <div id="voiceStatus" class="text-xs text-slate-500">готов</div>
-    </div>
-    
-    <textarea id="insightText" rows="6" 
-              placeholder="Что вы поняли? Пишите как есть, без редактирования..."
-              class="w-full px-4 py-3 bg-slate-900 border border-slate-600 rounded-lg text-sm focus:border-amber-400 focus:outline-none resize-none"></textarea>
-    
-    <div class="flex flex-wrap gap-2">
-      <button onclick="toggleVoice()" id="voiceBtn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition">
-        🎤 Голос
-      </button>
-      <button onclick="analyzeText()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition">
-        🔍 Предложить карты
-      </button>
-      <button onclick="saveInsight()" class="ml-auto px-6 py-2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-900 font-semibold rounded-lg text-sm transition hover:opacity-90">
-        💾 Сохранить
-      </button>
+  <section id="capture">
+    <div class="panel">
+      <div class="flex justify-between items-center mb-3">
+        <h2 style="margin:0">Новый инсайт</h2>
+        <span class="voice-status" id="voiceStatus">готов</span>
+      </div>
+      
+      <div class="fld">
+        <textarea id="insightText" class="insight-text" rows="6" placeholder="Что вы поняли? Пишите как есть, без редактирования..."></textarea>
+      </div>
+      
+      <div class="br">
+        <button class="btn" id="voiceBtn" onclick="toggleVoice()">🎤 Голос</button>
+        <button class="btn" onclick="analyzeText()">🔍 Предложить карты</button>
+        <button class="btn pri" style="margin-left:auto" onclick="saveInsight()">💾 Сохранить</button>
+      </div>
     </div>
   </section>
 
   <!-- Предложенные карты -->
-  <section id="suggestedCards" class="hidden bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-3 fade">
-    <h2 class="text-lg font-bold text-teal-400">Связанные онтокарты</h2>
-    <div id="cardsList" class="space-y-2"></div>
+  <section id="suggestedCards" class="hidden">
+    <div class="panel">
+      <h2 style="color:var(--verdhi)">Связанные онтокарты</h2>
+      <div class="sub">Отметьте те, что относятся к инсайту. Они будут привязаны к записи.</div>
+      <div id="cardsList"></div>
+    </div>
   </section>
 
   <!-- Сохранённые инсайты -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="text-lg font-bold text-amber-400">Мои инсайты</h2>
-      <span id="insightCount" class="text-xs text-slate-500">0 записей</span>
-    </div>
-    <div id="insightsList" class="space-y-3">
-      <div class="text-center py-6 text-slate-500 text-sm">Пока пусто. Зафиксируйте первый инсайт выше.</div>
+  <section id="list">
+    <div class="panel">
+      <div class="flex justify-between items-center mb-3">
+        <h2 style="margin:0">Мои инсайты</h2>
+        <span class="bdg" id="insightCount">0 записей</span>
+      </div>
+      <div id="insightsList"></div>
     </div>
   </section>
 
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Инсайты хранятся в этом браузере · Для кристаллизации перейдите в Древо
+<footer>
+  <span>Инсайты хранятся в этом браузере</span>
+  <span>Для кристаллизации перейдите в Древо</span>
 </footer>
 
 <script>
-/* ================= ДАННЫЕ ================= */
+'use strict';
 
-/* Ключевые слова для поиска связей (упрощённая версия) */
+/* ================= ДАННЫЕ ================= */
+/* Ключевые слова для поиска связей. Конфигурация анализа. */
 var KEYWORDS = {
   "соборность": ["#УНИВЕРС_КОД_СОБОРНОСТИ_01", "#ОНТ_ДВА_СВИДЕТЕЛЯ_СОБОРНОСТЬ_01"],
   "пауза": ["#УНИВЕРС_КОД_ПАУЗЫ_01"],
@@ -98,10 +107,13 @@ var KEYWORDS = {
   "модерац": ["#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01"],
   "инбокс": ["#ИНСТРУМЕНТ_ОМНИКАНАЛЬНЫЙ_INBOX_01"],
   "задач": ["#ИНСТРУМЕНТ_МОДУЛЬ_ЗАДАЧ_01"],
-  "таймлайн": ["#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01"]
+  "таймлайн": ["#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01"],
+  "матрица": ["#МАТРИЦА_12_12_01"],
+  "колено": ["#МАТРИЦА_12_12_01"],
+  "апостол": ["#МАТРИЦА_12_12_01"]
 };
 
-/* Маппинг ID → название (для отображения) */
+/* Маппинг онтокарт на названия */
 var CARD_NAMES = {
   "#УНИВЕРС_КОД_СОБОРНОСТИ_01": "Универсальный код соборности",
   "#УНИВЕРС_КОД_ПАУЗЫ_01": "Универсальный код паузы",
@@ -127,7 +139,8 @@ var CARD_NAMES = {
   "#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01": "Авторазвёртка с модерацией",
   "#ИНСТРУМЕНТ_ОМНИКАНАЛЬНЫЙ_INBOX_01": "Омниканальный inbox",
   "#ИНСТРУМЕНТ_МОДУЛЬ_ЗАДАЧ_01": "Модуль задач",
-  "#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01": "Таймлайн сущности"
+  "#ИНСТРУМЕНТ_ТАЙМЛАЙН_СУЩНОСТИ_01": "Таймлайн сущности",
+  "#МАТРИЦА_12_12_01": "Матрица 12×12"
 };
 
 /* ================= СОСТОЯНИЕ ================= */
@@ -135,15 +148,15 @@ var recognition = null;
 var isRecording = false;
 var selectedCards = [];
 
-/* ================= ГОЛОС ================= */
+/* ================= ГОЛОСОВОЙ ВВОД ================= */
 function toggleVoice() {
-  var btn = document.getElementById('voiceBtn');
-  var status = document.getElementById('voiceStatus');
-  var textarea = document.getElementById('insightText');
+  var btn = $('#voiceBtn');
+  var status = $('#voiceStatus');
+  var textarea = $('#insightText');
   
   if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
     status.textContent = 'не поддерживается';
-    status.className = 'text-xs text-red-400';
+    status.style.color = 'var(--ember)';
     return;
   }
   
@@ -151,9 +164,9 @@ function toggleVoice() {
     recognition.stop();
     isRecording = false;
     btn.textContent = '🎤 Голос';
-    btn.className = 'px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition';
+    btn.className = 'btn';
     status.textContent = 'остановлено';
-    status.className = 'text-xs text-slate-500';
+    status.style.color = 'var(--dim)';
     return;
   }
   
@@ -166,9 +179,9 @@ function toggleVoice() {
   recognition.onstart = function() {
     isRecording = true;
     btn.textContent = '⏹ Стоп';
-    btn.className = 'px-4 py-2 bg-red-600 hover:bg-red-500 border border-red-500 rounded-lg text-sm transition';
+    btn.className = 'btn dg';
     status.textContent = 'слушаю...';
-    status.className = 'text-xs text-amber-400';
+    status.style.color = 'var(--gold)';
   };
   
   recognition.onresult = function(event) {
@@ -183,17 +196,18 @@ function toggleVoice() {
   
   recognition.onerror = function(event) {
     status.textContent = 'ошибка: ' + event.error;
-    status.className = 'text-xs text-red-400';
+    status.style.color = 'var(--ember)';
     isRecording = false;
     btn.textContent = '🎤 Голос';
+    btn.className = 'btn';
   };
   
   recognition.onend = function() {
     isRecording = false;
     btn.textContent = '🎤 Голос';
-    btn.className = 'px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-600 rounded-lg text-sm transition';
+    btn.className = 'btn';
     status.textContent = 'готов';
-    status.className = 'text-xs text-slate-500';
+    status.style.color = 'var(--dim)';
   };
   
   recognition.start();
@@ -201,9 +215,9 @@ function toggleVoice() {
 
 /* ================= АНАЛИЗ ТЕКСТА ================= */
 function analyzeText() {
-  var text = document.getElementById('insightText').value.toLowerCase();
+  var text = $('#insightText').value.toLowerCase();
   if (!text.trim()) {
-    alert('Введите текст для анализа');
+    showToast('Введите текст для анализа', true);
     return;
   }
   
@@ -222,26 +236,26 @@ function analyzeText() {
     }
   }
   
-  var section = document.getElementById('suggestedCards');
-  var list = document.getElementById('cardsList');
+  var section = $('#suggestedCards');
+  var list = $('#cardsList');
   
   if (selectedCards.length === 0) {
     section.classList.remove('hidden');
-    list.innerHTML = '<div class="text-sm text-slate-500">Связи не найдены. Попробуйте использовать термины из онтокарт (соборность, дар, архонт, исход, различение и т.д.)</div>';
+    list.innerHTML = '<div class="empty">Связи не найдены. Попробуйте использовать термины из онтокарт (соборность, дар, архонт, исход, различение и т.д.)</div>';
     return;
   }
   
-  var html = '';
+  var html = '<div class="cards-grid cols-2">';
   for (var j = 0; j < selectedCards.length; j++) {
     var id = selectedCards[j];
     var name = CARD_NAMES[id] || id;
-    html += '<div class="flex items-center gap-3 p-3 bg-slate-900/60 border border-slate-700 rounded-lg">'
-         + '<input type="checkbox" checked data-card="' + id + '" class="w-4 h-4 accent-amber-400">'
-         + '<div class="flex-1">'
-         + '<div class="text-sm font-medium text-amber-400">' + name + '</div>'
-         + '<div class="text-xs text-slate-500 font-mono">' + id + '</div>'
-         + '</div></div>';
+    html += '<label class="card suggested-label">'
+         + '<input type="checkbox" checked data-card="' + esc(id) + '">'
+         + '<span><span class="suggested-name">' + esc(name) + '</span>'
+         + '<span class="suggested-id">' + esc(id) + '</span></span>'
+         + '</label>';
   }
+  html += '</div>';
   
   list.innerHTML = html;
   section.classList.remove('hidden');
@@ -249,15 +263,15 @@ function analyzeText() {
 
 /* ================= СОХРАНЕНИЕ ================= */
 function saveInsight() {
-  var text = document.getElementById('insightText').value.trim();
+  var text = $('#insightText').value.trim();
   if (!text) {
-    alert('Инсайт пуст');
+    showToast('Инсайт пуст', true);
     return;
   }
   
   /* Собираем выбранные карты */
   var cards = [];
-  var checkboxes = document.querySelectorAll('#cardsList input[type=checkbox]:checked');
+  var checkboxes = $$('#cardsList input[type=checkbox]:checked');
   for (var i = 0; i < checkboxes.length; i++) {
     cards.push(checkboxes[i].getAttribute('data-card'));
   }
@@ -271,41 +285,41 @@ function saveInsight() {
     task_created: false
   };
   
-  /* Сохраняем в localStorage */
+  /* Сохраняем в localStorage через STORE из common.js */
   var insights = [];
   try {
-    var stored = localStorage.getItem('soma144_insights');
+    var stored = STORE.get('soma144_insights');
     if (stored) insights = JSON.parse(stored);
   } catch(e) {}
   
   insights.unshift(insight);
-  localStorage.setItem('soma144_insights', JSON.stringify(insights));
+  STORE.set('soma144_insights', JSON.stringify(insights));
   
   /* Сброс формы */
-  document.getElementById('insightText').value = '';
-  document.getElementById('suggestedCards').classList.add('hidden');
+  $('#insightText').value = '';
+  $('#suggestedCards').classList.add('hidden');
   selectedCards = [];
   
   /* Обновляем список */
   renderInsights();
   
-  /* Уведомление */
+  /* Уведомление через showToast из common.js */
   showToast('Инсайт сохранён · ' + cards.length + ' связей');
 }
 
 function renderInsights() {
   var insights = [];
   try {
-    var stored = localStorage.getItem('soma144_insights');
+    var stored = STORE.get('soma144_insights');
     if (stored) insights = JSON.parse(stored);
   } catch(e) {}
   
-  var list = document.getElementById('insightsList');
-  var count = document.getElementById('insightCount');
+  var list = $('#insightsList');
+  var count = $('#insightCount');
   count.textContent = insights.length + ' записей';
   
   if (insights.length === 0) {
-    list.innerHTML = '<div class="text-center py-6 text-slate-500 text-sm">Пока пусто. Зафиксируйте первый инсайт выше.</div>';
+    list.innerHTML = '<div class="empty">Пока пусто. Зафиксируйте первый инсайт выше.</div>';
     return;
   }
   
@@ -315,23 +329,23 @@ function renderInsights() {
     var date = new Date(ins.created_at);
     var dateStr = date.toLocaleDateString('ru-RU') + ' ' + date.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
     
-    html += '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-4 space-y-2">'
-         + '<div class="flex justify-between items-start gap-3">'
-         + '<div class="flex-1 text-sm text-slate-300 leading-relaxed">' + escapeHtml(ins.text) + '</div>'
-         + '<button onclick="deleteInsight(\'' + ins.id + '\')" class="text-slate-500 hover:text-red-400 text-xs shrink-0">✕</button>'
+    html += '<div class="card" style="margin-bottom:8px">'
+         + '<div class="flex justify-between" style="align-items:flex-start;gap:8px">'
+         + '<div style="flex:1;font-size:12px;color:var(--cream);line-height:1.6">' + esc(ins.text) + '</div>'
+         + '<button class="btn sm dg" onclick="deleteInsight(\'' + ins.id + '\')" style="padding:4px 8px;font-size:10px;flex:none">✕</button>'
          + '</div>'
-         + '<div class="flex flex-wrap items-center gap-2 text-xs">';
+         + '<div class="flex" style="align-items:center;gap:6px;margin-top:8px;font-size:10px;flex-wrap:wrap">';
     
     if (ins.cards && ins.cards.length > 0) {
-      html += '<span class="text-teal-400">' + ins.cards.length + ' связей</span>';
+      html += '<span class="pill verd">' + ins.cards.length + ' связей</span>';
       for (var j = 0; j < Math.min(ins.cards.length, 3); j++) {
         var name = CARD_NAMES[ins.cards[j]] || ins.cards[j];
-        html += '<span class="px-2 py-0.5 bg-slate-700 rounded text-slate-400">' + name + '</span>';
+        html += '<span class="chip">' + esc(name) + '</span>';
       }
-      if (ins.cards.length > 3) html += '<span class="text-slate-500">+' + (ins.cards.length - 3) + '</span>';
+      if (ins.cards.length > 3) html += '<span class="text-dim">+' + (ins.cards.length - 3) + '</span>';
     }
     
-    html += '<span class="ml-auto text-slate-500">' + dateStr + '</span>';
+    html += '<span class="text-dim" style="margin-left:auto">' + dateStr + '</span>';
     html += '</div></div>';
   }
   
@@ -343,27 +357,14 @@ function deleteInsight(id) {
   
   var insights = [];
   try {
-    var stored = localStorage.getItem('soma144_insights');
+    var stored = STORE.get('soma144_insights');
     if (stored) insights = JSON.parse(stored);
   } catch(e) {}
   
   insights = insights.filter(function(i) { return i.id !== id; });
-  localStorage.setItem('soma144_insights', JSON.stringify(insights));
+  STORE.set('soma144_insights', JSON.stringify(insights));
   renderInsights();
-}
-
-function escapeHtml(text) {
-  var div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-function showToast(message) {
-  var toast = document.createElement('div');
-  toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-teal-500 text-slate-900 px-6 py-3 rounded-lg font-semibold text-sm shadow-2xl fade z-50';
-  toast.textContent = message;
-  document.body.appendChild(toast);
-  setTimeout(function() { toast.remove(); }, 2500);
+  showToast('Инсайт удалён');
 }
 
 /* ================= СТАРТ ================= */
