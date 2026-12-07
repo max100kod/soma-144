@@ -2,204 +2,269 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Онтокартотека · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .2s ease}
-  @keyframes f{from{opacity:0}to{opacity:1}}
-  .tw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body{background:var(--bg);color:var(--cream);font-family:var(--san);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 22px 60px}
+section{margin-bottom:24px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--verdhi);border:1px solid rgba(79,143,123,.45);padding:3px 9px;border-radius:999px}
+.sec-title{font-family:var(--ser);font-size:22px;color:var(--gold-hi);letter-spacing:.02em}
+.sec-sub{font-size:12px;color:var(--dim)}
+.fade{animation:rise .25s ease both}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--ser);font-size:19px;color:var(--gold-hi);line-height:1.1}
+.stat small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.filters{display:grid;grid-template-columns:1fr 160px 140px;gap:10px;margin-bottom:12px}
+@media(max-width:768px){.filters{grid-template-columns:1fr}}
+.viewbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.viewbar .lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.tnode{padding:6px 8px;border-radius:9px;cursor:pointer;transition:.14s;display:flex;align-items:center;gap:8px}
+.tnode:hover{background:var(--surface2)}
+.tnode .arr{font-size:10px;color:var(--gold);width:14px;flex:none;text-align:center}
+.tnode .nm{font-size:13px;color:var(--cream);font-family:var(--ser)}
+.tnode .cnt{font-size:10px;color:var(--dim);font-family:var(--mono)}
+.tleaf{padding:6px 8px;border-radius:9px;cursor:pointer;transition:.14s;display:flex;align-items:flex-start;gap:8px}
+.tleaf:hover{background:var(--surface2)}
+.tleaf .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;margin-top:5px}
+.tleaf .nm{flex:1;font-size:12px;color:var(--gold-hi);line-height:1.4;min-width:0}
+.tleaf .nm small{display:block;font-size:10px;color:var(--dim);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tleaf .tp{font-size:10px;color:var(--verdhi);flex:none}
+.tleaf .pu{font-size:10px;color:var(--muted);flex:none;width:40px;text-align:right}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ocard{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
+.ocard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,165,38,.12)}
+.ocard .o-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ocard .o-type{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--verdhi)}
+.ocard .o-purity{font-size:10px;color:var(--dim);font-family:var(--mono)}
+.ocard .o-name{font-family:var(--ser);font-size:14px;color:var(--gold-hi);line-height:1.3}
+.ocard .o-desc{font-size:11px;color:var(--muted);line-height:1.5;flex:1}
+.ocard .o-bot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
+.ocard .o-id{font-size:9px;color:var(--dim);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocard .o-anchor{font-size:16px;color:var(--gold);flex:none;margin-left:8px}
+.tblwrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.type-group{margin-bottom:16px}
+.type-group-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.type-group-head .tg-name{font-family:var(--ser);font-size:14px;color:var(--verdhi);font-weight:600}
+.type-group-head .tg-cnt{font-size:11px;color:var(--dim)}
+.type-item{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:8px;cursor:pointer;transition:.14s}
+.type-item:hover{background:var(--surface2)}
+.type-item .ti-name{font-size:12px;color:var(--gold-hi)}
+.type-item .ti-pu{font-size:11px;color:var(--muted);flex:none}
+.modal-overlay{position:fixed;inset:0;z-index:80;background:rgba(6,5,3,.84);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal-box{width:min(640px,100%);background:linear-gradient(180deg,var(--surface),#151108);border:1px solid var(--gold);border-radius:15px}
+.modal-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(23,19,11,.98);border-radius:15px 15px 0 0}
+.modal-head h3{font-family:var(--ser);font-size:16px;color:var(--gold-hi);flex:1}
+.modal-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;font-size:14px}
+.modal-close:hover{border-color:var(--ember);color:#eec978}
+.modal-body{padding:16px 18px 19px}
+.m-row{margin-bottom:12px}
+.m-row .m-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.m-row .m-val{font-size:13px;color:var(--cream);line-height:1.6}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:480px){.m-grid{grid-template-columns:1fr}}
+.m-note{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.m-note b{color:var(--cream)}
+.empty{font-size:12px;color:var(--dim);font-style:italic;text-align:center;padding:40px 0}
+footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-6xl mx-auto px-4 py-8 space-y-6">
+<main class="wrap">
 
-  <header class="space-y-2">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Ядро · картотека</div>
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Онтокартотека</h1>
-    <p id="subtitle" class="text-slate-400 text-sm">Загрузка каталога…</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">Ядро · картотека</span>
+      <span class="sec-title">Онтокартотека</span>
+    </div>
+    <p class="sec-sub" id="subtitle">Загрузка каталога…</p>
   </header>
 
-  <!-- ПАНЕЛЬ -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
-    <div class="grid md:grid-cols-[1fr_170px_150px] gap-3">
-      <input id="q" type="text" placeholder="Поиск по ID, названию, описанию…"
-        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-      <select id="fType" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-        <option value="">Все типы</option>
-      </select>
-      <select id="fPurity" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+  <section id="stats">
+    <div class="stats-row" id="statsRow"></div>
+  </section>
+
+  <section id="filters">
+    <div class="filters">
+      <input type="text" id="q" placeholder="Поиск по ID, названию, описанию…" autocomplete="off">
+      <select id="fType"><option value="">Все типы</option></select>
+      <select id="fPurity">
         <option value="0">Любая чистота</option>
         <option value="90">от 90%</option>
         <option value="95">от 95%</option>
         <option value="97">от 97%</option>
       </select>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Вид</span>
-      <button data-v="tree"  class="vbtn text-xs px-3 py-1 rounded border transition">Древо</button>
-      <button data-v="cards" class="vbtn text-xs px-3 py-1 rounded border transition">Картотека</button>
-      <button data-v="table" class="vbtn text-xs px-3 py-1 rounded border transition">Реестр</button>
-      <button data-v="types" class="vbtn text-xs px-3 py-1 rounded border transition">По типам</button>
-      <span class="mx-2 text-slate-700">|</span>
-      <button onclick="expandAll()" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-teal-300 transition">Развернуть всё</button>
-      <button onclick="collapseAll()" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-teal-300 transition">Свернуть всё</button>
-      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить фильтры</button>
+    <div class="viewbar">
+      <span class="lbl">Вид</span>
+      <button class="chip" data-v="tree">Древо</button>
+      <button class="chip" data-v="cards">Картотека</button>
+      <button class="chip" data-v="table">Реестр</button>
+      <button class="chip" data-v="types">По типам</button>
+      <button class="btn" style="margin-left:auto;padding:6px 14px;font-size:11px" onclick="resetFilters()">Сбросить фильтры</button>
     </div>
-    <div id="stats" class="flex flex-wrap gap-4 text-xs text-slate-500 pt-1 border-t border-slate-700"></div>
   </section>
 
-  <!-- ВЫВОД -->
   <section id="out" class="fade"></section>
 
-  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+  <p id="honesty" style="font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:20px"></p>
+
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Онтокартотека · данные: data/catalog.json · состояние вида в URL и браузере
+<footer>
+  <span>Онтокартотека · данные: data/catalog.json</span>
+  <span>состояние вида в URL и браузере</span>
 </footer>
 
 <!-- МОДАЛКА -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
-  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
-    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
-      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
-      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mTitle">—</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+    <div class="modal-body" id="mBody"></div>
   </div>
 </div>
 
 <script>
-/* ============ СОСТОЯНИЕ ============ */
-var ALL = [];        /* все карты каталога */
-var SHOWN = [];      /* отфильтрованные */
-var VIEW = 'tree';
-var NODES = [];      /* плоский список узлов древа */
-var OPEN = {};       /* раскрытые узлы */
-var META = {};       /* служебные поля каталога */
-var LS = 'soma144_kartoteka';
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function purityNum(p){var n=parseFloat(String(p||'0'));return isNaN(n)?0:n;}
 
-function el(id){ return document.getElementById(id); }
-function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
-function purityNum(p){ var n=parseFloat(String(p||'0')); return isNaN(n)?0:n; }
+/* ============ СОСТОЯНИЕ ============ */
+var ALL=[];
+var SHOWN=[];
+var VIEW='tree';
+var OPEN={};
+var META={};
+var LS='soma144_registry';
+
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify({view:VIEW,open:OPEN}));}catch(e){}
+}
+function restore(){
+  var v=null,m=window.location.search.match(/[?&]view=([^&]+)/);
+  if(m)v=decodeURIComponent(m[1]);
+  try{
+    var s=localStorage.getItem(LS);
+    if(s){var d=JSON.parse(s);if(!v&&d.view)v=d.view;if(d.open)OPEN=d.open;}
+  }catch(e){}
+  if(['tree','cards','table','types'].indexOf(v)===-1)v='tree';
+  VIEW=v;
+  syncURL();
+}
+function syncURL(){
+  var url=window.location.pathname+'?view='+VIEW;
+  if(window.history&&window.history.replaceState)window.history.replaceState({},'',url);
+  window.dispatchEvent(new Event('navrefresh'));
+}
 
 /* ============ ЗАГРУЗКА ============ */
 function load(){
-  fetch('data/catalog.json?v=' + Date.now())
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  fetch('data/catalog.json?v='+Date.now())
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(function(d){
-      ALL = d.cards || [];
-      META = d;
+      ALL=d.cards||[];
+      META=d;
       restore();
       fillTypes();
-      el('honesty').textContent = d.honesty_note || '';
+      $('#honesty').textContent=d.honesty_note||'';
       bind();
       apply();
     })
     .catch(function(e){
-      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Каталог не загружен</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div>'
-        + '<div class="text-slate-500 mt-2 text-xs">Ожидается файл data/catalog.json</div></div>';
-      el('subtitle').textContent = 'Ошибка загрузки';
+      $('#out').innerHTML='<div class="panel" style="color:var(--ember)">Каталог не загружен: '+esc(e.message)+'</div>';
+      $('#subtitle').textContent='Ошибка загрузки';
     });
 }
 
 function fillTypes(){
-  var seen={}, i, t, opts='<option value="">Все типы</option>';
-  for(i=0;i<ALL.length;i++){ t=ALL[i].type||'—'; seen[t]=1; }
-  Object.keys(seen).sort().forEach(function(k){ opts += '<option value="'+esc(k)+'">'+esc(k)+'</option>'; });
-  el('fType').innerHTML = opts;
-}
-
-/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
-function save(){
-  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW, open:OPEN})); }catch(e){}
-}
-function restore(){
-  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
-  if(m) v = decodeURIComponent(m[1]);
-  try{
-    var s = localStorage.getItem(LS);
-    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; if(d.open) OPEN=d.open; }
-  }catch(e){}
-  if(['tree','cards','table','types'].indexOf(v)===-1) v='tree';
-  VIEW = v;
+  var seen={},i,t,opts='<option value="">Все типы</option>';
+  for(i=0;i<ALL.length;i++){t=ALL[i].type||'—';seen[t]=1;}
+  Object.keys(seen).sort().forEach(function(k){opts+='<option value="'+esc(k)+'">'+esc(k)+'</option>';});
+  $('#fType').innerHTML=opts;
 }
 
 /* ============ ФИЛЬТРЫ ============ */
 function apply(){
-  var q = el('q').value.toLowerCase().trim();
-  var t = el('fType').value;
-  var p = parseFloat(el('fPurity').value)||0;
-  SHOWN = ALL.filter(function(c){
-    if(t && (c.type||'')!==t) return false;
-    if(p && purityNum(c.purity) < p) return false;
+  var q=$('#q').value.toLowerCase().trim();
+  var t=$('#fType').value;
+  var p=parseFloat($('#fPurity').value)||0;
+  SHOWN=ALL.filter(function(c){
+    if(t&&(c.type||'')!==t)return false;
+    if(p&&purityNum(c.purity)<p)return false;
     if(q){
-      var hay = ((c.id||'')+' '+(c.name||'')+' '+(c.description||'')+' '+(c.category||'')).toLowerCase();
-      if(hay.indexOf(q)===-1) return false;
+      var hay=((c.id||'')+' '+(c.name||'')+' '+(c.description||'')+' '+(c.category||'')).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
     }
     return true;
   });
-  if(q) expandAll(true);
+  if(q)expandAll(true);
   renderStats(q);
   render();
-  markViewButtons();
+  markView();
   save();
 }
 
 function renderStats(q){
-  var total = META.total_cards || ALL.length;
-  el('subtitle').innerHTML = 'В каталоге <b class="text-amber-400">'+ALL.length+'</b> карт · заявлено в ядре <b class="text-slate-300">'+total+'</b>';
-  el('stats').innerHTML =
-      '<span>Показано: <b class="text-teal-400">'+SHOWN.length+'</b></span>'
-    + '<span>Всего в каталоге: <b class="text-slate-300">'+ALL.length+'</b></span>'
-    + '<span>Заявлено: <b class="text-slate-300">'+total+'</b></span>'
-    + '<span>Не каталогизировано: <b class="text-slate-500">'+Math.max(0,total-ALL.length)+'</b></span>'
-    + (q?'<span class="text-amber-400">поиск: «'+esc(q)+'»</span>':'');
+  var total=META.total_cards||ALL.length;
+  $('#subtitle').innerHTML='В каталоге <b style="color:var(--gold-hi)">'+ALL.length+'</b> карт · заявлено в ядре <b style="color:var(--cream)">'+total+'</b>';
+  $('#statsRow').innerHTML=
+      stat('Показано',SHOWN.length,'var(--verdhi)')
+    + stat('В каталоге',ALL.length,'var(--gold-hi)')
+    + stat('Заявлено',total,'var(--cream)')
+    + stat('Не каталогизировано',Math.max(0,total-ALL.length),'var(--dim)');
+}
+function stat(label,count,cls){
+  return '<div class="stat"><b style="color:'+cls+'">'+count+'</b><small>'+label+'</small></div>';
 }
 
-function markViewButtons(){
-  var b = document.querySelectorAll('.vbtn'), i, on;
-  for(i=0;i<b.length;i++){
-    on = b[i].getAttribute('data-v')===VIEW;
-    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
-      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
-          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
-  }
+function markView(){
+  $$('.viewbar .chip').forEach(function(b){
+    var on=b.getAttribute('data-v')===VIEW;
+    b.className='chip'+(on?' on':'');
+  });
 }
 
 function setView(v){
-  VIEW = v;
-  var url = window.location.pathname + '?view=' + v;
-  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
-  markViewButtons(); render(); save();
-  window.dispatchEvent(new Event('navrefresh'));
+  VIEW=v;
+  syncURL();
+  render();
+  markView();
+  save();
 }
 
-function resetFilters(){ el('q').value=''; el('fType').value=''; el('fPurity').value='0'; apply(); }
+function resetFilters(){
+  $('#q').value='';$('#fType').value='';$('#fPurity').value='0';
+  apply();
+}
 
 /* ============ ДРЕВО ============ */
 function buildTree(){
-  var root = {name:'', path:'', kids:{}, cards:[], count:0};
-  NODES = [];
-  var i, j, c, parts, node, path;
+  var root={name:'',path:'',kids:{},cards:[],count:0};
+  var i,j,c,parts,node,path;
   for(i=0;i<SHOWN.length;i++){
-    c = SHOWN[i];
-    parts = (c.category||'без категории').split('/');
-    node = root; path='';
+    c=SHOWN[i];
+    parts=(c.category||'без категории').split('/');
+    node=root;path='';
     for(j=0;j<parts.length;j++){
-      path = path ? path+'/'+parts[j] : parts[j];
+      path=path?path+'/'+parts[j]:parts[j];
       if(!node.kids[parts[j]]){
-        node.kids[parts[j]] = {name:parts[j], path:path, kids:{}, cards:[], count:0, nid:NODES.length};
-        NODES.push(node.kids[parts[j]]);
+        node.kids[parts[j]]={name:parts[j],path:path,kids:{},cards:[],count:0};
       }
-      node = node.kids[parts[j]];
+      node=node.kids[parts[j]];
       node.count++;
     }
     node.cards.push(i);
@@ -207,179 +272,161 @@ function buildTree(){
   return root;
 }
 
-function nodeHtml(n, depth){
-  var open = !!OPEN[n.path];
-  var keys = Object.keys(n.kids).sort();
-  var h = '', i, k, idx, c;
-  var pad = 8 + depth*16;
-
-  h += '<div class="flex items-center gap-2 py-1.5 px-2 rounded hover:bg-slate-800/60 cursor-pointer" '
-    +  'style="padding-left:'+pad+'px" onclick="toggleNode('+n.nid+')">'
-    +  '<span class="text-teal-400 text-xs w-3">'+(open?'▼':'▶')+'</span>'
-    +  '<span class="text-sm font-medium text-slate-200">'+esc(n.name)+'</span>'
-    +  '<span class="text-[10px] text-slate-500">'+n.count+'</span>'
-    +  '</div>';
-
+function nodeHtml(n,depth){
+  var open=!!OPEN[n.path];
+  var keys=Object.keys(n.kids).sort();
+  var h='',i,idx,c;
+  var pad=8+depth*16;
+  h+='<div class="tnode" style="padding-left:'+pad+'px" onclick="toggleNode(\''+esc(n.path).replace(/'/g,"\\'")+'\')">'
+    +'<span class="arr">'+(open?'▼':'▶')+'</span>'
+    +'<span class="nm">'+esc(n.name)+'</span>'
+    +'<span class="cnt">'+n.count+'</span>'
+    +'</div>';
   if(open){
-    for(i=0;i<keys.length;i++){ h += nodeHtml(n.kids[keys[i]], depth+1); }
+    for(i=0;i<keys.length;i++){h+=nodeHtml(n.kids[keys[i]],depth+1);}
     for(i=0;i<n.cards.length;i++){
-      idx = n.cards[i]; c = SHOWN[idx];
-      h += '<div class="flex items-start gap-2 py-1.5 px-2 rounded hover:bg-slate-700/40 cursor-pointer" '
-        +  'style="padding-left:'+(pad+22)+'px" onclick="openCard('+idx+')">'
-        +  '<span class="text-amber-400 text-xs mt-0.5">•</span>'
-        +  '<span class="flex-1 min-w-0">'
-        +  '<span class="block text-sm text-amber-400 tw">'+esc(c.name)+'</span>'
-        +  '<span class="block text-[10px] text-slate-500 font-mono tw">'+esc(c.id)+'</span></span>'
-        +  '<span class="text-[10px] text-teal-400 shrink-0">'+esc(c.type||'')+'</span>'
-        +  '<span class="text-[10px] text-slate-500 shrink-0 w-12 text-right">'+esc(c.purity||'')+'</span>'
-        +  '</div>';
+      idx=n.cards[i];c=SHOWN[idx];
+      h+='<div class="tleaf" style="padding-left:'+(pad+22)+'px" onclick="openCard('+idx+')">'
+        +'<span class="dot"></span>'
+        +'<span class="nm">'+esc(c.name)+'<small>'+esc(c.id)+'</small></span>'
+        +'<span class="tp">'+esc(c.type||'')+'</span>'
+        +'<span class="pu">'+esc(c.purity||'')+'</span>'
+        +'</div>';
     }
   }
   return h;
 }
 
 function renderTree(){
-  var root = buildTree(), keys = Object.keys(root.kids).sort(), h='', i;
-  if(!SHOWN.length) return empty();
-  h += '<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-2">';
-  for(i=0;i<keys.length;i++){ h += nodeHtml(root.kids[keys[i]], 0); }
+  var root=buildTree(),keys=Object.keys(root.kids).sort(),h='',i;
+  if(!SHOWN.length)return empty();
+  h+='<div class="panel" style="padding:12px">';
+  for(i=0;i<keys.length;i++){h+=nodeHtml(root.kids[keys[i]],0);}
   if(root.cards.length){
     for(i=0;i<root.cards.length;i++){
-      var c = SHOWN[root.cards[i]];
-      h += '<div class="py-1.5 px-2 rounded hover:bg-slate-700/40 cursor-pointer text-sm text-amber-400" onclick="openCard('+root.cards[i]+')">'+esc(c.name)+'</div>';
+      var c=SHOWN[root.cards[i]];
+      h+='<div class="tleaf" onclick="openCard('+root.cards[i]+')" style="padding-left:8px"><span class="dot"></span><span class="nm">'+esc(c.name)+'</span></div>';
     }
-  }
-  return h + '</div>';
-}
-
-function toggleNode(nid){
-  var n = NODES[nid]; if(!n) return;
-  if(OPEN[n.path]) delete OPEN[n.path]; else OPEN[n.path]=1;
-  render(); save();
-}
-function expandAll(silent){
-  var root = buildTree(), i;
-  for(i=0;i<NODES.length;i++){ OPEN[NODES[i].path]=1; }
-  if(!silent){ render(); save(); }
-}
-function collapseAll(){ OPEN={}; render(); save(); }
-
-/* ============ КАРТОТЕКА ============ */
-function renderCards(){
-  if(!SHOWN.length) return empty();
-  var h='<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">', i, c;
-  for(i=0;i<SHOWN.length;i++){
-    c=SHOWN[i];
-    h += '<div onclick="openCard('+i+')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-amber-400 rounded-xl p-4 transition space-y-2">'
-      +  '<div class="flex justify-between items-start gap-2">'
-      +  '<span class="text-[10px] uppercase tracking-wider text-teal-400">'+esc(c.type||'')+'</span>'
-      +  '<span class="text-[10px] text-slate-500">'+esc(c.purity||'')+'</span></div>'
-      +  '<div class="font-semibold text-amber-400 text-sm leading-snug">'+esc(c.name)+'</div>'
-      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc((c.description||'').substring(0,140))+(c.description&&c.description.length>140?'…':'')+'</div>'
-      +  '<div class="flex justify-between items-center pt-2 border-t border-slate-700">'
-      +  '<span class="text-[10px] text-slate-600 font-mono tw">'+esc(c.id)+'</span>'
-      +  '<span class="text-base text-amber-400 shrink-0 ml-2">'+esc(c.armenian_anchor||'')+'</span></div>'
-      +  '</div>';
   }
   return h+'</div>';
 }
 
-/* ============ РЕЕСТР (таблица) ============ */
-function renderTable(){
-  if(!SHOWN.length) return empty();
-  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
-     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
-     + '<tr><th class="text-left px-3 py-2">Название</th><th class="text-left px-3 py-2">Тип</th>'
-     + '<th class="text-left px-3 py-2">Категория</th><th class="text-right px-3 py-2">Чистота</th>'
-     + '<th class="text-center px-3 py-2">Якорь</th></tr></thead><tbody>', i, c;
+function toggleNode(path){
+  if(OPEN[path])delete OPEN[path];else OPEN[path]=1;
+  render();save();
+}
+function expandAll(silent){
+  var root=buildTree();
+  (function walk(n){
+    if(n.path)OPEN[n.path]=1;
+    Object.keys(n.kids).forEach(function(k){walk(n.kids[k]);});
+  })(root);
+  if(!silent){render();save();}
+}
+
+/* ============ КАРТОЧКИ ============ */
+function renderCards(){
+  if(!SHOWN.length)return empty();
+  var h='<div class="cards-grid">',i,c;
   for(i=0;i<SHOWN.length;i++){
     c=SHOWN[i];
-    h += '<tr onclick="openCard('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer">'
-      +  '<td class="px-3 py-2"><div class="text-amber-400">'+esc(c.name)+'</div>'
-      +  '<div class="text-[10px] text-slate-600 font-mono">'+esc(c.id)+'</div></td>'
-      +  '<td class="px-3 py-2 text-teal-400 text-xs">'+esc(c.type||'')+'</td>'
-      +  '<td class="px-3 py-2 text-slate-500 text-xs">'+esc(c.category||'')+'</td>'
-      +  '<td class="px-3 py-2 text-right text-slate-300 text-xs">'+esc(c.purity||'')+'</td>'
-      +  '<td class="px-3 py-2 text-center text-amber-400">'+esc(c.armenian_anchor||'')+'</td></tr>';
+    h+='<div class="ocard" onclick="openCard('+i+')">'
+      +'<div class="o-top"><span class="o-type">'+esc(c.type||'')+'</span><span class="o-purity">'+esc(c.purity||'')+'</span></div>'
+      +'<div class="o-name">'+esc(c.name)+'</div>'
+      +'<div class="o-desc">'+esc((c.description||'').substring(0,140))+((c.description||'').length>140?'…':'')+'</div>'
+      +'<div class="o-bot"><span class="o-id">'+esc(c.id)+'</span><span class="o-anchor">'+esc(c.armenian_anchor||'')+'</span></div>'
+      +'</div>';
+  }
+  return h+'</div>';
+}
+
+/* ============ РЕЕСТР ============ */
+function renderTable(){
+  if(!SHOWN.length)return empty();
+  var h='<div class="tblwrap"><table class="tbl"><thead>'
+     +'<tr><th>Название</th><th>Тип</th><th>Категория</th><th style="text-align:right">Чистота</th><th style="text-align:center">Якорь</th></tr>'
+     +'</thead><tbody>',i,c;
+  for(i=0;i<SHOWN.length;i++){
+    c=SHOWN[i];
+    h+='<tr onclick="openCard('+i+')" style="cursor:pointer">'
+      +'<td><div style="color:var(--gold-hi)">'+esc(c.name)+'</div><div style="font-size:9px;color:var(--dim);font-family:var(--mono)">'+esc(c.id)+'</div></td>'
+      +'<td style="color:var(--verdhi);font-size:11px">'+esc(c.type||'')+'</td>'
+      +'<td style="font-size:11px;color:var(--muted)">'+esc(c.category||'')+'</td>'
+      +'<td style="text-align:right;font-size:11px;color:var(--cream)">'+esc(c.purity||'')+'</td>'
+      +'<td style="text-align:center;color:var(--gold)">'+esc(c.armenian_anchor||'')+'</td>'
+      +'</tr>';
   }
   return h+'</tbody></table></div>';
 }
 
 /* ============ ПО ТИПАМ ============ */
 function renderTypes(){
-  if(!SHOWN.length) return empty();
-  var g={}, i, c, t;
-  for(i=0;i<SHOWN.length;i++){ c=SHOWN[i]; t=c.type||'—'; if(!g[t])g[t]=[]; g[t].push(i); }
-  var h='<div class="space-y-4">';
+  if(!SHOWN.length)return empty();
+  var g={},i,c,t;
+  for(i=0;i<SHOWN.length;i++){c=SHOWN[i];t=c.type||'—';if(!g[t])g[t]=[];g[t].push(i);}
+  var h='';
   Object.keys(g).sort().forEach(function(k){
-    h += '<div class="bg-slate-800/40 border border-slate-700 rounded-xl overflow-hidden">'
-      +  '<div class="px-4 py-2 bg-slate-700/40 border-b border-slate-700 flex justify-between">'
-      +  '<span class="font-bold text-teal-400 text-sm">'+esc(k)+'</span>'
-      +  '<span class="text-xs text-slate-500">'+g[k].length+'</span></div><div class="divide-y divide-slate-700/60">';
+    h+='<div class="type-group">'
+      +'<div class="type-group-head"><span class="tg-name">'+esc(k)+'</span><span class="tg-cnt">'+g[k].length+'</span></div>';
     for(var j=0;j<g[k].length;j++){
-      c = SHOWN[g[k][j]];
-      h += '<div onclick="openCard('+g[k][j]+')" class="px-4 py-2 hover:bg-slate-700/30 cursor-pointer flex justify-between gap-3">'
-        +  '<span class="text-sm text-amber-400 tw">'+esc(c.name)+'</span>'
-        +  '<span class="text-xs text-slate-500 shrink-0">'+esc(c.purity||'')+'</span></div>';
+      c=SHOWN[g[k][j]];
+      h+='<div class="type-item" onclick="openCard('+g[k][j]+')">'
+        +'<span class="ti-name">'+esc(c.name)+'</span>'
+        +'<span class="ti-pu">'+esc(c.purity||'')+'</span>'
+        +'</div>';
     }
-    h += '</div></div>';
+    h+='</div>';
   });
-  return h+'</div>';
+  return h;
 }
 
 function empty(){
-  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Ничего не найдено. Измените фильтры.</div>';
+  return '<div class="empty">Ничего не найдено. Измените фильтры.</div>';
 }
 
 function render(){
-  var map = {tree:renderTree, cards:renderCards, table:renderTable, types:renderTypes};
-  el('out').innerHTML = (map[VIEW]||renderTree)();
+  var map={tree:renderTree,cards:renderCards,table:renderTable,types:renderTypes};
+  $('#out').innerHTML=(map[VIEW]||renderTree)();
 }
 
 /* ============ МОДАЛКА ============ */
 function openCard(i){
-  var c = SHOWN[i]; if(!c) return;
-  el('mTitle').textContent = c.name || c.id;
-  function row(label, val, cls){
-    if(!val) return '';
-    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
-         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+  var c=SHOWN[i];if(!c)return;
+  $('#mTitle').textContent=c.name||c.id;
+  function row(label,val){
+    if(!val)return '';
+    return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
   }
-  el('mBody').innerHTML =
-      row('ID', '<span class="font-mono text-xs">'+esc(c.id)+'</span>')
-    + '<div class="grid grid-cols-2 gap-4">'
-    + row('Тип', esc(c.type))
-    + row('Чистота', esc(c.purity), 'text-teal-400 font-bold')
-    + '</div>'
-    + row('Категория', esc(c.category))
-    + row('Описание', esc(c.description))
-    + '<div class="grid grid-cols-2 gap-4">'
-    + row('Еч-связь', '<span class="text-xl text-amber-400">'+esc(c.yech_link)+'</span>')
-    + row('Армянский якорь', '<span class="text-xl text-amber-400">'+esc(c.armenian_anchor)+'</span>')
-    + '</div>'
-    + '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 text-xs text-slate-400">'
-    + '<b class="text-slate-300">Полный онтопаспорт:</b> не загружен в каталог. '
-    + 'Запись содержит только карточные поля. Развёртка 12 разделов требует модерации по принципу '
-    + '<span class="text-amber-400">#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01</span>.</div>';
-  el('modal').classList.remove('hidden');
-  el('modal').classList.add('flex');
+  $('#mBody').innerHTML=
+      row('ID','<span style="font-family:var(--mono);font-size:11px">'+esc(c.id)+'</span>')
+    +'<div class="m-grid">'
+    +row('Тип',esc(c.type))
+    +row('Чистота','<span style="color:var(--verdhi);font-weight:600">'+esc(c.purity)+'</span>')
+    +'</div>'
+    +row('Категория',esc(c.category))
+    +row('Описание',esc(c.description))
+    +'<div class="m-grid">'
+    +row('Еч-связь','<span style="font-size:20px;color:var(--gold)">'+esc(c.yech_link)+'</span>')
+    +row('Армянский якорь','<span style="font-size:20px;color:var(--gold)">'+esc(c.armenian_anchor)+'</span>')
+    +'</div>'
+    +'<div class="m-note"><b>Полный онтопаспорт:</b> не загружен в каталог. Запись содержит только карточные поля. Развёртка 12 разделов требует модерации по принципу <span style="color:var(--gold-hi)">#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01</span>.</div>';
+  $('#modal').classList.add('open');
 }
-function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
+function closeModal(){$('#modal').classList.remove('open');}
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
-  el('q').addEventListener('input', apply);
-  el('fType').addEventListener('change', apply);
-  el('fPurity').addEventListener('change', apply);
-  var b=document.querySelectorAll('.vbtn'), i;
-  for(i=0;i<b.length;i++){
-    b[i].addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
-  }
-  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  $('#q').addEventListener('input',apply);
+  $('#fType').addEventListener('change',apply);
+  $('#fPurity').addEventListener('change',apply);
+  $$('.viewbar .chip').forEach(function(b){
+    b.addEventListener('click',function(){setView(this.getAttribute('data-v'));});
+  });
+  $('#modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 }
 
-document.addEventListener('DOMContentLoaded', load);
+document.addEventListener('DOMContentLoaded',load);
 </script>
 </body>
 </html>
