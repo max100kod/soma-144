@@ -2,50 +2,69 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Задачи · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .2s ease}
-  @keyframes f{from{opacity:0}to{opacity:1}}
-  .pri-critical{background:#ef4444;color:#fff}
-  .pri-high{background:#f97316;color:#fff}
-  .pri-medium{background:#fbbf24;color:#0f172a}
-  .pri-low{background:#64748b;color:#fff}
-  .st-pending{border-left:4px solid #fbbf24}
-  .st-in_progress{border-left:4px solid #14b8a6}
-  .st-done{border-left:4px solid #22c55e}
-  .st-cancelled{border-left:4px solid #64748b;opacity:0.6}
-  .tt-respond{color:#4c75a3}
-  .tt-crystallize{color:#fbbf24}
-  .tt-verify{color:#22c55e}
-  .tt-scan_blogger{color:#a78bfa}
-  .tt-publish{color:#14b8a6}
-  .tt-collaborate{color:#f97316}
+/* ---------- Уникальные стили Задач ---------- */
+.pri-critical{background:var(--ember);color:#fff}
+.pri-high{background:var(--amber);color:#12100d}
+.pri-medium{background:var(--gold);color:#12100d}
+.pri-low{background:var(--muted);color:#12100d}
+.tt-respond{color:var(--lapishi)}
+.tt-verify{color:var(--verdhi)}
+.tt-scan_blogger{color:var(--viohi)}
+.tt-crystallize{color:var(--gold-hi)}
+.tt-publish{color:var(--verdhi)}
+.tt-collaborate{color:var(--amber)}
+.st-pending{border-left:4px solid var(--gold)}
+.st-in_progress{border-left:4px solid var(--lapis)}
+.st-done{border-left:4px solid var(--verd)}
+.st-cancelled{border-left:4px solid var(--muted);opacity:.55}
+.kanban-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.kanban-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kanban-grid{grid-template-columns:1fr}}
+.kanban-col{background:rgba(18,16,13,.6);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.kanban-head{padding:10px 12px;border-bottom:2px solid var(--line);background:var(--surface);display:flex;justify-content:space-between;align-items:center}
+.kanban-head .kh-name{font-family:var(--ser);font-size:13px;color:var(--cream);font-weight:600}
+.kanban-head .kh-cnt{font-size:11px;color:var(--dim);font-family:var(--mono)}
+.kanban-body{padding:8px;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.task-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
+.task-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.task-title{font-size:12px;color:var(--gold-hi);line-height:1.4}
+.task-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.task-entity{font-size:10px;color:var(--dim)}
+.task-entity span{color:var(--verdhi)}
+.task-due{font-size:10px;color:var(--dim)}
+.task-due.over{color:#eec978;font-weight:600}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+<main class="wrap-wide">
 
-  <header class="space-y-2">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Онтологический планировщик</div>
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Задачи</h1>
-    <p id="subtitle" class="text-slate-400 text-sm">Загрузка задач…</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">Онтологический планировщик</span>
+      <span class="sec-title">Задачи</span>
+    </div>
+    <p class="sec-sub" id="subtitle">Загрузка задач…</p>
   </header>
 
-  <!-- СТАТИСТИКА -->
-  <section id="stats" class="grid grid-cols-2 md:grid-cols-6 gap-3 fade"></section>
+  <!-- Статистика -->
+  <section id="stats">
+    <div class="stats cols-6" id="statsRow"></div>
+  </section>
 
-  <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 space-y-3">
-    <div class="grid md:grid-cols-[1fr_170px_150px_150px] gap-3">
-      <input id="q" type="text" placeholder="Поиск по названию, описанию, сущности…"
-        class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
-      <select id="fType" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+  <!-- Фильтры и виды -->
+  <section id="filters">
+    <div class="filters" style="grid-template-columns:1fr 170px 150px 150px">
+      <input type="text" id="q" placeholder="Поиск по названию, описанию, сущности…" autocomplete="off">
+      <select id="fType">
         <option value="">Все типы</option>
         <option value="respond">Ответить</option>
         <option value="verify">Верифицировать</option>
@@ -54,14 +73,14 @@
         <option value="publish">Опубликовать</option>
         <option value="collaborate">Сотрудничество</option>
       </select>
-      <select id="fPriority" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fPriority">
         <option value="">Любой приоритет</option>
         <option value="critical">Critical</option>
         <option value="high">High</option>
         <option value="medium">Medium</option>
         <option value="low">Low</option>
       </select>
-      <select id="fStatus" class="px-3 py-2 bg-slate-900 border border-slate-600 rounded text-sm focus:border-amber-400 focus:outline-none">
+      <select id="fStatus">
         <option value="">Все статусы</option>
         <option value="pending">Ожидают</option>
         <option value="in_progress">В работе</option>
@@ -69,54 +88,48 @@
         <option value="cancelled">Отменены</option>
       </select>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <button onclick="setView('kanban')" class="vbtn text-xs px-3 py-1 rounded border transition">Канбан</button>
-      <button onclick="setView('list')" class="vbtn text-xs px-3 py-1 rounded border transition">Список</button>
-      <button onclick="toggleOverdue()" id="overdueBtn" class="text-xs px-3 py-1 rounded border border-slate-600 text-slate-400 hover:text-red-400 transition">Только просроченные</button>
-      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить</button>
+    <div class="viewbar">
+      <span class="lbl">Вид</span>
+      <button class="chip" data-v="kanban">Канбан</button>
+      <button class="chip" data-v="list">Список</button>
+      <button class="chip" id="overdueBtn" onclick="toggleOverdue()">Только просроченные</button>
+      <button class="btn sm" style="margin-left:auto" onclick="resetFilters()">Сбросить</button>
     </div>
   </section>
 
-  <!-- ВЫВОД -->
+  <!-- Вывод -->
   <section id="out" class="fade"></section>
 
-  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+  <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
+
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Задачи · данные: data/tasks.json · состояние вида и фильтров в localStorage
+<footer>
+  <span>Задачи · данные: data/tasks.json</span>
+  <span>состояние вида и фильтров в браузере</span>
 </footer>
 
-<!-- МОДАЛКА -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
-  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
-    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
-      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
-      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+<!-- Модалка -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="mTitle">—</h3>
+      <button class="modal-close" onclick="closeModal('#modal')">✕</button>
     </div>
-    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+    <div class="modal-body" id="mBody"></div>
   </div>
 </div>
 
 <script>
+'use strict';
+
 /* ============ СОСТОЯНИЕ ============ */
 var ALL = [];
 var SHOWN = [];
 var VIEW = 'kanban';
 var ONLY_OVERDUE = false;
-var LS = 'soma144_tasks';
+var LS_PREFS = 'soma144_tasks_prefs';
 
-function el(id){ return document.getElementById(id); }
-function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
-function fmtDate(iso){
-  if(!iso) return '—';
-  var d = new Date(iso);
-  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-}
-function fmtDateShort(iso){
-  if(!iso) return '—';
-  return new Date(iso).toLocaleDateString('ru-RU');
-}
 function typeName(t){
   return {respond:'Ответить',verify:'Верифицировать',scan_blogger:'Сканировать',crystallize:'Кристаллизовать',publish:'Опубликовать',collaborate:'Сотрудничество'}[t]||t;
 }
@@ -125,6 +138,15 @@ function statusName(s){
 }
 function priorityLabel(p){
   return {critical:'CRIT',high:'HIGH',medium:'MED',low:'LOW'}[p]||p;
+}
+function fmtDateShort(iso){
+  if(!iso) return '—';
+  return new Date(iso).toLocaleDateString('ru-RU');
+}
+function fmtDate(iso){
+  if(!iso) return '—';
+  var d = new Date(iso);
+  return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
 }
 function isOverdue(t){
   if(!t.due_date || t.status==='done' || t.status==='cancelled') return false;
@@ -138,39 +160,40 @@ function load(){
     .then(function(d){
       ALL = d.items || [];
       restore();
-      el('honesty').textContent = d.honesty_note || '';
+      $('#honesty').textContent = d.honesty_note || '';
       bind();
       apply();
     })
     .catch(function(e){
-      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Задачи не загружены</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
-      el('subtitle').textContent = 'Ошибка загрузки';
+      $('#out').innerHTML = '<div class="panel" style="color:var(--ember)">Задачи не загружены: '+esc(e.message)+'</div>';
+      $('#subtitle').textContent = 'Ошибка загрузки';
     });
 }
 
-/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
-function save(){
-  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW, overdue:ONLY_OVERDUE})); }catch(e){}
-}
 function restore(){
-  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
-  if(m) v = decodeURIComponent(m[1]);
+  var v = getViewFromURL();
   try{
-    var s = localStorage.getItem(LS);
-    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; if(typeof d.overdue==='boolean') ONLY_OVERDUE=d.overdue; }
+    var s = STORE.get(LS_PREFS);
+    if(s){
+      var d = JSON.parse(s);
+      if(!v && d.view) v = d.view;
+      if(typeof d.overdue==='boolean') ONLY_OVERDUE = d.overdue;
+    }
   }catch(e){}
-  if(['kanban','list'].indexOf(v)===-1) v='kanban';
+  if(['kanban','list'].indexOf(v)===-1) v = 'kanban';
   VIEW = v;
+}
+
+function save(){
+  try{ STORE.set(LS_PREFS, JSON.stringify({view:VIEW, overdue:ONLY_OVERDUE})); }catch(e){}
 }
 
 /* ============ ФИЛЬТРЫ ============ */
 function apply(){
-  var q = el('q').value.toLowerCase().trim();
-  var t = el('fType').value;
-  var p = el('fPriority').value;
-  var s = el('fStatus').value;
+  var q = $('#q').value.toLowerCase().trim();
+  var t = $('#fType').value;
+  var p = $('#fPriority').value;
+  var s = $('#fStatus').value;
   SHOWN = ALL.filter(function(task){
     if(t && task.task_type!==t) return false;
     if(p && task.priority!==p) return false;
@@ -191,8 +214,7 @@ function apply(){
   });
   renderStats();
   render();
-  markViewButtons();
-  markOverdueBtn();
+  markView();
   save();
 }
 
@@ -203,51 +225,40 @@ function renderStats(){
     if(isOverdue(ALL[i])) c.overdue++;
     if(ALL[i].priority==='critical') c.critical++;
   }
-  var h = '';
-  h += statCard('Всего', ALL.length, 'text-slate-300');
-  h += statCard('Ожидают', c.pending, 'text-amber-400');
-  h += statCard('В работе', c.in_progress, 'text-teal-400');
-  h += statCard('Завершены', c.done, 'text-green-400');
-  h += statCard('Просрочены', c.overdue, 'text-red-400');
-  h += statCard('Critical', c.critical, 'text-red-500');
-  el('stats').innerHTML = h;
-  el('subtitle').innerHTML = 'Показано <b class="text-teal-400">'+SHOWN.length+'</b> из <b class="text-slate-300">'+ALL.length+'</b>';
-}
-
-function statCard(label, count, cls){
-  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
-       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
-       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+  $('#statsRow').innerHTML = 
+      renderStat('Всего', ALL.length, 'var(--cream)')
+    + renderStat('Ожидают', c.pending, 'var(--gold-hi)')
+    + renderStat('В работе', c.in_progress, 'var(--lapishi)')
+    + renderStat('Завершены', c.done, 'var(--verdhi)')
+    + renderStat('Просрочены', c.overdue, '#eec978')
+    + renderStat('Critical', c.critical, 'var(--ember)');
+  $('#subtitle').innerHTML = 'Показано <b style="color:var(--verdhi)">'+SHOWN.length+'</b> из <b style="color:var(--cream)">'+ALL.length+'</b>';
 }
 
 function setView(v){
   VIEW = v;
-  var url = window.location.pathname + '?view=' + v;
-  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
-  markViewButtons(); render(); save();
-  window.dispatchEvent(new Event('navrefresh'));
+  syncViewToURL(VIEW);
+  render();
+  markView();
+  save();
 }
+
 function toggleOverdue(){
   ONLY_OVERDUE = !ONLY_OVERDUE;
   apply();
 }
-function markViewButtons(){
-  var b = document.querySelectorAll('.vbtn'), i, on;
-  for(i=0;i<b.length;i++){
-    on = b[i].textContent.toLowerCase()===VIEW;
-    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
-      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
-          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
-  }
+
+function markView(){
+  $$('.viewbar .chip[data-v]').forEach(function(b){
+    var on = b.getAttribute('data-v')===VIEW;
+    b.className = 'chip'+(on?' on':'');
+  });
+  var ob = $('#overdueBtn');
+  ob.className = 'chip'+(ONLY_OVERDUE?' on':'');
 }
-function markOverdueBtn(){
-  var b = el('overdueBtn');
-  b.className = 'text-xs px-3 py-1 rounded border transition ' +
-    (ONLY_OVERDUE ? 'bg-red-500 text-white border-red-500'
-                  : 'border-slate-600 text-slate-400 hover:text-red-400');
-}
+
 function resetFilters(){
-  el('q').value=''; el('fType').value=''; el('fPriority').value=''; el('fStatus').value='';
+  $('#q').value=''; $('#fType').value=''; $('#fPriority').value=''; $('#fStatus').value='';
   ONLY_OVERDUE=false;
   apply();
 }
@@ -255,25 +266,23 @@ function resetFilters(){
 /* ============ КАРТОЧКА ЗАДАЧИ ============ */
 function taskCard(task, idx, compact){
   var od = isOverdue(task);
-  var h = '<div onclick="openTask('+idx+')" class="bg-slate-800/60 border border-slate-700 rounded-lg p-3 hover:border-amber-400 transition cursor-pointer st-'+task.status+' space-y-2">'
-       +  '<div class="flex items-start justify-between gap-2">'
-       +  '<div class="flex-1 min-w-0">'
-       +  '<div class="flex items-center gap-2 flex-wrap mb-1">'
-       +  '<span class="pri-'+task.priority+' text-[10px] px-1.5 py-0.5 rounded font-bold">'+priorityLabel(task.priority)+'</span>'
-       +  '<span class="tt-'+task.task_type+' text-[10px] uppercase tracking-wider font-medium">'+typeName(task.task_type)+'</span>'
-       +  (od?'<span class="text-[10px] px-1.5 py-0.5 bg-red-500/20 border border-red-500/40 rounded text-red-400">просрочена</span>':'')
+  var h = '<div class="task-card st-'+task.status+'" onclick="openTask('+idx+')">'
+       +  '<div class="flex" style="align-items:center;gap:6px;flex-wrap:wrap">'
+       +  '<span class="pill pri-'+task.priority+'" style="font-size:9px;padding:2px 7px">'+priorityLabel(task.priority)+'</span>'
+       +  '<span class="tt-'+task.task_type+'" style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">'+typeName(task.task_type)+'</span>'
+       +  (od?'<span class="risk-chip">просрочена</span>':'')
        +  '</div>'
-       +  '<div class="text-sm font-medium text-amber-400 leading-snug">'+esc(task.title)+'</div>'
-       +  '</div></div>';
+       +  '<div class="task-title">'+esc(task.title)+'</div>';
   
   if(!compact){
-    h += '<div class="text-xs text-slate-400 leading-relaxed">'+esc((task.description||'').substring(0,120))+(task.description&&task.description.length>120?'…':'')+'</div>';
+    h += '<div class="task-desc">'+esc((task.description||'').substring(0,120))+((task.description||'').length>120?'…':'')+'</div>';
     if(task.entity){
-      h += '<div class="text-[10px] text-slate-500">Сущность: <span class="text-teal-400">'+esc(task.entity.name)+'</span></div>';
+      h += '<div class="task-entity">Сущность: <span>'+esc(task.entity.name)+'</span></div>';
     }
-    if(task.due_date){
-      h += '<div class="text-[10px] '+(od?'text-red-400 font-medium':'text-slate-500')+'">Срок: '+fmtDateShort(task.due_date)+'</div>';
-    }
+  }
+  
+  if(task.due_date){
+    h += '<div class="task-due'+(od?' over':'')+'">Срок: '+fmtDateShort(task.due_date)+'</div>';
   }
   
   h += '</div>';
@@ -282,24 +291,24 @@ function taskCard(task, idx, compact){
 
 /* ============ КАНБАН ============ */
 function renderKanban(){
-  if(!SHOWN.length) return empty();
+  if(!SHOWN.length) return '<div class="empty">Нет задач по выбранным фильтрам</div>';
   var cols = [
-    {k:'pending', n:'Ожидают', c:'border-amber-400'},
-    {k:'in_progress', n:'В работе', c:'border-teal-400'},
-    {k:'done', n:'Завершены', c:'border-green-400'},
-    {k:'cancelled', n:'Отменены', c:'border-slate-600'}
+    {k:'pending', n:'Ожидают', c:'var(--gold)'},
+    {k:'in_progress', n:'В работе', c:'var(--lapis)'},
+    {k:'done', n:'Завершены', c:'var(--verd)'},
+    {k:'cancelled', n:'Отменены', c:'var(--muted)'}
   ];
-  var h = '<div class="grid md:grid-cols-4 gap-4">', i, j, col, tasks;
+  var h = '<div class="kanban-grid">', i, j, col, tasks;
   for(i=0;i<cols.length;i++){
     col = cols[i];
     tasks = SHOWN.filter(function(t){ return t.status===col.k; });
-    h += '<div class="bg-slate-900/40 border border-slate-700 rounded-xl overflow-hidden">'
-      +  '<div class="px-3 py-2 border-b-2 '+col.c+' bg-slate-800/60 flex justify-between items-center">'
-      +  '<span class="font-bold text-sm text-slate-200">'+col.n+'</span>'
-      +  '<span class="text-xs text-slate-500">'+tasks.length+'</span></div>'
-      +  '<div class="p-2 space-y-2 min-h-[200px]">';
+    h += '<div class="kanban-col">'
+      +  '<div class="kanban-head" style="border-bottom-color:'+col.c+'">'
+      +  '<span class="kh-name">'+col.n+'</span>'
+      +  '<span class="kh-cnt">'+tasks.length+'</span></div>'
+      +  '<div class="kanban-body">';
     if(!tasks.length){
-      h += '<div class="text-center py-8 text-slate-600 text-xs">Пусто</div>';
+      h += '<div class="empty" style="padding:30px 10px">Пусто</div>';
     } else {
       for(j=0;j<tasks.length;j++){
         var idx = ALL.indexOf(tasks[j]);
@@ -313,102 +322,98 @@ function renderKanban(){
 
 /* ============ СПИСОК ============ */
 function renderList(){
-  if(!SHOWN.length) return empty();
-  var h='<div class="overflow-x-auto bg-slate-800/40 border border-slate-700 rounded-xl">'
-     + '<table class="w-full text-sm"><thead class="bg-slate-700/50 text-[10px] uppercase tracking-wider text-slate-400">'
-     + '<tr><th class="text-left px-3 py-2">Приоритет</th><th class="text-left px-3 py-2">Тип</th>'
-     + '<th class="text-left px-3 py-2">Название</th><th class="text-left px-3 py-2">Сущность</th>'
-     + '<th class="text-left px-3 py-2">Статус</th><th class="text-left px-3 py-2">Срок</th></tr></thead><tbody>', i, t, od;
+  if(!SHOWN.length) return '<div class="empty">Нет задач по выбранным фильтрам</div>';
+  var h='<div class="tblwrap"><table class="tbl"><thead>'
+     +'<tr><th>Приоритет</th><th>Тип</th><th>Название</th><th>Сущность</th><th>Статус</th><th>Срок</th></tr>'
+     +'</thead><tbody>', i, t, od;
   for(i=0;i<SHOWN.length;i++){
     t = SHOWN[i];
     od = isOverdue(t);
-    h += '<tr onclick="openTask('+i+')" class="border-t border-slate-700 hover:bg-slate-700/30 cursor-pointer st-'+t.status+'">'
-      +  '<td class="px-3 py-2"><span class="pri-'+t.priority+' text-[10px] px-1.5 py-0.5 rounded font-bold">'+priorityLabel(t.priority)+'</span></td>'
-      +  '<td class="px-3 py-2 tt-'+t.task_type+' text-xs font-medium">'+typeName(t.task_type)+'</td>'
-      +  '<td class="px-3 py-2 text-amber-400 text-xs">'+esc(t.title)+'</td>'
-      +  '<td class="px-3 py-2 text-teal-400 text-xs">'+esc(t.entity?t.entity.name:'—')+'</td>'
-      +  '<td class="px-3 py-2 text-xs text-slate-300">'+statusName(t.status)+'</td>'
-      +  '<td class="px-3 py-2 text-xs '+(od?'text-red-400 font-medium':'text-slate-500')+'">'+fmtDateShort(t.due_date)+'</td></tr>';
+    h += '<tr class="clickable st-'+t.status+'" onclick="openTask('+i+')">'
+      +  '<td><span class="pill pri-'+t.priority+'" style="font-size:9px;padding:2px 7px">'+priorityLabel(t.priority)+'</span></td>'
+      +  '<td><span class="tt-'+t.task_type+'" style="font-size:11px;font-weight:600">'+typeName(t.task_type)+'</span></td>'
+      +  '<td style="color:var(--gold-hi);font-size:11px">'+esc(t.title)+'</td>'
+      +  '<td style="color:var(--verdhi);font-size:11px">'+esc(t.entity?t.entity.name:'—')+'</td>'
+      +  '<td style="font-size:11px;color:var(--cream)">'+statusName(t.status)+'</td>'
+      +  '<td style="font-size:11px;color:'+(od?'#eec978':'var(--muted)')+'">'+fmtDateShort(t.due_date)+'</td>'
+      +  '</tr>';
   }
   return h+'</tbody></table></div>';
 }
 
-function empty(){
-  return '<div class="text-center py-16 text-slate-500 text-sm bg-slate-800/30 border border-slate-700 rounded-xl">Нет задач по выбранным фильтрам</div>';
-}
-
 function render(){
   var map = {kanban:renderKanban, list:renderList};
-  el('out').innerHTML = (map[VIEW]||renderKanban)();
+  $('#out').innerHTML = (map[VIEW]||renderKanban)();
 }
 
 /* ============ МОДАЛКА ============ */
 function openTask(i){
   var t = SHOWN[i]; if(!t) return;
-  el('mTitle').textContent = t.title;
-  function row(label, val, cls){
+  $('#mTitle').textContent = t.title;
+  
+  function row(label, val){
     if(val===undefined || val===null || val==='') return '';
-    return '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">'+label+'</div>'
-         + '<div class="'+(cls||'text-slate-300')+'">'+val+'</div></div>';
+    return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
   }
+  
   var linked = '';
   if(t.linked_entities && t.linked_entities.length>0){
-    linked = '<div class="flex flex-wrap gap-2">';
+    linked = '<div class="evt-links">';
     for(var j=0;j<t.linked_entities.length;j++){
       var le = t.linked_entities[j];
-      linked += '<span class="text-xs px-3 py-1 bg-slate-700 rounded text-teal-400">'+esc(le.type)+': '+esc(le.id)+'</span>';
+      linked += '<span class="evt-link">'+esc(le.type)+': '+esc(le.id)+'</span>';
     }
     linked += '</div>';
   }
   
   var actions = '';
   if(t.status==='pending' || t.status==='in_progress'){
-    actions = '<div class="flex flex-wrap gap-2 pt-4 border-t border-slate-700">'
-           +  '<button onclick="changeStatus('+i+',\'in_progress\')" class="px-3 py-1.5 bg-teal-500/20 border border-teal-500/40 rounded text-xs text-teal-300 hover:bg-teal-500/30">Взять в работу</button>'
-           +  '<button onclick="changeStatus('+i+',\'done\')" class="px-3 py-1.5 bg-green-500/20 border border-green-500/40 rounded text-xs text-green-300 hover:bg-green-500/30">Завершить</button>'
-           +  '<button onclick="changeStatus('+i+',\'cancelled\')" class="px-3 py-1.5 bg-slate-700 border border-slate-600 rounded text-xs text-slate-400 hover:bg-slate-600">Отменить</button>'
+    actions = '<div class="br" style="padding-top:14px;border-top:1px solid var(--line);margin-top:14px">'
+           +  '<button class="btn sm vi" onclick="changeStatus('+i+',\'in_progress\')">Взять в работу</button>'
+           +  '<button class="btn sm" style="background:rgba(79,143,123,.15);border-color:var(--verd);color:var(--verdhi)" onclick="changeStatus('+i+',\'done\')">Завершить</button>'
+           +  '<button class="btn sm dg" onclick="changeStatus('+i+',\'cancelled\')">Отменить</button>'
            +  '</div>';
   }
   
-  el('mBody').innerHTML =
-      '<div class="flex flex-wrap gap-2 mb-2">'
-    + '<span class="pri-'+t.priority+' text-xs px-2 py-0.5 rounded font-bold">'+priorityLabel(t.priority)+'</span>'
-    + '<span class="tt-'+t.task_type+' text-xs uppercase tracking-wider font-medium">'+typeName(t.task_type)+'</span>'
-    + '<span class="text-xs px-2 py-0.5 rounded bg-slate-700 text-slate-300">'+statusName(t.status)+'</span>'
-    + (isOverdue(t)?'<span class="text-xs px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-400">Просрочена</span>':'')
+  $('#mBody').innerHTML =
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">'
+    + '<span class="pill pri-'+t.priority+'">'+priorityLabel(t.priority)+'</span>'
+    + '<span class="tt-'+t.task_type+'" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">'+typeName(t.task_type)+'</span>'
+    + '<span class="pill">'+statusName(t.status)+'</span>'
+    + (isOverdue(t)?'<span class="risk-chip">Просрочена</span>':'')
     + '</div>'
-    + row('ID', '<span class="font-mono text-xs">'+esc(t.task_id)+'</span>')
+    + '<div class="bdg" style="display:inline-block;margin-bottom:12px">'+esc(t.task_id)+'</div>'
     + row('Описание', esc(t.description))
-    + '<div class="grid grid-cols-2 gap-4">'
+    + '<div class="m-grid">'
     + row('Создана', fmtDate(t.created_at))
-    + row('Срок', fmtDate(t.due_date), isOverdue(t)?'text-red-400 font-medium':'')
+    + row('Срок', '<span'+(isOverdue(t)?' style="color:#eec978;font-weight:600"':'')+'>'+fmtDate(t.due_date)+'</span>')
     + '</div>'
-    + (t.entity ? row('Сущность', '<span class="text-amber-400">'+esc(t.entity.name)+'</span> <span class="text-xs text-slate-500">('+esc(t.entity.type)+')</span>') : '')
+    + (t.entity ? row('Сущность', '<span style="color:var(--gold-hi)">'+esc(t.entity.name)+'</span> <span class="tiny text-dim">('+esc(t.entity.type)+')</span>') : '')
     + (linked ? row('Связанные сущности', linked) : '')
     + (t.assigned_to ? row('Назначена', esc(t.assigned_to)) : '')
-    + (t.metadata && t.metadata.auto_created ? '<div class="text-[10px] text-slate-500 italic">Создана автоматически из события '+esc(t.metadata.source_event_id||'')+'</div>' : '')
+    + (t.metadata && t.metadata.auto_created ? '<div class="tiny text-dim" style="margin-top:10px;font-style:italic">Создана автоматически из события '+esc(t.metadata.source_event_id||'')+'</div>' : '')
     + actions;
-  el('modal').classList.remove('hidden');
-  el('modal').classList.add('flex');
+  openModal('#modal');
 }
-function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
 
 function changeStatus(i, newStatus){
   var t = SHOWN[i]; if(!t) return;
   var realIdx = ALL.indexOf(t);
   ALL[realIdx].status = newStatus;
-  closeModal();
+  closeModal('#modal');
   apply();
+  showToast('Статус изменён: ' + statusName(newStatus));
 }
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
-  el('q').addEventListener('input', apply);
-  el('fType').addEventListener('change', apply);
-  el('fPriority').addEventListener('change', apply);
-  el('fStatus').addEventListener('change', apply);
-  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  $('#q').addEventListener('input', apply);
+  $('#fType').addEventListener('change', apply);
+  $('#fPriority').addEventListener('change', apply);
+  $('#fStatus').addEventListener('change', apply);
+  $$('.viewbar .chip[data-v]').forEach(function(b){
+    b.addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', load);
