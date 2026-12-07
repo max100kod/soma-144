@@ -2,81 +2,113 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Русский исход · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .2s ease}
-  @keyframes f{from{opacity:0}to{opacity:1}}
-  .timeline-container{position:relative;padding-left:40px}
-  .timeline-line{position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#fbbf24 0%,#14b8a6 50%,#a78bfa 100%)}
-  .timeline-node{position:absolute;left:8px;width:16px;height:16px;border-radius:50%;border:3px solid #0f172a;cursor:pointer;transition:all .2s}
-  .timeline-node:hover{transform:scale(1.3);box-shadow:0 0 20px rgba(251,191,36,0.5)}
-  .timeline-node.active{box-shadow:0 0 0 4px rgba(251,191,36,0.3)}
-  .level-L1{background:#ef4444}
-  .level-L2{background:#fbbf24}
-  .level-L3{background:#14b8a6}
-  .level-L4{background:#a78bfa}
+/* ---------- Уникальные стили Русского исхода ---------- */
+.level-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.16s}
+.level-card .lv-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:inline-block;padding:3px 8px;border-radius:999px}
+.level-card .lv-name{font-family:var(--ser);font-size:14px;margin-bottom:6px}
+.level-card .lv-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.lv-L1{border-color:rgba(196,85,61,.35)}
+.lv-L1 .lv-tag{background:rgba(196,85,61,.15);border:1px solid rgba(196,85,61,.4);color:#eec978}
+.lv-L1 .lv-name{color:#eec978}
+.lv-L2{border-color:rgba(224,165,38,.35)}
+.lv-L2 .lv-tag{background:rgba(224,165,38,.15);border:1px solid rgba(224,165,38,.4);color:var(--gold-hi)}
+.lv-L2 .lv-name{color:var(--gold-hi)}
+.lv-L3{border-color:rgba(79,143,123,.35)}
+.lv-L3 .lv-tag{background:rgba(79,143,123,.15);border:1px solid rgba(79,143,123,.4);color:var(--verdhi)}
+.lv-L3 .lv-name{color:var(--verdhi)}
+.lv-L4{border-color:rgba(155,127,196,.35)}
+.lv-L4 .lv-tag{background:rgba(155,127,196,.15);border:1px solid rgba(155,127,196,.4);color:var(--viohi)}
+.lv-L4 .lv-name{color:var(--viohi)}
+
+/* Временная линия */
+.tl-wrap{position:relative;padding-left:40px}
+.tl-line{position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--ember) 0%,var(--gold) 50%,var(--vio) 100%)}
+.tl-node{position:absolute;left:8px;top:24px;width:16px;height:16px;border-radius:50%;border:3px solid var(--bg);cursor:pointer;transition:.2s;z-index:2}
+.tl-node:hover{transform:scale(1.3);box-shadow:0 0 20px rgba(224,165,38,.5)}
+.tl-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;margin-bottom:16px}
+.tl-card:hover{border-color:var(--gold)}
+.tl-card .tl-date{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tl-card .tl-title{font-family:var(--ser);font-size:16px;color:var(--gold-hi);margin-bottom:6px}
+.tl-card .tl-desc{font-size:12px;color:var(--cream);line-height:1.6;margin-bottom:8px}
+.tl-card .tl-bif{font-size:11px;color:var(--muted);font-style:italic;line-height:1.5}
+
+/* Карточки */
+.node-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
+.node-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,165,38,.12)}
+.node-card .nc-date{font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.node-card .nc-title{font-family:var(--ser);font-size:14px;color:var(--gold-hi);line-height:1.3}
+.node-card .nc-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.node-card .nc-progs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.prog-chip{font-size:9px;padding:3px 8px;border-radius:999px;background:rgba(196,85,61,.15);border:1px solid rgba(196,85,61,.4);color:#eec978}
+
+/* Протоколы */
+.proto-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.16s;margin-bottom:12px}
+.proto-card:hover{border-color:var(--verd)}
+.proto-card .pc-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.proto-card .pc-name{font-family:var(--ser);font-size:16px;color:var(--gold-hi);margin-bottom:8px}
+.proto-card .pc-desc{font-size:12px;color:var(--cream);line-height:1.6;margin-bottom:10px}
+.proto-card .pc-cards{display:flex;flex-wrap:wrap;gap:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ocard-chip{font-size:10px;padding:4px 9px;border-radius:6px;border:1px solid rgba(224,165,38,.4);background:rgba(224,165,38,.08);color:var(--gold-hi);font-family:var(--mono)}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-6">
+<main class="wrap-wide">
 
-  <header class="space-y-2">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Историческая диагностика</div>
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Русский исход</h1>
-    <p id="subtitle" class="text-slate-400 text-sm">Загрузка узлов…</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">Историческая диагностика</span>
+      <span class="sec-title">Русский исход</span>
+    </div>
+    <p class="sec-sub" id="subtitle">Загрузка узлов…</p>
   </header>
 
   <!-- 4 УРОВНЯ -->
-  <section id="levels" class="grid grid-cols-2 md:grid-cols-4 gap-3 fade"></section>
-
-  <!-- ПАНЕЛЬ ВИДОВ -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4">
-    <div class="flex flex-wrap gap-2 items-center">
-      <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Вид</span>
-      <button data-v="timeline" class="vbtn text-xs px-3 py-1 rounded border transition">Временная линия</button>
-      <button data-v="cards" class="vbtn text-xs px-3 py-1 rounded border transition">Карточки</button>
-      <button data-v="protocols" class="vbtn text-xs px-3 py-1 rounded border transition">Протоколы выхода</button>
-    </div>
+  <section id="levels">
+    <div class="stats cols-4" id="levelsRow"></div>
   </section>
 
   <!-- ВЫВОД -->
   <section id="out" class="fade"></section>
 
-  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+  <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
+
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Русский исход · данные: data/russian-exodus.json · состояние вида в URL и браузере
+<footer>
+  <span>Русский исход · данные: data/russian-exodus.json</span>
+  <span>состояние вида в URL и браузере</span>
 </footer>
 
-<!-- МОДАЛКА -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
-  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-3xl w-full max-h-[85vh] overflow-y-auto">
-    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
-      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
-      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+<!-- Модалка -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="mTitle">—</h3>
+      <button class="modal-close" onclick="closeModal('#modal')">✕</button>
     </div>
-    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+    <div class="modal-body" id="mBody"></div>
   </div>
 </div>
 
 <script>
+'use strict';
+
 /* ============ СОСТОЯНИЕ ============ */
 var DATA = {};
 var VIEW = 'timeline';
-var ACTIVE_NODE = null;
-var LS = 'soma144_rus_exodus';
 
-function el(id){ return document.getElementById(id); }
-function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
 function levelName(l){ return {L1:'Историческая диагностика',L2:'Универсальные коды',L3:'Кодексы',L4:'Протоколы выхода'}[l]||l; }
-function levelColor(l){ return {L1:'red',L2:'amber',L3:'teal',L4:'violet'}[l]||'slate'; }
+function levelClass(l){ return {L1:'lv-L1',L2:'lv-L2',L3:'lv-L3',L4:'lv-L4'}[l]||''; }
+function levelColor(l){ return {L1:'#eec978',L2:'var(--gold-hi)',L3:'var(--verdhi)',L4:'var(--viohi)'}[l]||'var(--dim)'; }
 
 /* ============ ЗАГРУЗКА ============ */
 function load(){
@@ -85,115 +117,99 @@ function load(){
     .then(function(d){
       DATA = d;
       restore();
-      el('honesty').textContent = d.honesty_note || '';
+      $('#honesty').textContent = d.honesty_note || '';
       renderLevels();
       bind();
-      render();
+      apply();
     })
     .catch(function(e){
-      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Данные не загружены</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
-      el('subtitle').textContent = 'Ошибка загрузки';
+      $('#out').innerHTML = '<div class="panel" style="color:var(--ember)">Данные не загружены: '+esc(e.message)+'</div>';
+      $('#subtitle').textContent = 'Ошибка загрузки';
     });
 }
 
-/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
-function save(){
-  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW})); }catch(e){}
-}
 function restore(){
-  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
-  if(m) v = decodeURIComponent(m[1]);
+  var v = getViewFromURL();
   try{
-    var s = localStorage.getItem(LS);
-    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; }
+    var s = STORE.get('soma144_exodus_view');
+    if(s) v = s;
   }catch(e){}
-  if(['timeline','cards','protocols'].indexOf(v)===-1) v='timeline';
+  if(['timeline','cards','protocols'].indexOf(v)===-1) v = 'timeline';
   VIEW = v;
+}
+
+function save(){
+  try{ STORE.set('soma144_exodus_view', VIEW); }catch(e){}
 }
 
 /* ============ 4 УРОВНЯ ============ */
 function renderLevels(){
+  var levels = DATA.levels || [];
   var h = '';
-  for(var i=0;i<DATA.levels.length;i++){
-    var l = DATA.levels[i];
-    var c = levelColor(l.id);
-    h += '<div class="bg-slate-800/50 border border-'+c+'-500/30 rounded-lg p-3">'
-      +  '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-1">Уровень '+l.id+'</div>'
-      +  '<div class="font-bold text-'+c+'-400 text-sm mb-1">'+esc(l.name)+'</div>'
-      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc(l.description)+'</div>'
+  for(var i=0;i<levels.length;i++){
+    var l = levels[i];
+    h += '<div class="level-card '+levelClass(l.id)+'">'
+      +  '<span class="lv-tag">Уровень '+l.id+'</span>'
+      +  '<div class="lv-name">'+esc(l.name)+'</div>'
+      +  '<div class="lv-desc">'+esc(l.description)+'</div>'
       +  '</div>';
   }
-  el('levels').innerHTML = h;
-  el('subtitle').innerHTML = '<b class="text-amber-400">'+DATA.nodes.length+'</b> исторических узлов · '
-    + '<b class="text-teal-400">'+DATA.exodus_protocols.length+'</b> протокола выхода';
+  $('#levelsRow').innerHTML = h;
+  $('#subtitle').innerHTML = '<b style="color:var(--gold-hi)">'+(DATA.nodes||[]).length+'</b> исторических узлов · '
+    + '<b style="color:var(--verdhi)">'+(DATA.exodus_protocols||[]).length+'</b> протокола выхода';
 }
 
 /* ============ ВИДЫ ============ */
 function setView(v){
   VIEW = v;
-  var url = window.location.pathname + '?view=' + v;
-  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
-  markViewButtons(); render(); save();
-  window.dispatchEvent(new Event('navrefresh'));
+  syncViewToURL(VIEW);
+  render();
+  save();
 }
 
-function markViewButtons(){
-  var b = document.querySelectorAll('.vbtn'), i, on;
-  for(i=0;i<b.length;i++){
-    on = b[i].textContent.toLowerCase().indexOf(VIEW)!==-1;
-    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
-      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
-          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
-  }
+function apply(){
+  render();
+  save();
 }
 
 /* ============ ВРЕМЕННАЯ ЛИНИЯ ============ */
 function renderTimeline(){
-  var nodes = DATA.nodes.slice().sort(function(a,b){ return a.year - b.year; });
-  var h = '<div class="timeline-container"><div class="timeline-line"></div>';
+  var nodes = (DATA.nodes||[]).slice().sort(function(a,b){ return a.year - b.year; });
+  if(!nodes.length) return '<div class="empty">Нет узлов</div>';
+  var h = '<div class="tl-wrap"><div class="tl-line"></div>';
   for(var i=0;i<nodes.length;i++){
     var n = nodes[i];
-    var c = levelColor(n.level);
-    h += '<div class="relative mb-8">'
-      +  '<div class="timeline-node level-'+n.level+' '+(ACTIVE_NODE===n.id?'active':'')+'" onclick="selectNode(\''+n.id+'\')"></div>'
-      +  '<div class="bg-slate-800/50 border border-slate-700 hover:border-'+c+'-400 rounded-xl p-4 transition cursor-pointer" onclick="openNode(\''+n.id+'\')">'
-      +  '<div class="flex items-start justify-between gap-3 mb-2">'
-      +  '<div class="flex-1">'
-      +  '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-1">'+esc(n.date)+'</div>'
-      +  '<div class="font-bold text-amber-400 text-lg">'+esc(n.name)+'</div>'
-      +  '</div>'
-      +  '<span class="text-[10px] px-2 py-0.5 bg-'+c+'-500/20 border border-'+c+'-500/40 rounded text-'+c+'-400">'+levelName(n.level)+'</span>'
-      +  '</div>'
-      +  '<div class="text-sm text-slate-300 leading-relaxed mb-3">'+esc(n.description)+'</div>'
-      +  '<div class="text-xs text-slate-400 italic">'+esc(n.bifurcation)+'</div>'
+    var col = levelColor(n.level);
+    h += '<div style="position:relative">'
+      +  '<div class="tl-node" style="background:'+col+'" onclick="openNode(\''+esc(n.id)+'\')"></div>'
+      +  '<div class="tl-card" onclick="openNode(\''+esc(n.id)+'\')" style="border-left:3px solid '+col+'">'
+      +  '<div class="tl-date" style="color:'+col+'">'+esc(n.date)+' · '+levelName(n.level)+'</div>'
+      +  '<div class="tl-title">'+esc(n.name)+'</div>'
+      +  '<div class="tl-desc">'+esc(n.description)+'</div>'
+      +  '<div class="tl-bif">'+esc(n.bifurcation)+'</div>'
       +  '</div></div>';
   }
   return h+'</div>';
 }
 
-function selectNode(id){
-  ACTIVE_NODE = (ACTIVE_NODE===id) ? null : id;
-  render();
-}
-
 /* ============ КАРТОЧКИ ============ */
 function renderCards(){
-  var h = '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">';
-  for(var i=0;i<DATA.nodes.length;i++){
-    var n = DATA.nodes[i];
-    var c = levelColor(n.level);
-    h += '<div onclick="openNode(\''+n.id+'\')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-'+c+'-400 rounded-xl p-4 transition space-y-3">'
-      +  '<div class="flex items-start justify-between gap-2">'
-      +  '<div class="flex-1 min-w-0">'
-      +  '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-1">'+esc(n.date)+'</div>'
-      +  '<div class="font-bold text-amber-400 text-sm leading-snug">'+esc(n.name)+'</div>'
+  var nodes = DATA.nodes || [];
+  if(!nodes.length) return '<div class="empty">Нет узлов</div>';
+  var h = '<div class="cards-grid cols-3">';
+  for(var i=0;i<nodes.length;i++){
+    var n = nodes[i];
+    var col = levelColor(n.level);
+    h += '<div class="node-card" onclick="openNode(\''+esc(n.id)+'\')" style="border-left:3px solid '+col+'">'
+      +  '<div class="flex justify-between" style="align-items:flex-start;gap:6px">'
+      +  '<div style="flex:1;min-width:0">'
+      +  '<div class="nc-date" style="color:'+col+'">'+esc(n.date)+'</div>'
+      +  '<div class="nc-title">'+esc(n.name)+'</div>'
       +  '</div></div>'
-      +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc(n.description.substring(0,120))+(n.description.length>120?'…':'')+'</div>'
-      +  '<div class="flex flex-wrap gap-1">';
+      +  '<div class="nc-desc">'+esc(n.description.substring(0,140))+(n.description.length>140?'…':'')+'</div>'
+      +  '<div class="nc-progs">';
     for(var j=0;j<n.archontic_programs.length;j++){
-      h += '<span class="text-[10px] px-2 py-0.5 bg-red-500/20 border border-red-500/40 rounded text-red-400">'+esc(n.archontic_programs[j])+'</span>';
+      h += '<span class="prog-chip">'+esc(n.archontic_programs[j])+'</span>';
     }
     h += '</div></div>';
   }
@@ -202,112 +218,118 @@ function renderCards(){
 
 /* ============ ПРОТОКОЛЫ ============ */
 function renderProtocols(){
-  var h = '<div class="space-y-4">';
-  for(var i=0;i<DATA.exodus_protocols.length;i++){
-    var p = DATA.exodus_protocols[i];
-    var c = levelColor(p.level);
-    h += '<div onclick="openProtocol('+i+')" class="cursor-pointer bg-slate-800/50 border border-'+c+'-500/30 hover:border-'+c+'-400 rounded-xl p-5 transition space-y-3">'
-      +  '<div class="flex items-start justify-between gap-3">'
-      +  '<div class="flex-1">'
-      +  '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-1">Уровень '+p.level+'</div>'
-      +  '<div class="font-bold text-amber-400 text-lg">'+esc(p.name)+'</div>'
-      +  '</div></div>'
-      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(p.description)+'</div>'
-      +  '<div class="flex flex-wrap gap-2 pt-2 border-t border-slate-700">';
+  var protos = DATA.exodus_protocols || [];
+  if(!protos.length) return '<div class="empty">Нет протоколов</div>';
+  var h = '';
+  for(var i=0;i<protos.length;i++){
+    var p = protos[i];
+    var col = levelColor(p.level);
+    h += '<div class="proto-card" onclick="openProtocol('+i+')" style="border-left:3px solid '+col+'">'
+      +  '<div class="pc-tag" style="color:'+col+'">Уровень '+p.level+' · '+levelName(p.level)+'</div>'
+      +  '<div class="pc-name">'+esc(p.name)+'</div>'
+      +  '<div class="pc-desc">'+esc(p.description)+'</div>'
+      +  '<div class="pc-cards">';
     for(var j=0;j<p.ontocards.length;j++){
-      h += '<span class="text-xs px-2 py-1 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(p.ontocards[j])+'</span>';
+      h += '<span class="ocard-chip">'+esc(p.ontocards[j])+'</span>';
     }
     h += '</div></div>';
   }
-  return h+'</div>';
+  return h;
 }
 
 function render(){
   var map = {timeline:renderTimeline, cards:renderCards, protocols:renderProtocols};
-  el('out').innerHTML = (map[VIEW]||renderTimeline)();
+  $('#out').innerHTML = (map[VIEW]||renderTimeline)();
 }
 
 /* ============ МОДАЛКИ ============ */
 function openNode(id){
-  var n = DATA.nodes.find(function(x){ return x.id===id; });
+  var n = null;
+  var nodes = DATA.nodes || [];
+  for(var i=0;i<nodes.length;i++){
+    if(nodes[i].id===id){ n = nodes[i]; break; }
+  }
   if(!n) return;
-  el('mTitle').textContent = n.name;
-  var c = levelColor(n.level);
+  $('#mTitle').textContent = n.name;
+  var col = levelColor(n.level);
+  
+  function row(label, val){
+    if(!val) return '';
+    return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
+  }
   
   var progs = '', cards = '', codes = '';
-  if(n.archontic_programs.length>0){
-    progs = '<div class="flex flex-wrap gap-2">';
+  if(n.archontic_programs && n.archontic_programs.length>0){
+    progs = '<div class="evt-links">';
     for(var i=0;i<n.archontic_programs.length;i++){
-      progs += '<span class="text-xs px-2 py-1 bg-red-500/20 border border-red-500/40 rounded text-red-400">'+esc(n.archontic_programs[i])+'</span>';
+      progs += '<span class="prog-chip">'+esc(n.archontic_programs[i])+'</span>';
     }
     progs += '</div>';
   }
-  if(n.ontocards.length>0){
-    cards = '<div class="flex flex-wrap gap-2">';
+  if(n.ontocards && n.ontocards.length>0){
+    cards = '<div class="evt-links">';
     for(var j=0;j<n.ontocards.length;j++){
-      cards += '<span class="text-xs px-2 py-1 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(n.ontocards[j])+'</span>';
+      cards += '<span class="ocard-chip">'+esc(n.ontocards[j])+'</span>';
     }
     cards += '</div>';
   }
-  if(n.universal_codes.length>0){
-    codes = '<div class="flex flex-wrap gap-2">';
+  if(n.universal_codes && n.universal_codes.length>0){
+    codes = '<div class="evt-links">';
     for(var k=0;k<n.universal_codes.length;k++){
-      codes += '<span class="text-xs px-2 py-1 bg-teal-500/20 border border-teal-500/40 rounded text-teal-400">'+esc(n.universal_codes[k])+'</span>';
+      codes += '<span class="ocard-chip" style="border-color:rgba(79,143,123,.4);background:rgba(79,143,123,.08);color:var(--verdhi)">'+esc(n.universal_codes[k])+'</span>';
     }
     codes += '</div>';
   }
   
-  el('mBody').innerHTML =
-      '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-1">'+esc(n.date)+' · '+levelName(n.level)+'</div>'
-    + '<div class="text-sm text-slate-300 leading-relaxed mb-4">'+esc(n.description)+'</div>'
-    + '<div class="bg-'+c+'-500/10 border border-'+c+'-500/30 rounded-lg p-4 mb-4">'
-    + '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-2">Бифуркация</div>'
-    + '<div class="text-sm text-slate-200 italic">'+esc(n.bifurcation)+'</div></div>'
-    + '<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-4 mb-4">'
-    + '<div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Разрешение</div>'
-    + '<div class="text-sm text-slate-300">'+esc(n.resolution)+'</div></div>'
-    + '<div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 mb-4">'
-    + '<div class="text-[10px] uppercase tracking-wider text-amber-400 mb-2">Урок</div>'
-    + '<div class="text-sm text-slate-300">'+esc(n.lesson)+'</div></div>'
-    + (progs ? '<div><div class="text-[10px] uppercase tracking-wider text-red-400 mb-2">Архонтные программы</div>'+progs+'</div>' : '')
-    + (cards ? '<div><div class="text-[10px] uppercase tracking-wider text-amber-400 mb-2">Онтокарты</div>'+cards+'</div>' : '')
-    + (codes ? '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Универсальные коды</div>'+codes+'</div>' : '');
-  showModal();
+  $('#mBody').innerHTML =
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">'
+    + '<span class="pill" style="color:'+col+'">'+esc(n.date)+'</span>'
+    + '<span class="pill '+levelClass(n.level)+'" style="color:'+col+'">'+levelName(n.level)+'</span>'
+    + '</div>'
+    + '<div class="m-row"><div class="m-val" style="line-height:1.7">'+esc(n.description)+'</div></div>'
+    + '<div class="m-row" style="background:rgba(224,165,38,.06);border:1px solid rgba(224,165,38,.25);border-radius:10px;padding:12px">'
+    + '<div class="m-lbl" style="color:'+col+'">Бифуркация</div>'
+    + '<div class="m-val" style="font-style:italic;color:var(--cream)">'+esc(n.bifurcation)+'</div>'
+    + '</div>'
+    + '<div class="m-row" style="background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px">'
+    + '<div class="m-lbl" style="color:var(--verdhi)">Разрешение</div>'
+    + '<div class="m-val" style="color:var(--cream)">'+esc(n.resolution)+'</div>'
+    + '</div>'
+    + '<div class="m-row" style="background:rgba(224,165,38,.06);border:1px solid rgba(224,165,38,.25);border-radius:10px;padding:12px">'
+    + '<div class="m-lbl" style="color:var(--gold-hi)">Урок</div>'
+    + '<div class="m-val" style="color:var(--cream)">'+esc(n.lesson)+'</div>'
+    + '</div>'
+    + (progs ? row('Архонтные программы', progs) : '')
+    + (cards ? row('Онтокарты', cards) : '')
+    + (codes ? row('Универсальные коды', codes) : '');
+  openModal('#modal');
 }
 
 function openProtocol(i){
   var p = DATA.exodus_protocols[i];
   if(!p) return;
-  el('mTitle').textContent = p.name;
-  var c = levelColor(p.level);
+  $('#mTitle').textContent = p.name;
+  var col = levelColor(p.level);
   
   var cards = '';
-  if(p.ontocards.length>0){
-    cards = '<div class="flex flex-wrap gap-2">';
+  if(p.ontocards && p.ontocards.length>0){
+    cards = '<div class="evt-links">';
     for(var j=0;j<p.ontocards.length;j++){
-      cards += '<span class="text-xs px-2 py-1 bg-amber-500/20 border border-amber-500/40 rounded text-amber-400">'+esc(p.ontocards[j])+'</span>';
+      cards += '<span class="ocard-chip">'+esc(p.ontocards[j])+'</span>';
     }
     cards += '</div>';
   }
   
-  el('mBody').innerHTML =
-      '<div class="text-[10px] uppercase tracking-wider text-'+c+'-400 mb-2">Уровень '+p.level+'</div>'
-    + '<div class="text-sm text-slate-300 leading-relaxed mb-4">'+esc(p.description)+'</div>'
-    + (cards ? '<div><div class="text-[10px] uppercase tracking-wider text-amber-400 mb-2">Онтокарты</div>'+cards+'</div>' : '');
-  showModal();
+  $('#mBody').innerHTML =
+      '<div class="pill '+levelClass(p.level)+'" style="color:'+col+';display:inline-block;margin-bottom:14px">Уровень '+p.level+' · '+levelName(p.level)+'</div>'
+    + '<div class="m-row"><div class="m-val" style="line-height:1.7">'+esc(p.description)+'</div></div>'
+    + (cards ? '<div class="m-row"><div class="m-lbl" style="color:var(--gold-hi)">Онтокарты</div><div class="m-val">'+cards+'</div></div>' : '');
+  openModal('#modal');
 }
-
-function showModal(){ el('modal').classList.remove('hidden'); el('modal').classList.add('flex'); }
-function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
-  var b=document.querySelectorAll('.vbtn'), i;
-  for(i=0;i<b.length;i++){
-    b[i].addEventListener('click', function(){ setView(this.textContent.toLowerCase().indexOf('временная')!==-1?'timeline':this.textContent.toLowerCase().indexOf('карточки')!==-1?'cards':'protocols'); });
-  }
-  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  /* Переключение видов — только через подменю nav.js. */
 }
 
 document.addEventListener('DOMContentLoaded', load);
