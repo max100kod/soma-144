@@ -61,6 +61,15 @@
     {"id": "f_visual_no_guidance", "severity": "high", "finding": "Интерфейс не объясняет пользователю суть элементов. Пользователь не понимает, что такое бифуркация, линия, угол излома.", "cause": "Отсутствие принципа смысловика и онтологического словаря", "fix": "Созданы data/ontology_glossary.json и data/protocols.json. Введён принцип P-026.", "principle_id": ["P-026"], "status": "resolved"},
     {"id": "f_context_loss", "severity": "high", "finding": "Информация об онтологии системы теряется между диалогами из-за ограничения окна контекста LLM.", "cause": "Онтология не была зафиксирована в файлах, существовала только в истории чата", "fix": "Созданы ontology_glossary.json и protocols.json. Введён протокол context_recovery и принцип P-027.", "principle_id": ["P-027"], "status": "resolved"},
     {"id": "f_bifurcation_definition", "severity": "medium", "finding": "Смешение определений: 'точка пересечения линий' vs 'точка, меняющая траекторию линии'.", "cause": "Первое определение описывает геометрию, второе — онтологию. Онтологически точно второе.", "fix": "В ontology_glossary.json зафиксировано: бифуркация = точка, меняющая траекторию линии. Угол излома = глубина изменений.", "principle_id": [], "status": "resolved"}
+    {
+  "id": "f_bifurcation_normalization",
+  "severity": "medium",
+  "finding": "Чат-источник прислал бифуркации с tribe/apostle в кириллице и region в новых кодах",
+  "cause": "Протокол подачи не был явно зафиксирован в ontology_glossary.json",
+  "fix": "Нормализация выполнена чатом компоновки. Обновить протокол подачи в ontology_glossary.json",
+  "principle_id": ["P-004"],
+  "status": "resolved"
+}
   ],
   "conversion_queue": {
     "purpose": "Очередь миграции страниц на единый интерфейсный слой",
