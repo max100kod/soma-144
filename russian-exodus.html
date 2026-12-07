@@ -27,7 +27,6 @@
 .lv-L4 .lv-tag{background:rgba(155,127,196,.15);border:1px solid rgba(155,127,196,.4);color:var(--viohi)}
 .lv-L4 .lv-name{color:var(--viohi)}
 
-/* Временная линия */
 .tl-wrap{position:relative;padding-left:40px}
 .tl-line{position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--ember) 0%,var(--gold) 50%,var(--vio) 100%)}
 .tl-node{position:absolute;left:8px;top:20px;width:16px;height:16px;border-radius:50%;border:3px solid var(--bg);cursor:pointer;transition:.2s;z-index:2}
@@ -39,7 +38,6 @@
 .tl-card .tl-desc{font-size:12px;color:var(--cream);line-height:1.6;margin-bottom:8px}
 .tl-card .tl-bif{font-size:11px;color:var(--muted);font-style:italic;line-height:1.5}
 
-/* Карточки */
 .node-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
 .node-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,165,38,.12)}
 .node-card .nc-date{font-size:9px;letter-spacing:.12em;text-transform:uppercase}
@@ -48,7 +46,6 @@
 .node-card .nc-progs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .prog-chip{font-size:9px;padding:3px 8px;border-radius:999px;background:rgba(196,85,61,.15);border:1px solid rgba(196,85,61,.4);color:#eec978}
 
-/* Протоколы */
 .proto-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.16s;margin-bottom:12px}
 .proto-card:hover{border-color:var(--verd)}
 .proto-card .pc-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
@@ -71,12 +68,10 @@
     <p class="sec-sub" id="subtitle">Загрузка узлов…</p>
   </header>
 
-  <!-- 4 УРОВНЯ -->
   <section id="levels">
     <div class="stats cols-4" id="levelsRow"></div>
   </section>
 
-  <!-- ВЫВОД -->
   <section id="out" class="fade"></section>
 
   <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
@@ -88,7 +83,6 @@
   <span>состояние вида в URL и браузере</span>
 </footer>
 
-<!-- Модалка -->
 <div class="modal-overlay" id="modal">
   <div class="modal-box wide">
     <div class="modal-head">
@@ -101,8 +95,6 @@
 
 <script>
 'use strict';
-
-/* ============ СОСТОЯНИЕ ============ */
 var DATA = {};
 var VIEW = 'timeline';
 
@@ -110,7 +102,6 @@ function levelName(l){ return {L1:'Историческая диагностик
 function levelClass(l){ return {L1:'lv-L1',L2:'lv-L2',L3:'lv-L3',L4:'lv-L4'}[l]||''; }
 function levelColor(l){ return {L1:'#eec978',L2:'var(--gold-hi)',L3:'var(--verdhi)',L4:'var(--viohi)'}[l]||'var(--dim)'; }
 
-/* ============ ЗАГРУЗКА ============ */
 function load(){
   fetch('data/russian-exodus.json?v=' + Date.now())
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
@@ -142,7 +133,6 @@ function save(){
   try{ STORE.set('soma144_exodus_view', VIEW); }catch(e){}
 }
 
-/* ============ 4 УРОВНЯ ============ */
 function renderLevels(){
   var levels = DATA.levels || [];
   var h = '';
@@ -159,7 +149,6 @@ function renderLevels(){
     + '<b style="color:var(--verdhi)">'+(DATA.exodus_protocols||[]).length+'</b> протокола выхода';
 }
 
-/* ============ ВИДЫ ============ */
 function setView(v){
   VIEW = v;
   syncViewToURL(VIEW);
@@ -172,7 +161,6 @@ function apply(){
   save();
 }
 
-/* ============ ВРЕМЕННАЯ ЛИНИЯ ============ */
 function renderTimeline(){
   var nodes = (DATA.nodes||[]).slice().sort(function(a,b){ return a.year - b.year; });
   if(!nodes.length) return '<div class="empty">Нет узлов</div>';
@@ -192,7 +180,6 @@ function renderTimeline(){
   return h+'</div>';
 }
 
-/* ============ КАРТОЧКИ ============ */
 function renderCards(){
   var nodes = DATA.nodes || [];
   if(!nodes.length) return '<div class="empty">Нет узлов</div>';
@@ -216,7 +203,6 @@ function renderCards(){
   return h+'</div>';
 }
 
-/* ============ ПРОТОКОЛЫ ============ */
 function renderProtocols(){
   var protos = DATA.exodus_protocols || [];
   if(!protos.length) return '<div class="empty">Нет протоколов</div>';
@@ -242,7 +228,6 @@ function render(){
   $('#out').innerHTML = (map[VIEW]||renderTimeline)();
 }
 
-/* ============ МОДАЛКИ ============ */
 function openNode(id){
   var n = null;
   var nodes = DATA.nodes || [];
@@ -327,7 +312,6 @@ function openProtocol(i){
   openModal('#modal');
 }
 
-/* ============ СОБЫТИЯ ============ */
 function bind(){
   /* Переключение видов — только через подменю nav.js. */
 }
