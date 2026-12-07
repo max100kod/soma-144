@@ -252,27 +252,24 @@ svg text{user-select:none;pointer-events:none}
    </div>
    <div class="wm"><b>ЛИНИАРИЙ</b><small>карта культурных кодов</small></div>
   </div>
-  <div class="tabs" id="tabs">
-   <button type="button" data-m="line" class="on">Линия</button>
-   <button type="button" data-m="gob">Гобелен</button>
-   <button type="button" data-m="mx">Матрица<i>12×12</i></button>
-  </div>
   <div class="hsp"></div>
-  <span class="pill" id="storePill">хранилище</span>
-  <span class="pill" style="border-color:rgba(224,165,38,.5);color:var(--gold-hi);background:rgba(224,165,38,.08)">MVP v2.0</span>
  </div>
 </header>
-
 <main class="layout">
  <section class="stage">
   <div class="sbar">
-   <span class="rtag" id="rtag"><span class="rdot"></span><span id="rtname">—</span><em id="rtmeta"></em></span>
-   <div class="sp"></div>
-   <button type="button" class="zb" id="zo" title="Отдалить">−</button>
-   <span class="zv" id="zv">100%</span>
-   <button type="button" class="zb" id="zi" title="Приблизить">+</button>
-   <button type="button" class="zb w" id="zf">вписать</button>
-  </div>
+ <span class="rtag" id="rtag"><span class="rdot"></span><span id="rtname">—</span><em id="rtmeta"></em></span>
+ <div class="sp"></div>
+ <div class="tabs" id="tabs">
+  <button type="button" data-m="line" class="on">Линия</button>
+  <button type="button" data-m="gob">Гобелен</button>
+  <button type="button" data-m="mx">Матрица<i>12×12</i></button>
+ </div>
+ <button type="button" class="zb" id="zo" title="Отдалить">−</button>
+ <span class="zv" id="zv">100%</span>
+ <button type="button" class="zb" id="zi" title="Приблизить">+</button>
+ <button type="button" class="zb w" id="zf">вписать</button>
+ </div>
   <div class="cwrap" id="cwrap"><svg id="chart" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <div id="mxwrap">
    <div class="mxhead"><h3>Матрица 12×12 · типы душ в коде</h3><p>12 колен × 12 апостолов. Ячейка = тип, проявленный в узлах выбранного охвата.</p></div>
