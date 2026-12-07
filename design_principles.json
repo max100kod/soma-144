@@ -53,6 +53,33 @@
     {"id": "f_liniarium_styles_01", "severity": "medium", "finding": "Символика стилей не была зафиксирована", "fix": "Создан data/style_symbolism.json", "principle_id": ["P-019"], "status": "resolved"},
     {"id": "f_modal_scroll", "severity": "high", "finding": "Модалка Онтокартотеки заезжала под меню, прокрутка колеса крутила фон вместо окна", "cause": "z-index ниже меню, малый отступ сверху, нет блокировки прокрутки тела", "fix": "z-index 200, padding-top 110px, body.overflow hidden при открытии, вынесено в common.js", "principle_id": ["P-025", "P-024"], "status": "resolved"},
     {"id": "f_styles_duplication", "severity": "high", "finding": "Каждая страница содержит собственный блок стилей с дублирующимися компонентами (модалки, тосты, чипы, фильтры). Правка одного компонента требует правки всех страниц.", "cause": "common.css v1.0 был минимальным, специфичные стили оставались в страницах", "fix": "Создан common.css v2.0 с полным набором компонентов и common.js с общей логикой. Страницы мигрируются по очереди.", "principle_id": ["P-024"], "status": "in_progress"}
+    {
+  "id": "f_visual_no_guidance",
+  "severity": "high",
+  "finding": "Интерфейс не объясняет пользователю суть элементов. Пользователь не понимает, что такое бифуркация, линия, угол излома.",
+  "cause": "Отсутствие принципа смысловика и онтологического словаря",
+  "fix": "Созданы data/ontology_glossary.json и data/protocols.json. Введён принцип P-026.",
+  "principle_id": ["P-026"],
+  "status": "resolved"
+},
+{
+  "id": "f_context_loss",
+  "severity": "high",
+  "finding": "Информация об онтологии системы теряется между диалогами из-за ограничения окна контекста LLM.",
+  "cause": "Онтология не была зафиксирована в файлах, существовала только в истории чата",
+  "fix": "Созданы ontology_glossary.json и protocols.json. Введён протокол context_recovery и принцип P-027.",
+  "principle_id": ["P-027"],
+  "status": "resolved"
+},
+{
+  "id": "f_bifurcation_definition",
+  "severity": "medium",
+  "finding": "Смешение определений: 'точка пересечения линий' vs 'точка, меняющая траекторию линии'.",
+  "cause": "Первое определение описывает геометрию, второе — онтологию. Онтологически точно второе.",
+  "fix": "В ontology_glossary.json зафиксировано: бифуркация = точка, меняющая траекторию линии. Угол излома = глубина изменений.",
+  "principle_id": [],
+  "status": "resolved"
+}
   ],
   "conversion_queue": {
     "purpose": "Очередь миграции страниц на единый интерфейсный слой",
