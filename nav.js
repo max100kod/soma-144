@@ -3,6 +3,7 @@
    Данные: data/navigation.json (единственный источник истины)
    Стили: встраиваются здесь, палитра Линиария
    Уровни: 1 — разделы, 2 — блок страницы (БЭМ)
+   Принцип P-022: компонент самодостаточен
    ========================================================== */
 (function(){
 'use strict';
@@ -109,7 +110,7 @@ function render(){
     h+='<div class="snav__page">'
       +'<div class="snav__page-logo">'
       +'<span class="snav__page-mark">'+esc(cur.mark||cur.title.charAt(0))+'</span>'
-      +'<span class="snav__page-name">'+esc(cur.title)+'<small>'+esc(cur.page_sub||'')+'</small></span>'
+      +'<span class="snav__page-name">'+esc(cur.title)+(cur.page_sub?'<small>'+esc(cur.page_sub)+'</small>':'')+'</span>'
       +'</div>';
     if(cur.submenu&&cur.submenu.length){
       h+='<div class="snav__page-menu">';
