@@ -2,77 +2,111 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Архонт-фильтр · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-  body{background:#0f172a;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
-  .fade{animation:f .2s ease}
-  @keyframes f{from{opacity:0}to{opacity:1}}
-  .symbol-card{transition:all .2s}
-  .symbol-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(251,191,36,0.15)}
-  .severity-critical{background:#ef4444;color:#fff}
-  .severity-high{background:#f97316;color:#fff}
-  .severity-medium{background:#fbbf24;color:#0f172a}
-  .severity-low{background:#64748b;color:#fff}
+/* ---------- Уникальные стили Архонт-фильтра ---------- */
+.symbol-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
+.symbol-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,165,38,.15)}
+.symbol-card.ritual{border-color:rgba(224,165,38,.3)}
+.symbol-card.ritual:hover{border-color:var(--gold)}
+.symbol-card.marker{border-color:rgba(79,143,123,.3)}
+.symbol-card.marker:hover{border-color:var(--verd)}
+.symbol-glyph{font-size:36px;font-weight:700;font-family:var(--ser)}
+.symbol-glyph.ritual{color:var(--gold-hi)}
+.symbol-glyph.marker{color:var(--verdhi)}
+.symbol-name{font-size:13px;color:var(--cream);font-weight:600}
+.symbol-usage{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.symbol-ontology{font-size:11px;color:var(--muted);line-height:1.5}
+.severity-critical{background:var(--ember);color:#fff}
+.severity-high{background:var(--amber);color:#12100d}
+.severity-medium{background:var(--gold);color:#12100d}
+.severity-low{background:var(--muted);color:#12100d}
+.program-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;margin-bottom:10px}
+.program-card:hover{border-color:var(--ember)}
+.program-name{font-size:14px;color:var(--gold-hi);font-weight:600;margin-bottom:4px}
+.program-desc{font-size:12px;color:var(--cream);line-height:1.6}
+.detector-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;margin-bottom:10px}
+.detector-card:hover{border-color:var(--vio)}
+.detector-name{font-size:14px;color:var(--viohi);font-weight:600;margin-bottom:4px}
+.detector-method{font-size:12px;color:var(--cream);line-height:1.6}
+.matrix-wrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.matrix-tbl{width:100%;border-collapse:collapse;font-size:10px}
+.matrix-tbl th{padding:6px 4px;text-align:center;color:var(--viohi);font-weight:600;white-space:nowrap;background:var(--surface)}
+.matrix-tbl th:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:2;min-width:140px}
+.matrix-tbl td{padding:6px 4px;text-align:center;border-top:1px solid var(--line)}
+.matrix-tbl td:first-child{text-align:left;color:var(--gold-hi);font-weight:600;position:sticky;left:0;background:var(--bg2);white-space:nowrap}
+.matrix-tbl tr:hover td{background:var(--surface2)}
+.matrix-hit{color:#eec978;font-weight:700}
+.matrix-miss{color:var(--dim)}
+.matrix-legend{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:10px;color:var(--dim);flex-wrap:wrap}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<div class="bgfx"></div>
 
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 space-y-8">
+<main class="wrap-wide">
 
-  <header class="space-y-2">
-    <div class="text-xs uppercase tracking-[0.2em] text-teal-400">Семантическое ядро</div>
-    <h1 class="text-3xl md:text-4xl font-bold text-amber-400">Архонт-фильтр v3.7.1</h1>
-    <p id="subtitle" class="text-slate-400 text-sm">Загрузка фильтра…</p>
+  <header style="margin-bottom:24px" class="fade">
+    <div class="sec-head">
+      <span class="sec-tag">Семантическое ядро</span>
+      <span class="sec-title">Архонт-фильтр <span id="version" class="bdg" style="font-size:9px"></span></span>
+    </div>
+    <p class="sec-sub" id="subtitle">Загрузка фильтра…</p>
   </header>
 
-  <!-- СТАТИСТИКА -->
-  <section id="stats" class="grid grid-cols-2 md:grid-cols-5 gap-3 fade"></section>
+  <!-- Статистика -->
+  <section id="stats">
+    <div class="stats cols-5" id="statsRow"></div>
+  </section>
 
-  <!-- ПАНЕЛЬ ВИДОВ -->
-  <section class="bg-slate-800/50 border border-slate-700 rounded-xl p-4">
-    <div class="flex flex-wrap gap-2 items-center">
-      <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Вид</span>
-      <button data-v="symbols" class="vbtn text-xs px-3 py-1 rounded border transition">Символы</button>
-      <button data-v="programs" class="vbtn text-xs px-3 py-1 rounded border transition">Программы</button>
-      <button data-v="detectors" class="vbtn text-xs px-3 py-1 rounded border transition">Детекторы</button>
-      <button data-v="matrix" class="vbtn text-xs px-3 py-1 rounded border transition">Матрица</button>
-      <button onclick="resetFilters()" class="ml-auto text-xs text-slate-500 hover:text-red-400 underline">Сбросить фильтры</button>
+  <!-- Переключатель видов -->
+  <section id="filters">
+    <div class="viewbar">
+      <span class="lbl">Вид</span>
+      <button class="chip" data-v="symbols">Символы</button>
+      <button class="chip" data-v="programs">Программы</button>
+      <button class="chip" data-v="detectors">Детекторы</button>
+      <button class="chip" data-v="matrix">Матрица</button>
+      <button class="btn sm" style="margin-left:auto" onclick="setView('symbols')">Сбросить фильтры</button>
     </div>
   </section>
 
-  <!-- ВЫВОД -->
+  <!-- Вывод -->
   <section id="out" class="fade"></section>
 
-  <p id="honesty" class="text-xs text-slate-600 leading-relaxed"></p>
+  <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
+
 </main>
 
-<footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-  Архонт-фильтр · данные: data/filter.json · состояние вида в URL и браузере
+<footer>
+  <span>Архонт-фильтр · данные: data/filter.json</span>
+  <span>состояние вида в URL и браузере</span>
 </footer>
 
-<!-- МОДАЛКА -->
-<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4">
-  <div class="bg-slate-800 border border-slate-600 rounded-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
-    <div class="sticky top-0 bg-slate-800 border-b border-slate-700 px-5 py-3 flex justify-between items-start gap-4">
-      <h2 id="mTitle" class="text-xl font-bold text-amber-400"></h2>
-      <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+<!-- Модалка -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="mTitle">—</h3>
+      <button class="modal-close" onclick="closeModal('#modal')">✕</button>
     </div>
-    <div id="mBody" class="p-5 space-y-4 text-sm"></div>
+    <div class="modal-body" id="mBody"></div>
   </div>
 </div>
 
 <script>
+'use strict';
+
 /* ============ СОСТОЯНИЕ ============ */
 var DATA = {};
 var VIEW = 'symbols';
-var LS = 'soma144_filter';
 
-function el(id){ return document.getElementById(id); }
-function esc(t){ var d=document.createElement('div'); d.textContent=(t==null?'':String(t)); return d.innerHTML; }
+function catColor(c){ return {cat_history:'#eec978',cat_ontology:'var(--gold-hi)',cat_practice:'var(--verdhi)',cat_projects:'var(--viohi)'}[c]||'var(--dim)'; }
 
 /* ============ ЗАГРУЗКА ============ */
 function load(){
@@ -81,193 +115,168 @@ function load(){
     .then(function(d){
       DATA = d;
       restore();
-      el('honesty').textContent = d.honesty_note || '';
+      $('#honesty').textContent = d.honesty_note || '';
+      $('#version').textContent = 'v' + (d.version || '—');
       bind();
       renderStats();
       render();
     })
     .catch(function(e){
-      el('out').innerHTML = '<div class="bg-red-500/10 border border-red-500/40 rounded-lg p-6 text-sm">'
-        + '<div class="text-red-400 font-bold mb-2">Фильтр не загружен</div>'
-        + '<div class="text-slate-400">'+esc(e.message)+'</div></div>';
-      el('subtitle').textContent = 'Ошибка загрузки';
+      $('#out').innerHTML = '<div class="panel" style="color:var(--ember)">Фильтр не загружен: '+esc(e.message)+'</div>';
+      $('#subtitle').textContent = 'Ошибка загрузки';
     });
 }
 
-/* ============ СОХРАНЕНИЕ СОСТОЯНИЯ ============ */
-function save(){
-  try{ localStorage.setItem(LS, JSON.stringify({view:VIEW})); }catch(e){}
-}
 function restore(){
-  var v = null, m = window.location.search.match(/[?&]view=([^&]+)/);
-  if(m) v = decodeURIComponent(m[1]);
+  var v = getViewFromURL();
   try{
-    var s = localStorage.getItem(LS);
-    if(s){ var d=JSON.parse(s); if(!v && d.view) v=d.view; }
+    var s = STORE.get('soma144_filter_view');
+    if(s) v = s;
   }catch(e){}
-  if(['symbols','programs','detectors','matrix'].indexOf(v)===-1) v='symbols';
+  if(['symbols','programs','detectors','matrix'].indexOf(v)===-1) v = 'symbols';
   VIEW = v;
+}
+
+function save(){
+  try{ STORE.set('soma144_filter_view', VIEW); }catch(e){}
 }
 
 /* ============ СТАТИСТИКА ============ */
 function renderStats(){
-  var ra = DATA.semantic_mapping.ritual_anchors.length;
-  var tm = DATA.semantic_mapping.type_markers.length;
-  var ap = DATA.archontic_programs.length;
-  var dt = DATA.detectors.length;
-  var h = '';
-  h += statCard('Ритуальные якоря', ra, 'text-amber-400');
-  h += statCard('Маркеры типов', tm, 'text-teal-400');
-  h += statCard('Архонтные программы', ap, 'text-red-400');
-  h += statCard('Детекторы', dt, 'text-violet-400');
-  h += statCard('Запрещённые', DATA.prohibited.length, 'text-slate-400');
-  el('stats').innerHTML = h;
-  el('subtitle').innerHTML = 'Версия <b class="text-amber-400">'+esc(DATA.version)+'</b> · '
-    + '<b class="text-teal-400">'+(ra+tm)+'</b> символов · '
-    + '<b class="text-red-400">'+ap+'</b> программ · '
-    + '<b class="text-violet-400">'+dt+'</b> детекторов';
-}
-
-function statCard(label, count, cls){
-  return '<div class="bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-center">'
-       + '<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">'+label+'</div>'
-       + '<div class="text-2xl font-bold '+cls+'">'+count+'</div></div>';
+  var ra = DATA.semantic_mapping ? DATA.semantic_mapping.ritual_anchors.length : 0;
+  var tm = DATA.semantic_mapping ? DATA.semantic_mapping.type_markers.length : 0;
+  var ap = DATA.archontic_programs ? DATA.archontic_programs.length : 0;
+  var dt = DATA.detectors ? DATA.detectors.length : 0;
+  $('#statsRow').innerHTML = 
+      renderStat('Ритуальные якоря', ra, 'var(--gold-hi)')
+    + renderStat('Маркеры типов', tm, 'var(--verdhi)')
+    + renderStat('Архонтные программы', ap, '#eec978')
+    + renderStat('Детекторы', dt, 'var(--viohi)')
+    + renderStat('Запрещённые', DATA.prohibited ? DATA.prohibited.length : 0, 'var(--dim)');
+  $('#subtitle').innerHTML = 'Версия <b style="color:var(--gold-hi)">'+esc(DATA.version||'—')+'</b> · '
+    + '<b style="color:var(--verdhi)">'+(ra+tm)+'</b> символов · '
+    + '<b style="color:#eec978">'+ap+'</b> программ · '
+    + '<b style="color:var(--viohi)">'+dt+'</b> детекторов';
 }
 
 /* ============ ВИДЫ ============ */
 function setView(v){
   VIEW = v;
-  var url = window.location.pathname + '?view=' + v;
-  if(window.history && window.history.replaceState) window.history.replaceState({},'',url);
-  markViewButtons(); render(); save();
-  window.dispatchEvent(new Event('navrefresh'));
+  syncViewToURL(VIEW);
+  render();
+  markView();
+  save();
 }
 
-function markViewButtons(){
-  var b = document.querySelectorAll('.vbtn'), i, on;
-  for(i=0;i<b.length;i++){
-    on = b[i].getAttribute('data-v')===VIEW;
-    b[i].className = 'vbtn text-xs px-3 py-1 rounded border transition ' +
-      (on ? 'bg-amber-400 text-slate-900 border-amber-400 font-semibold'
-          : 'bg-slate-900 text-slate-400 border-slate-600 hover:text-amber-400');
-  }
+function markView(){
+  $$('.viewbar .chip').forEach(function(b){
+    var on = b.getAttribute('data-v')===VIEW;
+    b.className = 'chip'+(on?' on':'');
+  });
 }
-
-function resetFilters(){ setView('symbols'); }
 
 /* ============ СИМВОЛЫ ============ */
 function renderSymbols(){
-  var ra = DATA.semantic_mapping.ritual_anchors;
-  var tm = DATA.semantic_mapping.type_markers;
+  var ra = DATA.semantic_mapping ? DATA.semantic_mapping.ritual_anchors : [];
+  var tm = DATA.semantic_mapping ? DATA.semantic_mapping.type_markers : [];
   var h = '';
   
-  h += '<div class="mb-6">'
-    +  '<h2 class="text-xl font-bold text-amber-400 mb-3">9 ритуальных якорей</h2>'
-    +  '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">';
+  h += '<div style="margin-bottom:20px">'
+    +  '<h3 style="color:var(--gold-hi);font-size:16px;margin-bottom:10px">9 ритуальных якорей</h3>'
+    +  '<div class="cards-grid cols-3">';
   for(var i=0;i<ra.length;i++){
-    h += symbolCard(ra[i], 'amber');
+    h += symbolCard(ra[i], 'ritual');
   }
   h += '</div></div>';
   
   h += '<div>'
-    +  '<h2 class="text-xl font-bold text-teal-400 mb-3">9 маркеров типов</h2>'
-    +  '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">';
+    +  '<h3 style="color:var(--verdhi);font-size:16px;margin-bottom:10px">9 маркеров типов</h3>'
+    +  '<div class="cards-grid cols-3">';
   for(var j=0;j<tm.length;j++){
-    h += symbolCard(tm[j], 'teal');
+    h += symbolCard(tm[j], 'marker');
   }
   h += '</div></div>';
   
   return h;
 }
 
-function symbolCard(s, color){
-  var cls = color==='amber' ? 'border-amber-500/30 hover:border-amber-400' : 'border-teal-500/30 hover:border-teal-400';
-  var txt = color==='amber' ? 'text-amber-400' : 'text-teal-400';
-  return '<div onclick="openSymbol(\''+esc(s.symbol)+'\')" class="symbol-card cursor-pointer bg-slate-800/50 border '+cls+' rounded-xl p-4 space-y-2">'
-    +  '<div class="flex items-center gap-3">'
-    +  '<div class="text-4xl '+txt+' font-bold">'+esc(s.symbol)+'</div>'
-    +  '<div class="flex-1 min-w-0">'
-    +  '<div class="font-bold text-slate-200">'+esc(s.name)+'</div>'
-    +  '<div class="text-[10px] uppercase tracking-wider text-slate-500">'+esc(s.usage)+'</div>'
-    +  '</div></div>'
-    +  '<div class="text-xs text-slate-400 leading-relaxed">'+esc(s.ontology)+'</div>'
-    +  (s.gloss_disambig?'<div class="text-[10px] text-violet-400 italic">дизамбиг: '+esc(s.gloss_disambig)+'</div>':'')
+function symbolCard(s, type){
+  return '<div class="symbol-card '+type+'" onclick="openSymbol(\''+esc(s.symbol)+'\')">'
+    +  '<div class="symbol-glyph '+type+'">'+esc(s.symbol)+'</div>'
+    +  '<div><div class="symbol-name">'+esc(s.name)+'</div>'
+    +  '<div class="symbol-usage">'+esc(s.usage)+'</div></div>'
+    +  '<div class="symbol-ontology">'+esc(s.ontology)+'</div>'
+    +  (s.gloss_disambig?'<div class="tiny text-dim" style="font-style:italic">дизамбиг: '+esc(s.gloss_disambig)+'</div>':'')
     +  '</div>';
 }
 
 /* ============ ПРОГРАММЫ ============ */
 function renderPrograms(){
-  var ap = DATA.archontic_programs;
-  var h = '<div class="space-y-3">';
+  var ap = DATA.archontic_programs || [];
+  var h = '';
   for(var i=0;i<ap.length;i++){
     var p = ap[i];
-    h += '<div onclick="openProgram(\''+esc(p.id)+'\')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-red-400 rounded-xl p-4 transition space-y-2">'
-      +  '<div class="flex items-start justify-between gap-3">'
-      +  '<div class="flex-1 min-w-0">'
-      +  '<div class="flex items-center gap-2 flex-wrap mb-1">'
-      +  '<span class="severity-'+p.severity+' text-[10px] px-2 py-0.5 rounded font-bold uppercase">'+esc(p.severity)+'</span>'
-      +  '<span class="text-xs text-slate-500 font-mono">'+esc(p.id)+'</span>'
+    h += '<div class="program-card" onclick="openProgram(\''+esc(p.id)+'\')">'
+      +  '<div class="flex justify-between" style="align-items:center;gap:8px;margin-bottom:6px">'
+      +  '<div class="flex" style="align-items:center;gap:8px">'
+      +  '<span class="pill severity-'+p.severity+'" style="font-size:9px;padding:3px 8px">'+esc(p.severity.toUpperCase())+'</span>'
+      +  '<span class="bdg" style="font-size:9px">'+esc(p.id)+'</span>'
       +  '</div>'
-      +  '<div class="font-bold text-amber-400">'+esc(p.name)+'</div>'
+      +  '<span class="tiny text-dim">'+p.detected_by.length+' детектор'+(p.detected_by.length===1?'':'а')+'</span>'
       +  '</div>'
-      +  '<div class="text-xs text-slate-500 shrink-0">'+p.detected_by.length+' детектор'+(p.detected_by.length===1?'':'а')+'</div>'
-      +  '</div>'
-      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(p.description)+'</div>'
+      +  '<div class="program-name">'+esc(p.name)+'</div>'
+      +  '<div class="program-desc">'+esc(p.description)+'</div>'
       +  '</div>';
   }
-  return h+'</div>';
+  return h;
 }
 
 /* ============ ДЕТЕКТОРЫ ============ */
 function renderDetectors(){
-  var dt = DATA.detectors;
-  var h = '<div class="space-y-3">';
+  var dt = DATA.detectors || [];
+  var h = '';
   for(var i=0;i<dt.length;i++){
     var d = dt[i];
-    h += '<div onclick="openDetector(\''+esc(d.id)+'\')" class="cursor-pointer bg-slate-800/50 border border-slate-700 hover:border-violet-400 rounded-xl p-4 transition space-y-2">'
-      +  '<div class="flex items-start justify-between gap-3">'
-      +  '<div class="flex-1 min-w-0">'
-      +  '<div class="flex items-center gap-2 mb-1">'
-      +  '<span class="text-xs text-slate-500 font-mono">'+esc(d.id)+'</span>'
+    var targets = d.target.split(',').length;
+    h += '<div class="detector-card" onclick="openDetector(\''+esc(d.id)+'\')">'
+      +  '<div class="flex justify-between" style="align-items:center;gap:8px;margin-bottom:6px">'
+      +  '<span class="bdg" style="font-size:9px">'+esc(d.id)+'</span>'
+      +  '<span class="tiny text-dim">'+targets+' программ</span>'
       +  '</div>'
-      +  '<div class="font-bold text-violet-400">'+esc(d.name)+'</div>'
-      +  '</div>'
-      +  '<div class="text-xs text-slate-500 shrink-0">'+d.target.split(',').length+' программ</div>'
-      +  '</div>'
-      +  '<div class="text-sm text-slate-300 leading-relaxed">'+esc(d.method)+'</div>'
+      +  '<div class="detector-name">'+esc(d.name)+'</div>'
+      +  '<div class="detector-method">'+esc(d.method)+'</div>'
       +  '</div>';
   }
-  return h+'</div>';
+  return h;
 }
 
 /* ============ МАТРИЦА ============ */
 function renderMatrix(){
-  var ap = DATA.archontic_programs;
-  var dt = DATA.detectors;
+  var ap = DATA.archontic_programs || [];
+  var dt = DATA.detectors || [];
   
-  var h = '<div class="bg-slate-800/40 border border-slate-700 rounded-xl overflow-x-auto">'
-    +  '<table class="w-full text-xs">'
-    +  '<thead class="bg-slate-700/50">'
-    +  '<tr><th class="px-2 py-2 text-left text-slate-400 sticky left-0 bg-slate-700/50 z-10">Программа \\ Детектор</th>';
+  var h = '<div class="matrix-wrap">'
+    +  '<table class="matrix-tbl">'
+    +  '<thead><tr><th>Программа \\ Детектор</th>';
   for(var j=0;j<dt.length;j++){
-    h += '<th class="px-2 py-2 text-center text-violet-400 whitespace-nowrap">'+esc(dt[j].id)+'</th>';
+    h += '<th>'+esc(dt[j].id)+'</th>';
   }
   h += '</tr></thead><tbody>';
   
   for(var i=0;i<ap.length;i++){
-    h += '<tr class="border-t border-slate-700/50">';
-    h += '<td class="px-2 py-2 text-amber-400 font-medium sticky left-0 bg-slate-800/80 backdrop-blur whitespace-nowrap">'+esc(ap[i].name)+'</td>';
+    h += '<tr>';
+    h += '<td>'+esc(ap[i].name)+'</td>';
     for(var k=0;k<dt.length;k++){
       var hit = ap[i].detected_by.indexOf(dt[k].id) !== -1;
-      h += '<td class="px-2 py-2 text-center '+(hit?'text-red-400 font-bold':'text-slate-700')+'">'+(hit?'●':'·')+'</td>';
+      h += '<td class="'+(hit?'matrix-hit':'matrix-miss')+'">'+(hit?'●':'·')+'</td>';
     }
     h += '</tr>';
   }
   
   h += '</tbody></table></div>'
-    +  '<div class="mt-4 text-xs text-slate-500">'
-    +  '<span class="text-red-400 font-bold">●</span> — программа обнаруживается этим детектором · '
-    +  '<span class="text-slate-700">·</span> — не обнаруживается'
+    +  '<div class="matrix-legend">'
+    +  '<span><span class="matrix-hit">●</span> — программа обнаруживается этим детектором</span>'
+    +  '<span><span class="matrix-miss">·</span> — не обнаруживается</span>'
     +  '</div>';
   
   return h;
@@ -275,79 +284,102 @@ function renderMatrix(){
 
 function render(){
   var map = {symbols:renderSymbols, programs:renderPrograms, detectors:renderDetectors, matrix:renderMatrix};
-  el('out').innerHTML = (map[VIEW]||renderSymbols)();
+  $('#out').innerHTML = (map[VIEW]||renderSymbols)();
 }
 
 /* ============ МОДАЛКИ ============ */
 function openSymbol(sym){
-  var all = DATA.semantic_mapping.ritual_anchors.concat(DATA.semantic_mapping.type_markers);
-  var s = all.find(function(x){ return x.symbol===sym; });
+  var all = [];
+  if(DATA.semantic_mapping){
+    all = (DATA.semantic_mapping.ritual_anchors||[]).concat(DATA.semantic_mapping.type_markers||[]);
+  }
+  var s = null;
+  for(var i=0;i<all.length;i++){
+    if(all[i].symbol===sym){ s = all[i]; break; }
+  }
   if(!s) return;
-  el('mTitle').textContent = s.symbol + ' · ' + s.name;
-  el('mBody').innerHTML = 
-    '<div class="text-6xl text-amber-400 font-bold text-center py-4">'+esc(s.symbol)+'</div>'
-    + '<div class="space-y-3">'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">Название</div><div class="text-slate-200">'+esc(s.name)+'</div></div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">Тип использования</div><div class="text-slate-300">'+esc(s.usage)+'</div></div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">Онтологическое определение</div><div class="text-slate-300 leading-relaxed">'+esc(s.ontology)+'</div></div>'
-    + (s.gloss_disambig?'<div><div class="text-[10px] uppercase tracking-wider text-violet-400 mb-1">Дизамбиг</div><div class="text-slate-300 italic">'+esc(s.gloss_disambig)+'</div></div>':'')
-    + '</div>';
-  showModal();
+  $('#mTitle').textContent = s.symbol + ' · ' + s.name;
+  
+  function row(label, val){
+    if(!val) return '';
+    return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
+  }
+  
+  $('#mBody').innerHTML = 
+      '<div style="text-align:center;padding:20px 0"><span style="font-size:64px;color:var(--gold-hi);font-family:var(--ser)">'+esc(s.symbol)+'</span></div>'
+    + row('Название', esc(s.name))
+    + row('Тип использования', esc(s.usage))
+    + row('Онтологическое определение', '<span style="line-height:1.7">'+esc(s.ontology)+'</span>')
+    + (s.gloss_disambig?row('Дизамбиг', '<span style="font-style:italic">'+esc(s.gloss_disambig)+'</span>'):'');
+  openModal('#modal');
 }
 
 function openProgram(id){
-  var p = DATA.archontic_programs.find(function(x){ return x.id===id; });
-  if(!p) return;
-  el('mTitle').textContent = p.name;
-  var detHtml = '';
-  for(var i=0;i<p.detected_by.length;i++){
-    var d = DATA.detectors.find(function(x){ return x.id===p.detected_by[i]; });
-    detHtml += '<span class="text-xs px-2 py-1 bg-violet-500/20 border border-violet-500/40 rounded text-violet-300">'+esc(p.detected_by[i])+(d?' · '+esc(d.name):'')+'</span> ';
+  var p = null;
+  var ap = DATA.archontic_programs || [];
+  for(var i=0;i<ap.length;i++){
+    if(ap[i].id===id){ p = ap[i]; break; }
   }
-  el('mBody').innerHTML = 
-    '<div class="flex flex-wrap gap-2 mb-3">'
-    + '<span class="severity-'+p.severity+' text-xs px-2 py-1 rounded font-bold uppercase">'+esc(p.severity)+'</span>'
-    + '<span class="text-xs text-slate-500 font-mono">'+esc(p.id)+'</span>'
+  if(!p) return;
+  $('#mTitle').textContent = p.name;
+  
+  var detHtml = '';
+  for(var j=0;j<p.detected_by.length;j++){
+    var d = null;
+    var dt = DATA.detectors || [];
+    for(var k=0;k<dt.length;k++){
+      if(dt[k].id===p.detected_by[j]){ d = dt[k]; break; }
+    }
+    detHtml += '<span class="pill" style="background:rgba(155,127,196,.15);border-color:var(--vio);color:var(--viohi)">'+esc(p.detected_by[j])+(d?' · '+esc(d.name):'')+'</span> ';
+  }
+  
+  $('#mBody').innerHTML = 
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">'
+    + '<span class="pill severity-'+p.severity+'">'+esc(p.severity.toUpperCase())+'</span>'
+    + '<span class="bdg">'+esc(p.id)+'</span>'
     + '</div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">Описание</div><div class="text-slate-300 leading-relaxed">'+esc(p.description)+'</div></div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Обнаруживается детекторами</div><div class="flex flex-wrap gap-2">'+detHtml+'</div></div>';
-  showModal();
+    + '<div class="m-row"><div class="m-lbl">Описание</div><div class="m-val" style="line-height:1.7">'+esc(p.description)+'</div></div>'
+    + '<div class="m-row"><div class="m-lbl">Обнаруживается детекторами</div><div class="m-val"><div class="evt-links">'+detHtml+'</div></div></div>';
+  openModal('#modal');
 }
 
 function openDetector(id){
-  var d = DATA.detectors.find(function(x){ return x.id===id; });
+  var d = null;
+  var dt = DATA.detectors || [];
+  for(var i=0;i<dt.length;i++){
+    if(dt[i].id===id){ d = dt[i]; break; }
+  }
   if(!d) return;
-  el('mTitle').textContent = d.name;
+  $('#mTitle').textContent = d.name;
+  
   var targets = d.target.split(',').map(function(t){ return t.trim(); });
   var progsHtml = '';
-  for(var i=0;i<targets.length;i++){
-    var p = DATA.archontic_programs.find(function(x){ return x.name===targets[i]; });
+  for(var j=0;j<targets.length;j++){
+    var p = null;
+    var ap = DATA.archontic_programs || [];
+    for(var k=0;k<ap.length;k++){
+      if(ap[k].name===targets[j]){ p = ap[k]; break; }
+    }
     if(p){
-      progsHtml += '<div class="flex items-center gap-2 py-1">'
-        + '<span class="severity-'+p.severity+' text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">'+esc(p.severity)+'</span>'
-        + '<span class="text-amber-400 text-sm">'+esc(p.name)+'</span>'
+      progsHtml += '<div class="flex" style="align-items:center;gap:8px;margin-bottom:6px">'
+        + '<span class="pill severity-'+p.severity+'" style="font-size:8px;padding:2px 6px">'+esc(p.severity.toUpperCase())+'</span>'
+        + '<span style="font-size:12px;color:var(--gold-hi)">'+esc(p.name)+'</span>'
         + '</div>';
     }
   }
-  el('mBody').innerHTML = 
-    '<div class="text-xs text-slate-500 font-mono mb-3">'+esc(d.id)+'</div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-1">Метод</div><div class="text-slate-300 leading-relaxed">'+esc(d.method)+'</div></div>'
-    + '<div><div class="text-[10px] uppercase tracking-wider text-teal-400 mb-2">Обнаруживаемые программы ('+targets.length+')</div>'
-    + '<div class="space-y-1">'+progsHtml+'</div></div>';
-  showModal();
+  
+  $('#mBody').innerHTML = 
+      '<div class="bdg" style="display:inline-block;margin-bottom:14px">'+esc(d.id)+'</div>'
+    + '<div class="m-row"><div class="m-lbl">Метод</div><div class="m-val" style="line-height:1.7">'+esc(d.method)+'</div></div>'
+    + '<div class="m-row"><div class="m-lbl">Обнаруживаемые программы ('+targets.length+')</div><div class="m-val">'+progsHtml+'</div></div>';
+  openModal('#modal');
 }
-
-function showModal(){ el('modal').classList.remove('hidden'); el('modal').classList.add('flex'); }
-function closeModal(){ el('modal').classList.add('hidden'); el('modal').classList.remove('flex'); }
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
-  var b=document.querySelectorAll('.vbtn'), i;
-  for(i=0;i<b.length;i++){
-    b[i].addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
-  }
-  el('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  $$('.viewbar .chip').forEach(function(b){
+    b.addEventListener('click', function(){ setView(this.getAttribute('data-v')); });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', load);
