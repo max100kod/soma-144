@@ -6,38 +6,10 @@
 <title>Онтокартотека · Соборное Тело</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%D4%B1</text></svg>">
 <link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
 <script src="nav.js" defer></script>
 <style>
-body{background:var(--bg);color:var(--cream);font-family:var(--san);min-height:100vh;overflow-x:hidden}
-.wrap{max-width:1200px;margin:0 auto;padding:24px 22px 60px}
-section{margin-bottom:24px}
-.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.sec-tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--verdhi);border:1px solid rgba(79,143,123,.45);padding:3px 9px;border-radius:999px}
-.sec-title{font-family:var(--ser);font-size:22px;color:var(--gold-hi);letter-spacing:.02em}
-.sec-sub{font-size:12px;color:var(--dim)}
-.fade{animation:rise .25s ease both}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:640px){.stats-row{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
-.stat b{display:block;font-family:var(--ser);font-size:19px;color:var(--gold-hi);line-height:1.1}
-.stat small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.filters{display:grid;grid-template-columns:1fr 160px 140px;gap:10px;margin-bottom:12px}
-@media(max-width:768px){.filters{grid-template-columns:1fr}}
-.viewbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.viewbar .lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:4px}
-.tnode{padding:6px 8px;border-radius:9px;cursor:pointer;transition:.14s;display:flex;align-items:center;gap:8px}
-.tnode:hover{background:var(--surface2)}
-.tnode .arr{font-size:10px;color:var(--gold);width:14px;flex:none;text-align:center}
-.tnode .nm{font-size:13px;color:var(--cream);font-family:var(--ser)}
-.tnode .cnt{font-size:10px;color:var(--dim);font-family:var(--mono)}
-.tleaf{padding:6px 8px;border-radius:9px;cursor:pointer;transition:.14s;display:flex;align-items:flex-start;gap:8px}
-.tleaf:hover{background:var(--surface2)}
-.tleaf .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;margin-top:5px}
-.tleaf .nm{flex:1;font-size:12px;color:var(--gold-hi);line-height:1.4;min-width:0}
-.tleaf .nm small{display:block;font-size:10px;color:var(--dim);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tleaf .tp{font-size:10px;color:var(--verdhi);flex:none}
-.tleaf .pu{font-size:10px;color:var(--muted);flex:none;width:40px;text-align:right}
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+/* ---------- Уникальные стили Онтокартотеки ---------- */
 .ocard{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px}
 .ocard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,165,38,.12)}
 .ocard .o-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -48,7 +20,6 @@ section{margin-bottom:24px}
 .ocard .o-bot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
 .ocard .o-id{font-size:9px;color:var(--dim);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ocard .o-anchor{font-size:16px;color:var(--gold);flex:none;margin-left:8px}
-.tblwrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
 .type-group{margin-bottom:16px}
 .type-group-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .type-group-head .tg-name{font-family:var(--ser);font-size:14px;color:var(--verdhi);font-weight:600}
@@ -57,22 +28,6 @@ section{margin-bottom:24px}
 .type-item:hover{background:var(--surface2)}
 .type-item .ti-name{font-size:12px;color:var(--gold-hi)}
 .type-item .ti-pu{font-size:11px;color:var(--muted);flex:none}
-.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(6,5,3,.84);backdrop-filter:blur(6px);display:none;justify-content:center;align-items:flex-start;padding:110px 14px 40px;overflow-y:auto}
-.modal-overlay.open{display:flex}
-.modal-box{width:min(640px,100%);background:linear-gradient(180deg,var(--surface),#151108);border:1px solid var(--gold);border-radius:15px;flex:none}.modal-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(23,19,11,.98);border-radius:15px 15px 0 0}
-.modal-head h3{font-family:var(--ser);font-size:16px;color:var(--gold-hi);flex:1}
-.modal-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;font-size:14px}
-.modal-close:hover{border-color:var(--ember);color:#eec978}
-.modal-body{padding:16px 18px 19px}
-.m-row{margin-bottom:12px}
-.m-row .m-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.m-row .m-val{font-size:13px;color:var(--cream);line-height:1.6}
-.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-@media(max-width:480px){.m-grid{grid-template-columns:1fr}}
-.m-note{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
-.m-note b{color:var(--cream)}
-.empty{font-size:12px;color:var(--dim);font-style:italic;text-align:center;padding:40px 0}
-footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -89,7 +44,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color
   </header>
 
   <section id="stats">
-    <div class="stats-row" id="statsRow"></div>
+    <div class="stats" id="statsRow"></div>
   </section>
 
   <section id="filters">
@@ -109,13 +64,13 @@ footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color
       <button class="chip" data-v="cards">Картотека</button>
       <button class="chip" data-v="table">Реестр</button>
       <button class="chip" data-v="types">По типам</button>
-      <button class="btn" style="margin-left:auto;padding:6px 14px;font-size:11px" onclick="resetFilters()">Сбросить фильтры</button>
+      <button class="btn sm" style="margin-left:auto" onclick="resetFilters()">Сбросить фильтры</button>
     </div>
   </section>
 
   <section id="out" class="fade"></section>
 
-  <p id="honesty" style="font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:20px"></p>
+  <p id="honesty" class="tiny text-dim" style="line-height:1.5;margin-top:20px"></p>
 
 </main>
 
@@ -129,7 +84,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color
   <div class="modal-box">
     <div class="modal-head">
       <h3 id="mTitle">—</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal('#modal')">✕</button>
     </div>
     <div class="modal-body" id="mBody"></div>
   </div>
@@ -137,10 +92,6 @@ footer{max-width:1200px;margin:0 auto;padding:0 22px 40px;font-size:10.5px;color
 
 <script>
 'use strict';
-var $=function(s){return document.querySelector(s)};
-var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function purityNum(p){var n=parseFloat(String(p||'0'));return isNaN(n)?0:n;}
 
 /* ============ СОСТОЯНИЕ ============ */
 var ALL=[];
@@ -151,23 +102,17 @@ var META={};
 var LS='soma144_registry';
 
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify({view:VIEW,open:OPEN}));}catch(e){}
+  try{STORE.set(LS,JSON.stringify({view:VIEW,open:OPEN}));}catch(e){}
 }
 function restore(){
-  var v=null,m=window.location.search.match(/[?&]view=([^&]+)/);
-  if(m)v=decodeURIComponent(m[1]);
+  var v=getViewFromURL();
   try{
-    var s=localStorage.getItem(LS);
+    var s=STORE.get(LS);
     if(s){var d=JSON.parse(s);if(!v&&d.view)v=d.view;if(d.open)OPEN=d.open;}
   }catch(e){}
   if(['tree','cards','table','types'].indexOf(v)===-1)v='tree';
   VIEW=v;
-  syncURL();
-}
-function syncURL(){
-  var url=window.location.pathname+'?view='+VIEW;
-  if(window.history&&window.history.replaceState)window.history.replaceState({},'',url);
-  window.dispatchEvent(new Event('navrefresh'));
+  syncViewToURL(VIEW);
 }
 
 /* ============ ЗАГРУЗКА ============ */
@@ -211,23 +156,20 @@ function apply(){
     return true;
   });
   if(q)expandAll(true);
-  renderStats(q);
+  renderStats();
   render();
   markView();
   save();
 }
 
-function renderStats(q){
+function renderStats(){
   var total=META.total_cards||ALL.length;
   $('#subtitle').innerHTML='В каталоге <b style="color:var(--gold-hi)">'+ALL.length+'</b> карт · заявлено в ядре <b style="color:var(--cream)">'+total+'</b>';
   $('#statsRow').innerHTML=
-      stat('Показано',SHOWN.length,'var(--verdhi)')
-    + stat('В каталоге',ALL.length,'var(--gold-hi)')
-    + stat('Заявлено',total,'var(--cream)')
-    + stat('Не каталогизировано',Math.max(0,total-ALL.length),'var(--dim)');
-}
-function stat(label,count,cls){
-  return '<div class="stat"><b style="color:'+cls+'">'+count+'</b><small>'+label+'</small></div>';
+      renderStat('Показано',SHOWN.length,'var(--verdhi)')
+    + renderStat('В каталоге',ALL.length,'var(--gold-hi)')
+    + renderStat('Заявлено',total,'var(--cream)')
+    + renderStat('Не каталогизировано',Math.max(0,total-ALL.length),'var(--dim)');
 }
 
 function markView(){
@@ -239,7 +181,7 @@ function markView(){
 
 function setView(v){
   VIEW=v;
-  syncURL();
+  syncViewToURL(VIEW);
   render();
   markView();
   save();
@@ -347,10 +289,10 @@ function renderTable(){
      +'</thead><tbody>',i,c;
   for(i=0;i<SHOWN.length;i++){
     c=SHOWN[i];
-    h+='<tr onclick="openCard('+i+')" style="cursor:pointer">'
-      +'<td><div style="color:var(--gold-hi)">'+esc(c.name)+'</div><div style="font-size:9px;color:var(--dim);font-family:var(--mono)">'+esc(c.id)+'</div></td>'
+    h+='<tr class="clickable" onclick="openCard('+i+')">'
+      +'<td><div style="color:var(--gold-hi)">'+esc(c.name)+'</div><div class="tiny text-dim mono">'+esc(c.id)+'</div></td>'
       +'<td style="color:var(--verdhi);font-size:11px">'+esc(c.type||'')+'</td>'
-      +'<td style="font-size:11px;color:var(--muted)">'+esc(c.category||'')+'</td>'
+      +'<td class="small text-muted">'+esc(c.category||'')+'</td>'
       +'<td style="text-align:right;font-size:11px;color:var(--cream)">'+esc(c.purity||'')+'</td>'
       +'<td style="text-align:center;color:var(--gold)">'+esc(c.armenian_anchor||'')+'</td>'
       +'</tr>';
@@ -397,7 +339,7 @@ function openCard(i){
     return '<div class="m-row"><div class="m-lbl">'+label+'</div><div class="m-val">'+val+'</div></div>';
   }
   $('#mBody').innerHTML=
-      row('ID','<span style="font-family:var(--mono);font-size:11px">'+esc(c.id)+'</span>')
+      row('ID','<span class="mono small">'+esc(c.id)+'</span>')
     +'<div class="m-grid">'
     +row('Тип',esc(c.type))
     +row('Чистота','<span style="color:var(--verdhi);font-weight:600">'+esc(c.purity)+'</span>')
@@ -409,9 +351,8 @@ function openCard(i){
     +row('Армянский якорь','<span style="font-size:20px;color:var(--gold)">'+esc(c.armenian_anchor)+'</span>')
     +'</div>'
     +'<div class="m-note"><b>Полный онтопаспорт:</b> не загружен в каталог. Запись содержит только карточные поля. Развёртка 12 разделов требует модерации по принципу <span style="color:var(--gold-hi)">#ПРИНЦИП_АВТОРАЗВЕРТКА_С_МОДЕРАЦИЕЙ_01</span>.</div>';
-  $('#modal').classList.add('open');
+  openModal('#modal');
 }
-function closeModal(){$('#modal').classList.remove('open');}
 
 /* ============ СОБЫТИЯ ============ */
 function bind(){
@@ -421,8 +362,6 @@ function bind(){
   $$('.viewbar .chip').forEach(function(b){
     b.addEventListener('click',function(){setView(this.getAttribute('data-v'));});
   });
-  $('#modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 }
 
 document.addEventListener('DOMContentLoaded',load);
