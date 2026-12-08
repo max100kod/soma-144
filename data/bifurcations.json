@@ -1,14 +1,798 @@
 {
   "name": "bifurcations",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "timestamp": "2026-12-07T00:00:00Z",
-  "description": "Единый реестр всех узлов-бифуркаций. Каждая бифуркация имеет одно ядро (essence) и множество прочтений (readings) в зависимости от линии.",
+  "description": "Единый реестр всех узлов-бифуркаций. Каждая бифуркация имеет одно ядро (essence) и множество прочтений (readings) в зависимости от линии. Еврейская линия содержит 13 бифуркаций с точками верификации (пророчество → исполнение). Все бифуркации еврейской линии предопределены (заложенный сценарий).",
   "core_reference": "онтологическое_ядро_v2.70.json",
   "bifurcations": [
     {
+      "id": "BIF_HEB_001",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~2000 до н.э.",
+      "sort": -2000,
+      "title": "Призвание Авраама",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.95,
+      "depth": 4,
+      "tribe": "judah",
+      "apostle": "petr",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Бог призывает Аврама из Ура Халдейского: 'Пойди из земли твоей... в землю, которую Я укажу тебе' (Быт 12:1). Начало завета с Богом.",
+        "core": "Первый диалог с Богом — точка, где начинается заложенный сценарий. Вера как ответ на призыв, не как заслуга.",
+        "bifurcation_point": "Остаться в Уре (язычество, стабильность) vs пойти в неизвестность (завет, обетование).",
+        "alt": "Отказ от призыва — продолжение языческой жизни в Уре, без онтологической траектории.",
+        "question": "Слышишь ли ты призыв, который требует уйти из зоны комфорта в неизвестность?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как начало заложенного сценария: Бог избирает, человек отвечает верой. Это не самодеятельность, а реализация онтологического плана.",
+          "depth": 0.95,
+          "clarity": 0.98,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — призыв как начало предопределённой траектории."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_001_A",
+          "label": "Без призыва",
+          "scenario": "Аврам остаётся в Уре — языческая жизнь без онтологической траектории. Нет завета, нет народа, нет истории.",
+          "archontic_program": "attention_fragmentation",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "right",
+          "visual_color": "#6b6257"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "В тебе благословятся все племена земные (Быт 12:3)",
+          "fulfillment": "Христос — семя Авраама, через Него благословение всем народам (Гал 3:16)",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "crystallization",
+        "gradient_weight": 1.0,
+        "stage_boundary": false
+      },
+      "cards": ["#ПРИНЦИП_001"],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_002",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~1800 до н.э.",
+      "sort": -1800,
+      "title": "Исаак и Исмаил: разделение",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "andrey",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Агарь, рабыня Сарры, рождает Исмаила. Позже Сарра рождает Исаака. Разделение: 'Изгони рабу и сына её' (Быт 21:10).",
+        "core": "Два семени — два пути. Обетование через Исаака, не через Исмаила. Разделение как онтологический выбор.",
+        "bifurcation_point": "Признать обоих сыновей наследниками vs различить семя обетования (Исаак) и семя плоти (Исмаил).",
+        "alt": "Объединение двух семян — смешение онтологической траектории с языческой.",
+        "question": "Различаешь ли ты семя обетования от семени плоти в своей жизни?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как онтологическое различение: два семени, два пути. Исмаил — начало другой линии (арабы/ислам).",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — разделение как онтологический выбор."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_002_A",
+          "label": "Объединение семян",
+          "scenario": "Признание Исмаила и Исаака равными наследниками — смешение онтологической траектории с языческой. Потеря различения.",
+          "archontic_program": "relativism_trap",
+          "outcome_if_chosen": "fragmentation",
+          "visual_direction": "down",
+          "visual_color": "#c4553d"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Исмаил будет между людьми, как дикий осёл (Быт 16:12)",
+          "fulfillment": "Арабские народы — кочевники, независимые, воинственные",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.9,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_003",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~1300 до н.э.",
+      "sort": -1300,
+      "title": "Исход из Египта",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.9,
+      "depth": 4,
+      "tribe": "simeon",
+      "apostle": "jakovz",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Моисей выводит израильтян из египетского рабства. Десять казней, переход через Красное море, получение Закона на Синае.",
+        "core": "Исход как онтологический паттерн: освобождение от дома рабства (Египет) для служения Богу. Не просто политическое освобождение, а онтологический переход.",
+        "bifurcation_point": "Остаться в Египте (рабство, стабильность) vs пойти в пустыню (свобода, испытание).",
+        "alt": "Отказ от исхода — продолжение рабства в Египте, без онтологической траектории.",
+        "question": "Из какого 'Египта' ты должен выйти — что держит тебя в рабстве?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как архетип исхода: освобождение от рабства для служения. Это не конец, а начало — пустыня как испытание перед землёй обетованной.",
+          "depth": 0.95,
+          "clarity": 0.98,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — исход как онтологический переход."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_003_A",
+          "label": "Остаться в Египте",
+          "scenario": "Израиль остаётся в Египте — рабство продолжается. Нет Закона, нет завета, нет земли обетованной.",
+          "archontic_program": "debt_economy",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "right",
+          "visual_color": "#6b6257"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Я Господь Бог твой, Который вывел тебя из земли Египетской (Исх 20:2)",
+          "fulfillment": "Исход как основание завета — Бог освобождает, чтобы служить Ему",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.95,
+        "stage_boundary": false
+      },
+      "cards": ["#АРХ_ЕГИПЕТ_ИСХОД_01", "#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01"],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_004",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~1000 до н.э.",
+      "sort": -1000,
+      "title": "Давидово царство",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.85,
+      "depth": 4,
+      "tribe": "judah",
+      "apostle": "petr",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Давид становится царём, объединяет колена, делает Иерусалим столицей. Бог обещает: 'Дом твой и царство твоё пребудут вечно' (2 Цар 7:16).",
+        "core": "Царство как онтологическая структура: Бог устанавливает царя, но царь подчинён Богу. Обетование вечного царства — мессианский паттерн.",
+        "bifurcation_point": "Царь как слуга Бога (Давид) vs царь как автономная власть (поздние цари).",
+        "alt": "Отказ от царства — продолжение судейского периода, децентрализация.",
+        "question": "Твоя власть — служение Богу или автономия?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как установление мессианского паттерна: от Давида произойдёт Мессия. Царство — не самоцель, а подготовка к Христу.",
+          "depth": 0.9,
+          "clarity": 0.95,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — царство как подготовка к Мессии."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_004_A",
+          "label": "Без царства",
+          "scenario": "Израиль остаётся под судьями — децентрализация, нет единства, уязвимость перед врагами.",
+          "archontic_program": "attention_fragmentation",
+          "outcome_if_chosen": "fragmentation",
+          "visual_direction": "down",
+          "visual_color": "#c4553d"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Дом твой и царство твоё пребудут вечно (2 Цар 7:16)",
+          "fulfillment": "Христос — Сын Давидов, Царство Его бесконечно (Лк 1:33)",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.95,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_005",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "930 до н.э.",
+      "sort": -930,
+      "title": "Разделение царств",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.6,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "jakova",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "После смерти Соломона царство разделяется: Израиль (север, 10 колен) и Иуда (юг, 2 колена). Начало отступничества северного царства.",
+        "core": "Разделение как следствие отступничества: Соломон построил храмы языческим богам, Бог разделил царство. Политический раскол отражает духовный.",
+        "bifurcation_point": "Единство под Богом (Иерусалим) vs разделение и язычество (самарянские святилища).",
+        "alt": "Сохранение единства — но это требует покаяния Соломона, которого не произошло.",
+        "question": "Где в твоей жизни политический раскол отражает духовное отступничество?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как следствие отступничества: разделение царств — не случайность, а онтологическое следствие греха.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — политический раскол как отражение духовного."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_005_A",
+          "label": "Единство без покаяния",
+          "scenario": "Царство остаётся единым, но Соломон продолжает строить языческие храмы — компромисс, ведущий к ещё большему отступничеству.",
+          "archontic_program": "cultural_substitution",
+          "outcome_if_chosen": "fragmentation",
+          "visual_direction": "right",
+          "visual_color": "#6b6257"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Раздеру царство из руки его и отдам его тебе (3 Цар 11:11) — о Иеровоаме",
+          "fulfillment": "Разделение царств после смерти Соломона",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.8,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_006",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "722 до н.э.",
+      "sort": -722,
+      "title": "Падение Северного царства",
+      "level": "root",
+      "outcome": "fragmentation",
+      "integrity": 0.5,
+      "depth": 3,
+      "tribe": "dan",
+      "apostle": "foma",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Ассирия завоёвывает Северное царство (Израиль). Десять колен рассеяны, смешались с народами. Осталось только Иуда (2 колена).",
+        "core": "Падение как следствие систематического отступничества: 10 колен служили языческим богам, Бог использовал Ассирию как инструмент суда.",
+        "bifurcation_point": "Покаяние и возвращение к Богу vs продолжение язычества.",
+        "alt": "Покаяние — но цари Северного царства не возвращались к Богу.",
+        "question": "Где твоё систематическое отступничество ведёт к падению?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как суд Божий: падение Северного царства — не случайность, а онтологическое следствие отступничества. Остался только Иуда — семя, через которое придёт Мессия.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — суд как следствие отступничества."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_006_A",
+          "label": "Покаяние Северного царства",
+          "scenario": "10 колен возвращаются к Богу — Ассирия не завоёвывает, северное царство сохраняется. Но это требует чудесного пробуждения, которого не произошло.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Отведён будет Израиль в плен (Амос 7:17)",
+          "fulfillment": "Падение Северного царства в 722 до н.э.",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.7,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_007",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "586 до н.э.",
+      "sort": -586,
+      "title": "Вавилонский плен",
+      "level": "root",
+      "outcome": "fragmentation",
+      "integrity": 0.4,
+      "depth": 3,
+      "tribe": "levi",
+      "apostle": "faddey",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Навуходоносор разрушает Иерусалим и Храм. Иуда уведён в Вавилон. Конец царства, конец Храма, начало диаспоры.",
+        "core": "Плен как суд и очищение: Бог использует Вавилон как инструмент суда за идолопоклонство. Но даже в плене — надежда на возвращение.",
+        "bifurcation_point": "Ассимиляция в Вавилоне vs сохранение идентичности и надежда на возвращение.",
+        "alt": "Полная ассимиляция — потеря идентичности, конец онтологической траектории.",
+        "question": "Где ты в 'Вавилоне' — и сохраняешь ли идентичность или ассимилируешься?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как суд и очищение: плен — не конец, а подготовка к возвращению. Даже в Вавилоне пророки говорят о надежде.",
+          "depth": 0.9,
+          "clarity": 0.95,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — плен как суд и подготовка."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_007_A",
+          "label": "Полная ассимиляция",
+          "scenario": "Иуда полностью ассимилируется в Вавилоне — потеря идентичности, конец онтологической траектории. Нет возвращения, нет Второго Храма.",
+          "archontic_program": "cultural_substitution",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "down",
+          "visual_color": "#cfc6b4"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Так говорит Господь: Когда исполнится вам семьдесят лет... Я посещу вас и исполню доброе слово Моё (Иер 29:10)",
+          "fulfillment": "Возвращение из Вавилона через 70 лет",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.6,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_ЦИФРОВОЙ_ВАВИЛОН_01"],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_008",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "516 до н.э.",
+      "sort": -516,
+      "title": "Второй Храм",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "levi",
+      "apostle": "matfey",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Зораввабель строит Второй Храм после возвращения из Вавилона. Храм менее величественный, чем Соломонов, но это восстановление завета.",
+        "core": "Восстановление как акт веры: Второй Храм — не повторение Первого, а продолжение завета в новых условиях. Меньшее начало, но верность Богу.",
+        "bifurcation_point": "Отказ от восстановления (остаться в диаспоре) vs возвращение и строительство (даже в малом).",
+        "alt": "Остаться в диаспоре — комфорт, но потеря онтологической траектории.",
+        "question": "Готов ли ты строить 'Второй Храм' — меньшее, но верное?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как восстановление завета: Второй Храм — не повторение, а продолжение. Верность в малом важнее величия.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — восстановление как акт веры."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_008_A",
+          "label": "Остаться в диаспоре",
+          "scenario": "Израиль не возвращается из Вавилона — комфорт диаспоры, но потеря онтологической траектории. Нет Второго Храма, нет подготовки к Мессии.",
+          "archontic_program": "nostalgia_over_present",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "right",
+          "visual_color": "#6b6257"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Слава сего последнего храма будет больше, нежели прежнего (Агг 2:9)",
+          "fulfillment": "Во Втором Храме служил Христос — слава больше, чем в Первом",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.75,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_009",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "167 до н.э.",
+      "sort": -167,
+      "title": "Маккавейское восстание",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.75,
+      "depth": 3,
+      "tribe": "simeon",
+      "apostle": "simonk",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Антиох Эпифан оскверняет Храм, запрещает иудаизм. Маккавеи восстают, очищают Храм. Праздник Хануки.",
+        "core": "Защита веры как онтологический долг: когда внешняя сила пытается уничтожить онтологию, сопротивление — не политика, а служение.",
+        "bifurcation_point": "Ассимиляция с эллинизмом vs сопротивление и очищение.",
+        "alt": "Ассимиляция — сохранение жизни ценой потери идентичности.",
+        "question": "Где ты готов сопротивляться, даже если это опасно?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как защиту онтологии: Маккавеи защищали не политику, а веру. Сопротивление эллинизму — служение Богу.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — сопротивление как онтологический долг."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_009_A",
+          "label": "Ассимиляция с эллинизмом",
+          "scenario": "Израиль ассимилируется с греками — потеря идентичности, конец онтологической траектории. Нет Хануки, нет подготовки к Мессии.",
+          "archontic_program": "cultural_substitution",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "down",
+          "visual_color": "#cfc6b4"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "И восстанут... сыны Израиля (Дан 11:32-35)",
+          "fulfillment": "Маккавейское восстание",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.8,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_010",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "63 до н.э.",
+      "sort": -63,
+      "title": "Римское завоевание",
+      "level": "trunk",
+      "outcome": "delegation",
+      "integrity": 0.6,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "filipp",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Помпей завоёвывает Иерусалим. Иудея становится римской провинцией. Начало римского владычества.",
+        "core": "Потеря политической независимости как подготовка к Мессии: римское владычество создаёт условия для исполнения пророчеств (Рождество в Вифлееме, распятие в Иерусалиме).",
+        "bifurcation_point": "Сопротивление Риму (зелоты) vs подчинение (фарисеи, саддукеи).",
+        "alt": "Успешное сопротивление — но это изменило бы онтологический план (Рождество, распятие).",
+        "question": "Где твоя потеря контроля — часть большего плана?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как подготовку к Мессии: римское владычество создаёт условия для исполнения пророчеств. Потеря контроля — часть плана.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — потеря контроля как подготовка."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_010_A",
+          "label": "Успешное сопротивление",
+          "scenario": "Иудея успешно сопротивляется Риму — независимость сохраняется, но не исполняются пророчества о Мессии (Рождество в Вифлееме, распятие).",
+          "archontic_program": "territory_over_wholeness",
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.7,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_011",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~4 до н.э.",
+      "sort": -4,
+      "title": "Рождение Христа",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.98,
+      "depth": 4,
+      "tribe": "judah",
+      "apostle": "ioann",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Иисус рождается в Вифлееме при римском владычестве. Исполнение пророчеств: 'Из тебя выйдет Тот, Который должен быть Владыкою' (Мих 5:2).",
+        "core": "Воплощение как онтологический поворот: Бог становится человеком, чтобы исполнить закон и открыть новый завет. Конец ветхозаветной онтологии, начало новой.",
+        "bifurcation_point": "Принять Мессию (ученики) vs отвергнуть (фарисеи, саддукеи).",
+        "alt": "Отказ от Мессии — продолжение ветхозаветной онтологии, но без исполнения.",
+        "question": "Принимаешь ли ты Мессию — или отвергаешь?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как исполнение заложенного сценария: все пророчества ведут к Христу. Рождение — не случайность, а реализация плана.",
+          "depth": 0.98,
+          "clarity": 0.99,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — Рождество как исполнение плана."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_011_A",
+          "label": "Отвержение Мессии",
+          "scenario": "Весь Израиль отвергает Христа — продолжение ветхозаветной онтологии без исполнения. Нет Нового Завета, нет Церкви.",
+          "archontic_program": "literalism_trap",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "down",
+          "visual_color": "#cfc6b4"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Се, Дева во чреве приимет и родит Сына (Ис 7:14)",
+          "fulfillment": "Рождение Христа от Девы Марии (Мф 1:23)",
+          "type": "predetermined"
+        },
+        {
+          "prophecy": "Из тебя выйдет Тот, Который должен быть Владыкою (Мих 5:2)",
+          "fulfillment": "Рождение в Вифлееме (Мф 2:6)",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 1.0,
+        "stage_boundary": false
+      },
+      "cards": ["#ПРИНЦИП_001"],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_012",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~27 г.",
+      "sort": 27,
+      "title": "Начало служения Христа",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.95,
+      "depth": 4,
+      "tribe": "levi",
+      "apostle": "petr",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Иисус начинает общественное служение: крещение в Иордане, призвание учеников, проповедь Царства Божия.",
+        "core": "Начало нового завета: Христос открывает Царство Божие не как политическое, а как онтологическое — Царство внутри вас.",
+        "bifurcation_point": "Принять учение Христа (ученики) vs отвергнуть (фарисеи).",
+        "alt": "Отказ от учения — продолжение ветхозаветной онтологии без исполнения.",
+        "question": "Принимаешь ли ты Царство Божие как внутреннюю реальность?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как начало нового завета: Христос открывает Царство не как политику, а как онтологию. Это исполнение закона, не отмена.",
+          "depth": 0.95,
+          "clarity": 0.98,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — начало нового завета."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_012_A",
+          "label": "Политический Мессия",
+          "scenario": "Христос становится политическим лидером — восстание против Рима, земное царство. Но это не исполнение пророчеств о suffering servant (Ис 53).",
+          "archontic_program": "statist_idolatry",
+          "outcome_if_chosen": "fragmentation",
+          "visual_direction": "right",
+          "visual_color": "#c4553d"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Дух Господа на Мне... проповедовать пленным освобождение (Лк 4:18, цит. Ис 61:1)",
+          "fulfillment": "Начало служения Христа (Лк 4:16-21)",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.95,
+        "stage_boundary": false
+      },
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "BIF_HEB_013",
+      "region": "ru",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "~33 г.",
+      "sort": 33,
+      "title": "Распятие и Воскресение",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 1.0,
+      "depth": 4,
+      "tribe": "joseph",
+      "apostle": "ioann",
+      "kraeved": "Ядро сети",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Христос распят, погребён, воскрес на третий день. Исполнение пророчеств о suffering servant (Ис 53), победа над смертью.",
+        "core": "Крест как онтологический поворот: Бог умирает, чтобы дать жизнь. Воскресение — начало новой онтологии. Конец ветхозаветной траектории.",
+        "bifurcation_point": "Принять воскресение (ученики) vs отвергнуть (фарисеи, язычники).",
+        "alt": "Отвержение воскресения — конец онтологической траектории, нет новой онтологии.",
+        "question": "Принимаешь ли ты воскресение — или отвергаешь?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как завершение заложенного сценария: все пророчества исполнились во Христе. Крест и Воскресение — конец ветхозаветной онтологии, начало новой.",
+          "depth": 1.0,
+          "clarity": 1.0,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — завершение плана."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_HEB_013_A",
+          "label": "Отвержение воскресения",
+          "scenario": "Ученики не верят в воскресение — конец движения, нет Церкви, нет новой онтологии. Ветхозаветная траектория обрывается без исполнения.",
+          "archontic_program": "literalism_trap",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "down",
+          "visual_color": "#cfc6b4"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Он взял на Себя наши немощи и понёс наши болезни (Ис 53:4)",
+          "fulfillment": "Распятие Христа (Мф 8:17)",
+          "type": "predetermined"
+        },
+        {
+          "prophecy": "Не дашь святому Твоему увидеть тление (Пс 15:10)",
+          "fulfillment": "Воскресение Христа (Деян 2:27)",
+          "type": "predetermined"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 1.0,
+        "stage_boundary": false
+      },
+      "cards": ["#ПРИНЦИП_001", "#УНИВЕРС_КОД_СОБОРНОСТИ_01"],
+      "optics": []
+    },
+    {
       "id": "BIF_001",
       "region": "ru",
-      "lines": ["LINE_RU_01"],
+      "lines": ["LINE_HEBREW_01", "LINE_RU_01"],
       "year": "70",
       "sort": 70,
       "title": "Падение Иерусалимского Храма",
@@ -21,24 +805,65 @@
       "kraeved": "Ядро сети",
       "key": true,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Иерусалим взят римскими войсками Тита; Храм разрушен, жертвоприношения прекращены. Тео-государственная форма ветхозаветного устройства завершена.",
         "core": "Смена режима сакрального присутствия: от места к отношению. После узла нарастают наслоения — футуризм, буквализм, сакрализация государств.",
         "bifurcation_point": "Поколение могло узнать время посещения и избежать катастрофы; институт мог перейти к новой форме без разрушения центра.",
+        "alt": "Принятие Христа как Мессии — Храм разрушен не как суд, а как переход к новой форме.",
         "question": "Где твой центр после утраты внешних опор — в институте, в общине или в сердце?"
       },
       "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как завершение ветхозаветной онтологии: Храм разрушен, потому что пришёл Христос. Те, кто принял — стали христианами. Те, кто не принял — вышли из онтологической траектории.",
+          "depth": 0.95,
+          "clarity": 0.98,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия видит суть — завершение онтологического контура."
+        },
         {
           "line_id": "LINE_RU_01",
           "perspective": "Россия видит это как онтологический переход: ветхое уступило место новому. Бог не устранился: провидение, моральный закон и суд истории продолжаются.",
           "depth": 0.85,
           "clarity": 0.9,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — переход от места к отношению."
+          "note": "Прочтение близко к истине: линия России видит переход, но не видит завершения ветхозаветной онтологии."
         }
       ],
-      "most_accurate_reading": "LINE_RU_01",
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_001_A",
+          "label": "Без претеризма",
+          "scenario": "Ожидание 'конца света', эсхатологическая паника, паралич действия. Вместо исполнения пророчества в поколении — ожидание второго пришествия.",
+          "archontic_program": "futurism_panic",
+          "outcome_if_chosen": "fragmentation",
+          "visual_direction": "right",
+          "visual_color": "#c4553d"
+        },
+        {
+          "id": "ALT_001_B",
+          "label": "Замкнутость в иудаизме",
+          "scenario": "Изоляция от народов, потеря миссии 'света язычникам'. Продолжение ветхозаветной онтологии без исполнения.",
+          "archontic_program": "territory_over_wholeness",
+          "outcome_if_chosen": "closure",
+          "visual_direction": "down",
+          "visual_color": "#cfc6b4"
+        }
+      ],
+      "verification_points": [
+        {
+          "prophecy": "Не прейдет род сей, как всё это совершится (Мф 24:34)",
+          "fulfillment": "Разрушение Храма в 70 г. — в пределах поколения",
+          "type": "preterist"
+        }
+      ],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 1.0,
+        "stage_boundary": true,
+        "refraction": true
+      },
       "cards": ["#ПРИНЦИП_001", "#АРХ_ЕГИПЕТ_ИСХОД_01", "#СИМВОЛ_ПРИНЦИП_001"],
       "optics": [
         {"id": "tim", "n": "Претеристское прочтение", "au": "С. Тимохин", "t": "Эсхатологический суд старого завета исполнен в пределах рода (Мф 24:34). «Прежнее прошло» (Откр 21:4). Бог не устранился: провидение, моральный закон и суд истории продолжаются."},
@@ -62,11 +887,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Летописный вызов князя из-за моря: «земля наша велика и обильна, а порядка в ней нет». Начало династической вертикали.",
         "core": "Передача права решать внешнему арбитру в обмен на предсказуемость. Порядок получен, субъектность отдана.",
         "bifurcation_point": "Вечевая федерация племён без внешней династии — горизонтальная сборка порядка изнутри.",
+        "alt": "Сохранение вечевой модели — горизонтальный порядок без внешней династии.",
         "question": "Где ты отдаёшь право решать внешнему арбитру вместо того, чтобы собрать порядок сам?"
       },
       "readings": [
@@ -80,6 +905,23 @@
         }
       ],
       "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_002_A",
+          "label": "Вечевая федерация",
+          "scenario": "Сохранение вечевой модели — горизонтальный порядок без внешней династии. Но это требует высокой степени соборности, которой не было.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "crystallization",
+        "gradient_weight": 0.9,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_ОНТО_ДОЛГ_ШАГИ_01", "#КОДЕКС_ТРЕЗВОСТЬ_ПОЛИТИКА_01"],
       "optics": []
     },
@@ -99,11 +941,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Крещение Владимира и Руси в днепровской купели; вход в семью христианских народов Византии.",
         "core": "Прививка к большому культурному корню: свой ствол сохранён, но сок теперь общий. Дар, а не заслуга.",
         "bifurcation_point": "Сохранение языческой федерации; западный обряд; степной выбор. Каждая ветвь давала иной культурный код.",
+        "alt": "Сохранение язычества — изоляция от христианского мира, иной культурный код.",
         "question": "К какому корню ты привит — и помнишь ли, что прививка это дар, а не заслуга?"
       },
       "readings": [
@@ -117,6 +959,23 @@
         }
       ],
       "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_003_A",
+          "label": "Западный обряд",
+          "scenario": "Принятие католичества — интеграция в западный мир, но потеря византийской традиции. Иной культурный код.",
+          "archontic_program": "cultural_substitution",
+          "outcome_if_chosen": "delegation",
+          "visual_direction": "right",
+          "visual_color": "#d9a441"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.95,
+        "stage_boundary": false
+      },
       "cards": ["#СИМВОЛ_ПРИНЦИП_001", "#УНИВЕРС_КОД_СОБОРНОСТИ_01"],
       "optics": []
     },
@@ -136,11 +995,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "После нашествия Батыя князья получают право на княжение из рук хана; дань и ярлык становятся источником легитимности.",
         "core": "Право на власть приходит извне. Выживание куплено ценой зависимости, и привычка переживает саму Орду.",
         "bifurcation_point": "Горизонтальная оборонительная федерация земель vs вертикальная зависимость от внешнего арбитра.",
+        "alt": "Горизонтальная федерация — сохранение субъектности ценой уязвимости.",
         "question": "Какой ярлык ты принимаешь сегодня, чтобы не платить цену самостоятельности?"
       },
       "readings": [
@@ -150,7 +1009,7 @@
           "depth": 0.4,
           "clarity": 0.3,
           "archontic_distortion": ["vertical_power", "delegation"],
-          "note": "Прочтение искажено программой вертикальной власти: Орда видит только свою выгоду, не видит травму зависимого."
+          "note": "Прочтение искажено программой вертикальной власти: Орда видит только свою выгоду."
         },
         {
           "line_id": "LINE_RU_01",
@@ -158,10 +1017,27 @@
           "depth": 0.9,
           "clarity": 0.95,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — подмена субъектности зависимостью. Это ключевая травма русского кода."
+          "note": "Наиболее точное прочтение: линия России видит суть — подмена субъектности зависимостью."
         }
       ],
       "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_004_A",
+          "label": "Горизонтальная федерация",
+          "scenario": "Оборонительная федерация земель без внешнего арбитра — сохранение субъектности, но уязвимость перед Ордой.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.8,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_ОРДА_ЯРЛЫК_01", "#ЛОНГРИД_ОРДА_ЯРЛЫК_01", "#АРХ_4_УРОВНЯ_АКТОРОВ_01"],
       "optics": []
     },
@@ -181,11 +1057,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Вакуум власти, самозванцы, интервенция. Земское ополчение Минина и Пожарского собирает страну снизу.",
         "core": "Когда центр слаб, порядок собирается снизу — соседями, общиной, земством. Или распад закрепляется.",
         "bifurcation_point": "Клановый передел мог закрепить распад; приглашённый королевич мог стать новой вертикалью извне.",
+        "alt": "Приглашённый королевич — новая вертикаль извне, но без соборности.",
         "question": "Когда центр слаб, ты ждёшь спасителя или собираешь порядок с соседями?"
       },
       "readings": [
@@ -207,6 +1083,23 @@
         }
       ],
       "most_accurate_reading": "LINE_SMUTA_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_005_A",
+          "label": "Приглашённый королевич",
+          "scenario": "Приглашение иностранного принца — новая вертикаль извне, но без соборности. Зависимость продолжается.",
+          "archontic_program": "delegation",
+          "outcome_if_chosen": "delegation",
+          "visual_direction": "right",
+          "visual_color": "#d9a441"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.85,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_СМУТА_ШУЙСКИЕ_01", "#ЛОНГРИД_СМУТА_ШУЙСКИЕ_01", "#КОДЕКС_СОБОРНОЕ_СЛУЖЕНИЕ_01"],
       "optics": []
     },
@@ -226,11 +1119,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Свод законов закрепляет сословия и бессрочный сыск беглых крестьян; крепостное право оформлено юридически.",
         "core": "Свобода передвижения отдана за предсказуемость. Порядок вырос, подвижность человека исчезла.",
         "bifurcation_point": "Постепенное раскрепощение через договорные формы vs прикрепление как цена стабильности.",
+        "alt": "Договорные формы — постепенное раскрепощение, но менее предсказуемо.",
         "question": "Какую свободу ты отдаёшь за предсказуемость — и кто получает выгоду?"
       },
       "readings": [
@@ -244,6 +1137,23 @@
         }
       ],
       "most_accurate_reading": "LINE_ULOZHENIE_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_006_A",
+          "label": "Договорные формы",
+          "scenario": "Постепенное раскрепощение через договоры — менее предсказуемо, но сохраняет свободу.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.7,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_УЛОЖЕНИЕ_1649_01", "#ЛОНГРИД_УЛОЖЕНИЕ_1649_01"],
       "optics": []
     },
@@ -263,11 +1173,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": false,
-      "tour": "",
       "essence": {
         "event": "Империя падает; революционный исход обещает освобождение и оборачивается новой мобилизацией и террором.",
         "core": "Выход из несвободы, который меняет фараона, но не выводит к свободе.",
         "bifurcation_point": "Учредительное собрание и правовая республика vs революционный разрыв.",
+        "alt": "Учредительное собрание — правовая республика, эволюционный путь.",
         "question": "Твой исход ведёт к свободе — или ты меняешь фараона?"
       },
       "readings": [
@@ -281,6 +1191,23 @@
         }
       ],
       "most_accurate_reading": "LINE_RED_EGYPT_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_007_A",
+          "label": "Учредительное собрание",
+          "scenario": "Правовая республика через Учредительное собрание — эволюционный путь, но менее радикальный.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.6,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_КРАСНЫЙ_ЕГИПЕТ_01", "#ЛОНГРИД_КРАСНЫЙ_ЕГИПЕТ_01", "#АРХ_ДЕСЯТЬ_КАЗНЕЙ_01"],
       "optics": []
     },
@@ -300,11 +1227,11 @@
       "kraeved": "Ядро сети",
       "key": false,
       "terminal": true,
-      "tour": "",
       "essence": {
         "event": "Алгоритмы, платформы и ИИ пересобирают внимание, память и волю человека. Узел ещё открыт.",
         "core": "Башня внимания против сада смысла. Инструменты либо служат человеку, либо человек становится их материалом.",
         "bifurcation_point": "Цифровая соборность: инструменты подчинены смыслу, а внимание — человеку.",
+        "alt": "Цифровой Вавилон — человек как материал алгоритмов, башня внимания.",
         "question": "Ты строишь башню внимания — или сад смысла?"
       },
       "readings": [
@@ -318,1228 +1245,390 @@
         }
       ],
       "most_accurate_reading": "LINE_DIGITAL_BABYLON_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_008_A",
+          "label": "Цифровая соборность",
+          "scenario": "Инструменты подчинены смыслу, внимание — человеку. Цифровая соборность как новый Маамад.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.7,
+        "stage_boundary": false
+      },
       "cards": ["#ИСТ_ЦИФРОВОЙ_ВАВИЛОН_01", "#ЛОНГРИД_ЦИФРОВОЙ_ВАВИЛОН_01", "#КОДЕКС_РАЗЛИЧЕНИЕ_ДУХОВ_01", "#ЯЗЫК_ИСКАЖЕНИЕ_01"],
       "optics": []
     },
     {
-      "id": "TAM_001",
-      "region": "taman",
-      "lines": ["LINE_TAMAN_01"],
-      "year": "VI в. до н.э.",
-      "sort": -550,
-      "title": "Фанагория",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.7,
-      "depth": 3,
-      "tribe": "zevulun",
-      "apostle": "andrey",
-      "kraeved": "Краевед · Юг",
-      "key": false,
-      "terminal": false,
-      "tour": "Античный мост",
-      "essence": {
-        "event": "Греческая колонизация Таманского полуострова; полис становится узлом встречи эллинского и местного миров.",
-        "core": "Место становится живым, когда через него идёт обмен — товарами, ремёслами, словами.",
-        "bifurcation_point": "Изолированная местная культура без морского моста; иной темп и иной код региона.",
-        "question": "Через какой мост твой регион сегодня получает смысл извне?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_TAMAN_01",
-          "perspective": "Тамань видит это как начало: место живёт обменом, не изоляцией. Мост между мирами.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Тамани видит суть — обмен как условие жизни."
-        }
-      ],
-      "most_accurate_reading": "LINE_TAMAN_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "TAM_002",
-      "region": "taman",
-      "lines": ["LINE_TAMAN_01"],
-      "year": "X–XI вв.",
-      "sort": 1000,
-      "title": "Тмутаракань",
+      "id": "BIF_CLUB226149554_001",
+      "package": "DELTA_BIFURCATION_CLUB226149554_001",
+      "type": "bifurcation",
+      "region": "ru",
+      "lines": ["LINE_RU_01", "LINE_ORDE_01"],
+      "year": "1240-1242",
+      "sort": 1240,
+      "title": "Выбор Александра Невского: Орда или Запад",
       "level": "root",
-      "outcome": "fragmentation",
-      "integrity": 0.38,
+      "outcome": "delegation",
+      "integrity": 0.9,
       "depth": 4,
-      "tribe": "issachar",
-      "apostle": "faddey",
-      "kraeved": "Краевед · Юг",
+      "tribe": "judah",
+      "apostle": "petr",
+      "kraeved": "Дневники сознания",
       "key": true,
       "terminal": false,
-      "tour": "Форпост Руси",
       "essence": {
-        "event": "Тмутараканское княжество — форпост Руси на Тамани, граница интересов Руси и Византии. После расцвета — разрыв устойчивых связей с центром.",
-        "core": "Окраина без связи с центром перестаёт быть форпостом. Связь держит код; разрыв его стирает.",
-        "bifurcation_point": "Сохранение связи с Киевом и Черниговом: постоянный мост вместо пустеющей периферии.",
-        "question": "Какие связи с центром ты считаешь далёкими, хотя именно они держат код твоего места?"
+        "event": "В 1240–1242 годах Александр Невский разбивает шведов и немецких рыцарей, но затем заключает союз с ханом Батыем, принимая вассальную зависимость в обмен на льготы для православной церкви.",
+        "core": "Жертва внешним политическим суверенитетом ради сохранения внутреннего культурного и духовного ядра.",
+        "bifurcation_point": "Выбор между союзом с католическим Западом, требовавшим религиозного подчинения, и принятием политико-финансового ига Золотой Орды для сохранения православной веры.",
+        "alt": "Союз с католическим Западом с принятием религиозного подчинения Риму — сохранение политического суверенитета ценой духовной автономии.",
+        "question": "Готовы ли мы жертвовать внешним политическим влиянием ради сохранения внутренней культурной целостности?"
       },
       "readings": [
         {
-          "line_id": "LINE_TAMAN_01",
-          "perspective": "Тамань видит это как урок: периферия без связи с центром теряет код. Мост важнее расстояния.",
-          "depth": 0.8,
-          "clarity": 0.85,
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как онтологический выбор: жертва политическим суверенитетом ради духовного ядра. Невский — не коллаборационист, а хранитель кода через жертву.",
+          "depth": 0.9,
+          "clarity": 0.95,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Тамани видит суть — связь держит код."
+          "note": "Наиболее точное прочтение: линия России видит суть — жертва внешнего ради внутреннего."
+        },
+        {
+          "line_id": "LINE_ORDE_01",
+          "perspective": "Орда видит это как естественный порядок: сильный диктует слабому, союз — акт милости победителя.",
+          "depth": 0.4,
+          "clarity": 0.3,
+          "archontic_distortion": ["vertical_power", "delegation"],
+          "note": "Прочтение искажено программой вертикальной власти: Орда видит только свою выгоду."
         }
       ],
-      "most_accurate_reading": "LINE_TAMAN_01",
-      "cards": [],
+      "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_001_A",
+          "label": "Союз с Западом",
+          "scenario": "Принятие католичества — сохранение политического суверенитета ценой духовной автономии. Иной культурный код.",
+          "archontic_program": "cultural_substitution",
+          "outcome_if_chosen": "delegation",
+          "visual_direction": "right",
+          "visual_color": "#d9a441"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.95,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_ОРДА_ЯРЛЫК_01", "#ОНТ_ВИЗИТКА_РУИСХ_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-03", "extracted_from": "Посты #559, #507, #505"},
       "optics": []
     },
     {
-      "id": "TAM_003",
-      "region": "taman",
-      "lines": ["LINE_TAMAN_01"],
-      "year": "1792",
-      "sort": 1792,
-      "title": "Черноморские казаки",
+      "id": "BIF_CLUB226149554_002",
+      "package": "DELTA_BIFURCATION_CLUB226149554_002",
+      "type": "bifurcation",
+      "region": "spb",
+      "lines": ["LINE_RU_01", "LINE_SPB_01"],
+      "year": "1825",
+      "sort": 1825,
+      "title": "Восстание декабристов и выбор Николая I",
       "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.75,
+      "outcome": "closure",
+      "integrity": 0.85,
       "depth": 3,
-      "tribe": "gad",
-      "apostle": "jakova",
-      "kraeved": "Краевед · Юг",
-      "key": false,
-      "terminal": false,
-      "tour": "Казачья станица",
-      "essence": {
-        "event": "Переселение черноморского казачьего войска на Кубань; соборная организация жизни на новой земле.",
-        "core": "Новая земля обживается общиной: порядок рождается из совместной ответственности, а не из указа.",
-        "bifurcation_point": "Освоение края как частной коммерческой экспансии без общинного уклада.",
-        "question": "Ты обживаешь место как общину — или как ресурс?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_TAMAN_01",
-          "perspective": "Тамань видит это как соборность: община как способ обживания, не ресурс.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Тамани видит суть — община как способ жизни."
-        }
-      ],
-      "most_accurate_reading": "LINE_TAMAN_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "TAM_004",
-      "region": "taman",
-      "lines": ["LINE_TAMAN_01"],
-      "year": "1943",
-      "sort": 1943,
-      "title": "Голубая линия",
-      "level": "branch",
-      "outcome": "consolidation",
-      "integrity": 0.6,
-      "depth": 2,
-      "tribe": "simeon",
-      "apostle": "jakovz",
-      "kraeved": "Краевед · Юг",
-      "key": false,
-      "terminal": false,
-      "tour": "Прорыв-43",
-      "essence": {
-        "event": "Прорыв сильно укреплённой обороны на Таманском полуострове; тактический излом с большой ценой.",
-        "core": "Выбор пути вместо прямого давления. Малое решение на местности меняет цену большой операции.",
-        "bifurcation_point": "Лобовой штурм без манёвра через лиманы; затяжное позиционное стояние и иные потери.",
-        "question": "Где ты давишь в лоб, когда нужен обходной путь?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_TAMAN_01",
-          "perspective": "Тамань видит это как тактику: обходной путь вместо лобового давления.",
-          "depth": 0.7,
-          "clarity": 0.75,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Тамани видит суть — выбор пути."
-        }
-      ],
-      "most_accurate_reading": "LINE_TAMAN_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "TAM_005",
-      "region": "taman",
-      "lines": ["LINE_TAMAN_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Курортная эпоха",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.66,
-      "depth": 3,
-      "tribe": "asher",
-      "apostle": "ioann",
-      "kraeved": "Краевед · Юг",
-      "key": false,
-      "terminal": true,
-      "tour": "Дельта Кубани",
-      "essence": {
-        "event": "Курортный поток, инфраструктура, цифровые сервисы. Регион выбирает между потреблением и погружением.",
-        "core": "Место либо расходуется гостем, либо раскрывается ему. От этого зависит, останется ли оно живым.",
-        "bifurcation_point": "Курорт как потребление: место расходуется, память вытесняется сервисом.",
-        "question": "Ты приезжаешь потреблять место — или входить в его код?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_TAMAN_01",
-          "perspective": "Тамань видит это как выбор: потребление vs погружение. Код места либо раскрывается, либо расходуется.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Тамани видит суть — выбор отношения к месту."
-        }
-      ],
-      "most_accurate_reading": "LINE_TAMAN_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_001",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "исток",
-      "sort": -9000,
-      "title": "Валдай",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.8,
-      "depth": 3,
-      "tribe": "benjamin",
-      "apostle": "andrey",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Вода собирается из болот и ручьёв Валдайской возвышенности. Здесь рождается река, ставшая осью половины страны.",
-        "core": "Код начала: малое есть источник большого. Отношение к истоку показывает отношение к собственным корням.",
-        "bifurcation_point": "Исток мог остаться безымянным ручьём — код начала формируется, только когда его признают началом.",
-        "question": "Где исток твоего дела — и ты его охраняешь или застраиваешь?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как начало: исток как код, не как география. Отношение к истоку = отношение к корням.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — исток как код."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_002",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "1221",
-      "sort": 1221,
-      "title": "Нижний Новгород",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.66,
-      "depth": 3,
-      "tribe": "gad",
-      "apostle": "filipp",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "На слиянии Оки и Волги поставлена крепость: форпост, торг и узел дорог.",
-        "core": "Слияние двух потоков требует выбора: торговать или обороняться.",
-        "bifurcation_point": "Торг без крепости — узел обмена, а не обороны.",
-        "question": "Что ты строишь на слиянии своих потоков — мост или стену?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как выбор: слияние требует решения — мост или стена.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — выбор на слиянии."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_003",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "1552",
-      "sort": 1552,
-      "title": "Казань",
-      "level": "root",
-      "outcome": "delegation",
-      "integrity": 0.6,
-      "depth": 3,
-      "tribe": "judah",
-      "apostle": "matfey",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Взятие Казани: Волга становится русской рекой по всей длине; славянский, тюркский и финно-угорский коды сшиваются в один узор.",
-        "core": "Прививка или поглощение: большой код растёт, только если сохраняет ветви.",
-        "bifurcation_point": "Союз равных ханств и княжеств при сохранении собственного права.",
-        "question": "Ты расширяешься присоединением — или поглощением?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как выбор: прививка vs поглощение. Большой код растёт через сохранение ветвей.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — прививка, не поглощение."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_004",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "1670",
-      "sort": 1670,
-      "title": "Разин",
-      "level": "trunk",
-      "outcome": "fragmentation",
-      "integrity": 0.42,
-      "depth": 2,
-      "tribe": "naftali",
-      "apostle": "simonk",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Поход Степана Разина вверх и вниз по Волге: вольница против сыска беглых и воевод.",
-        "core": "Когда вертикаль забирает подвижность, река отвечает вольницей.",
-        "bifurcation_point": "Договорные общины с признанием службы вместо бунта.",
-        "question": "Где в твоей жизни река уже отвечает вольницей?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как реакцию: вертикаль забирает подвижность — река отвечает вольницей.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — реакция на вертикаль."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_005",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "1942",
-      "sort": 1942,
-      "title": "Сталинград",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.7,
-      "depth": 3,
-      "tribe": "simeon",
-      "apostle": "petr",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Волга становится рубежом: переправы, приказ не отступать, город на реке решает исход войны.",
-        "core": "Река как последний рубеж, за которым только ответственность.",
-        "bifurcation_point": "Оборона на левом берегу без уличных боёв.",
-        "question": "Какой твой рубеж, за который ты не отступаешь?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как рубеж: река как последняя линия ответственности.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — рубеж как ответственность."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "VOL_006",
-      "region": "volga",
-      "lines": ["LINE_VOLGA_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Дельта · Астрахань",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.58,
-      "depth": 2,
-      "tribe": "joseph",
-      "apostle": "ioann",
-      "kraeved": "Краевед · Волга",
-      "key": false,
-      "terminal": true,
-      "tour": "",
-      "essence": {
-        "event": "Волга разбивается на сотни рукавов и уходит в Каспий. Дельта живёт своим ритмом, уровень моря решает её судьбу.",
-        "core": "Устье показывает, что река несла всю дорогу.",
-        "bifurcation_point": "Дельта как охраняемый сад, а не ресурсная окраина.",
-        "question": "Что твоя река несёт к устью?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_VOLGA_01",
-          "perspective": "Волга видит это как итог: устье показывает, что река несла всю дорогу.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Волги видит суть — устье как итог пути."
-        }
-      ],
-      "most_accurate_reading": "LINE_VOLGA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "DON_001",
-      "region": "don",
-      "lines": ["LINE_DON_01"],
-      "year": "исток",
-      "sort": -9000,
-      "title": "Новомосковск",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.74,
-      "depth": 2,
-      "tribe": "naftali",
-      "apostle": "varfol",
-      "kraeved": "Краевед · Дон",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Дон начинается из ручьёв на Среднерусской возвышенности и течёт на юг к морю.",
-        "core": "Река-уклад, который держится сам собой, изнутри, без внешних притоков.",
-        "bifurcation_point": "Исток без охранного статуса — код начала растворяется в застройке.",
-        "question": "Что в тебе держится без внешних притоков?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_DON_01",
-          "perspective": "Дон видит это как уклад: река держится изнутри, не извне.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Дона видит суть — уклад как внутренняя связь."
-        }
-      ],
-      "most_accurate_reading": "LINE_DON_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "DON_002",
-      "region": "don",
-      "lines": ["LINE_DON_01"],
-      "year": "1570",
-      "sort": 1570,
-      "title": "Донские казаки",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.68,
-      "depth": 3,
-      "tribe": "naftali",
-      "apostle": "filipp",
-      "kraeved": "Краевед · Дон",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Первое царское письмо донским казакам: государство признаёт общину на реке и начинает кормить её жалованием.",
-        "core": "Свобода, признанная властью, получает цену и условия.",
-        "bifurcation_point": "Вольница без признания: только река и круг.",
-        "question": "Какую свободу ты согласился оформлять документом?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_DON_01",
-          "perspective": "Дон видит это как цену: свобода, признанная властью, получает условия.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Дона видит суть — цена признания."
-        }
-      ],
-      "most_accurate_reading": "LINE_DON_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "DON_003",
-      "region": "don",
-      "lines": ["LINE_DON_01"],
-      "year": "1708",
-      "sort": 1708,
-      "title": "Булавин",
-      "level": "trunk",
-      "outcome": "fragmentation",
-      "integrity": 0.4,
-      "depth": 2,
       "tribe": "ruvim",
-      "apostle": "simonk",
-      "kraeved": "Краевед · Дон",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Восстание Кондратия Булавина против сыска беглых; правило «с Дона выдачи нет» взломано силой.",
-        "core": "Когда уступают первое правило, остальные правила теряют вес.",
-        "bifurcation_point": "Договор о границах сыска при сохранении уклада.",
-        "question": "Какое твоё первое правило уже уступлено?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_DON_01",
-          "perspective": "Дон видит это как уступку: первое правило уступлено — остальные теряют вес.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Дона видит суть — уступка первого правила."
-        }
-      ],
-      "most_accurate_reading": "LINE_DON_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "DON_004",
-      "region": "don",
-      "lines": ["LINE_DON_01"],
-      "year": "1919",
-      "sort": 1919,
-      "title": "Расказачивание",
-      "level": "root",
-      "outcome": "fragmentation",
-      "integrity": 0.26,
-      "depth": 3,
-      "tribe": "joseph",
-      "apostle": "faddey",
-      "kraeved": "Краевед · Дон",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Циркуляр о расказачивании: сословие, уклад и войсковая память ломаются системно и целенаправленно.",
-        "core": "Разрыв кода происходит тогда, когда носителей заменяют функцией.",
-        "bifurcation_point": "Сохранение казачества как служилого сословия без террора.",
-        "question": "Где тебя заменили функцией?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_DON_01",
-          "perspective": "Дон видит это как разрыв: носителей заменили функцией — код сломан.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Дона видит суть — замена носителей функцией."
-        }
-      ],
-      "most_accurate_reading": "LINE_DON_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "DON_005",
-      "region": "don",
-      "lines": ["LINE_DON_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Ростов · устье",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.6,
-      "depth": 2,
-      "tribe": "benjamin",
-      "apostle": "judaiak",
-      "kraeved": "Краевед · Дон",
-      "key": false,
-      "terminal": true,
-      "tour": "",
-      "essence": {
-        "event": "Дон входит в Азовское море через порт и город. Уклад возвращается в культуру, но жив ли он — решает поколение.",
-        "core": "Память оживает не в музее, а в практике.",
-        "bifurcation_point": "Уклад как сувенир вместо уклада как способа жить.",
-        "question": "Ты хранишь уклад в музее — или живёшь им?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_DON_01",
-          "perspective": "Дон видит это как выбор: память как практика, не как музей.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Дона видит суть — память как практика."
-        }
-      ],
-      "most_accurate_reading": "LINE_DON_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "NOV_001",
-      "region": "novgorod",
-      "lines": ["LINE_NOVGOROD_01"],
-      "year": "IX в.",
-      "sort": 850,
-      "title": "Городище",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.6,
-      "depth": 2,
-      "tribe": "zevulun",
-      "apostle": "filipp",
-      "kraeved": "Краевед · Север",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "На Волхове возникает первая княжеская резиденция — точка старта северной государственности.",
-        "core": "Внешний арбитр приглашён как компромисс между родами.",
-        "bifurcation_point": "Союз племён без князя, сохраняющий чисто вечевой порядок.",
-        "question": "Где ты приглашаешь варяга, потому что не можешь договориться сам?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_NOVGOROD_01",
-          "perspective": "Новгород видит это как компромисс: внешний арбитр как решение внутреннего разлада.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Новгорода видит суть — компромисс через внешнего арбитра."
-        }
-      ],
-      "most_accurate_reading": "LINE_NOVGOROD_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "NOV_002",
-      "region": "novgorod",
-      "lines": ["LINE_NOVGOROD_01"],
-      "year": "1136",
-      "sort": 1136,
-      "title": "Новгородская республика",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.75,
-      "depth": 3,
-      "tribe": "zevulun",
-      "apostle": "varfol",
-      "kraeved": "Краевед · Север",
-      "key": true,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Новгородцы изгоняют князя Всеволода: вече приглашает и снимает князя, посадник и тысяцкий избираются.",
-        "core": "Горизонтальная соборность: власть арендуется, а не наследуется.",
-        "bifurcation_point": "Сохранение княжеской вертикали — ранняя централизация, но без вольности.",
-        "question": "Способен ли ты строить порядок, где власть — договор, а не собственность?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_NOVGOROD_01",
-          "perspective": "Новгород видит это как соборность: власть как договор, не собственность.",
-          "depth": 0.9,
-          "clarity": 0.95,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Новгорода видит суть — власть как договор."
-        }
-      ],
-      "most_accurate_reading": "LINE_NOVGOROD_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "NOV_003",
-      "region": "novgorod",
-      "lines": ["LINE_NOVGOROD_01"],
-      "year": "XII–XV вв.",
-      "sort": 1250,
-      "title": "Торговля с Ганзой",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.7,
-      "depth": 2,
-      "tribe": "asher",
-      "apostle": "filipp",
-      "kraeved": "Краевед · Север",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Новгород — ключевой партнёр Ганзейского союза: воск, меха и серебро в обмен на сукно и металл.",
-        "core": "Город живёт обменом: закрытость приводит к высыханию.",
-        "bifurcation_point": "Замкнутость без торговли — культурное и экономическое обеднение.",
-        "question": "Чем ты торгуешь с миром — и что оставляешь себе?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_NOVGOROD_01",
-          "perspective": "Новгород видит это как обмен: город живёт торговлей, не замкнутостью.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Новгорода видит суть — обмен как условие жизни."
-        }
-      ],
-      "most_accurate_reading": "LINE_NOVGOROD_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "NOV_004",
-      "region": "novgorod",
-      "lines": ["LINE_NOVGOROD_01"],
-      "year": "1478",
-      "sort": 1478,
-      "title": "Падение веча",
-      "level": "root",
-      "outcome": "fragmentation",
-      "integrity": 0.35,
-      "depth": 3,
-      "tribe": "judah",
-      "apostle": "jakova",
-      "kraeved": "Краевед · Север",
-      "key": true,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Иван III присоединяет Новгород: вечевой колокол увозят, республика ликвидирована, земли конфискованы.",
-        "core": "Централизация поглощает горизонтальный порядок; колокол становится символом утраченного голоса.",
-        "bifurcation_point": "Федерация равных с Москвой — сохранение вечевой модели.",
-        "question": "Какой твой колокол снят — и молчишь ли ты об этом?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_NOVGOROD_01",
-          "perspective": "Новгород видит это как утрату: централизация поглотила горизонтальный порядок.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Новгорода видит суть — утрата горизонтальности."
-        }
-      ],
-      "most_accurate_reading": "LINE_NOVGOROD_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "NOV_005",
-      "region": "novgorod",
-      "lines": ["LINE_NOVGOROD_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Память веча",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.55,
-      "depth": 2,
-      "tribe": "issachar",
-      "apostle": "varfol",
-      "kraeved": "Краевед · Север",
-      "key": false,
-      "terminal": true,
-      "tour": "",
-      "essence": {
-        "event": "Новгород живёт как город-музей; вечевой опыт — точка отсчёта для разговора о самоуправлении.",
-        "core": "Код самоуправления сохраняется в культуре и ждёт воплощения.",
-        "bifurcation_point": "Память без практики: вече лишь как туристический символ.",
-        "question": "Живо ли твоё самоуправление — или это экспонат?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_NOVGOROD_01",
-          "perspective": "Новгород видит это как выбор: память как практика или как экспонат.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Новгорода видит суть — память как выбор."
-        }
-      ],
-      "most_accurate_reading": "LINE_NOVGOROD_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SIB_001",
-      "region": "siberia",
-      "lines": ["LINE_SIBERIA_01"],
-      "year": "1581",
-      "sort": 1581,
-      "title": "Поход Ермака",
-      "level": "root",
-      "outcome": "delegation",
-      "integrity": 0.5,
-      "depth": 3,
-      "tribe": "gad",
-      "apostle": "simonk",
-      "kraeved": "Краевед · Сибирь",
-      "key": true,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Казачья дружина Ермака уходит за Урал, начиная присоединение Сибирского ханства.",
-        "core": "Фронтир открывается силовым шагом; привязка к центру покупается автономией.",
-        "bifurcation_point": "Мирная торговая колонизация без силового взятия.",
-        "question": "Какой фронтир ты открываешь силой — и что отдаёшь за это?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SIBERIA_01",
-          "perspective": "Сибирь видит это как фронтир: пространство открывается силой, автономия покупается привязкой.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Сибири видит суть — фронтир как обмен."
-        }
-      ],
-      "most_accurate_reading": "LINE_SIBERIA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SIB_002",
-      "region": "siberia",
-      "lines": ["LINE_SIBERIA_01"],
-      "year": "XVII в.",
-      "sort": 1650,
-      "title": "Остроги и освоение",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.65,
-      "depth": 2,
-      "tribe": "gad",
-      "apostle": "andrey",
-      "kraeved": "Краевед · Сибирь",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Казаки и промышленные люди ставят остроги — Томск, Якутск, Иркутск; дороги связывают пространство.",
-        "core": "Фронтир держится не стеной, а дорогой и обменом.",
-        "bifurcation_point": "Распыление без дорог — пространство уходит из-под связи.",
-        "question": "Что ты строишь — дороги или стены?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SIBERIA_01",
-          "perspective": "Сибирь видит это как связь: фронтир держится дорогой, не стеной.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Сибири видит суть — дорога как условие связи."
-        }
-      ],
-      "most_accurate_reading": "LINE_SIBERIA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SIB_003",
-      "region": "siberia",
-      "lines": ["LINE_SIBERIA_01"],
-      "year": "XX в.",
-      "sort": 1935,
-      "title": "Ссылка и стройки",
-      "level": "trunk",
-      "outcome": "fragmentation",
-      "integrity": 0.3,
-      "depth": 2,
-      "tribe": "joseph",
-      "apostle": "matfey",
-      "kraeved": "Краевед · Сибирь",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Сибирь становится местом ссылки и великих строек — от Транссиба до лагерей.",
-        "core": "Великий проект ценой несвободы закрепляет двойной код.",
-        "bifurcation_point": "Освоение свободным трудом, а не принуждением.",
-        "question": "Какова цена твоих великих проектов?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SIBERIA_01",
-          "perspective": "Сибирь видит это как цену: великий проект ценой несвободы закрепляет двойной код.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Сибири видит суть — цена великих проектов."
-        }
-      ],
-      "most_accurate_reading": "LINE_SIBERIA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SIB_004",
-      "region": "siberia",
-      "lines": ["LINE_SIBERIA_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Ресурс и смысл",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.5,
-      "depth": 2,
-      "tribe": "issachar",
       "apostle": "foma",
-      "kraeved": "Краевед · Сибирь",
-      "key": false,
-      "terminal": true,
-      "tour": "",
-      "essence": {
-        "event": "Сибирь — кладовая ресурсов и пространство; вопрос о её смысле открыт.",
-        "core": "Богатое ресурсами пространство без смысла становится чужим.",
-        "bifurcation_point": "Сибирь как ресурсный придаток без собственного голоса.",
-        "question": "Сибирь для тебя — кладовая или дом?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SIBERIA_01",
-          "perspective": "Сибирь видит это как выбор: ресурс или смысл. Пространство без смысла становится чужим.",
-          "depth": 0.75,
-          "clarity": 0.8,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Сибири видит суть — выбор между ресурсом и смыслом."
-        }
-      ],
-      "most_accurate_reading": "LINE_SIBERIA_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "URL_001",
-      "region": "ural",
-      "lines": ["LINE_URAL_01"],
-      "year": "1723",
-      "sort": 1723,
-      "title": "Основание Екатеринбурга",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.65,
-      "depth": 2,
-      "tribe": "gad",
-      "apostle": "petr",
-      "kraeved": "Краевед · Урал",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Заложен город-завод на Исети; имя — в честь императрицы Екатерины.",
-        "core": "Город рождается из дела: сначала работа, потом стены.",
-        "bifurcation_point": "Рассеянные посёлки без городского ядра.",
-        "question": "Твой город — из дела или из забора?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_URAL_01",
-          "perspective": "Урал видит это как дело: город рождается из работы, не из забора.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Урала видит суть — дело как основа города."
-        }
-      ],
-      "most_accurate_reading": "LINE_URAL_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "URL_002",
-      "region": "ural",
-      "lines": ["LINE_URAL_01"],
-      "year": "XVIII в.",
-      "sort": 1750,
-      "title": "Демидовы",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.7,
-      "depth": 3,
-      "tribe": "asher",
-      "apostle": "filipp",
-      "kraeved": "Краевед · Урал",
+      "kraeved": "Дневники сознания",
       "key": true,
       "terminal": false,
-      "tour": "",
       "essence": {
-        "event": "Демидовы поднимают заводы; Урал становится металлургическим сердцем империи.",
-        "core": "Дело расцветает, когда есть свобода рук и материала.",
-        "bifurcation_point": "Государственная монополия без частной инициативы — более медленное освоение.",
-        "question": "Ты хозяин своего дела — или исполнитель?"
+        "event": "14 декабря 1825 года дворяне-офицеры вывели войска на Сенатскую площадь, но восстание было подавлено, что привело к усилению консерватизма и созданию III отделения.",
+        "core": "Разрыв между просвещенной элитой и государственной машиной, выбирающей стабильность через репрессии, а не через реформы.",
+        "bifurcation_point": "Возможность ранней либерализации Российской империи через конституционную монархию против сохранения самодержавия и жесткого полицейского контроля.",
+        "alt": "Конституционная монархия и ранняя либерализация — эволюционный путь реформ вместо революционного разрыва.",
+        "question": "Может ли власть игнорировать запрос на перемены, не рискуя накопить критическую массу разрушительного протеста?"
       },
       "readings": [
         {
-          "line_id": "LINE_URAL_01",
-          "perspective": "Урал видит это как свободу: дело расцветает, когда есть свобода рук.",
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как упущенную возможность: власть выбрала стабильность через репрессии вместо диалога с элитой. Это закрыло окно эволюционных реформ.",
           "depth": 0.85,
           "clarity": 0.9,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Урала видит суть — свобода как условие дела."
+          "note": "Наиболее точное прочтение: линия России видит суть — выбор стабильности ценой развития."
         }
       ],
-      "most_accurate_reading": "LINE_URAL_01",
-      "cards": [],
+      "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_002_A",
+          "label": "Конституционная монархия",
+          "scenario": "Ранняя либерализация через конституционную монархию — эволюционный путь, но менее стабильный.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.85,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_СМУТА_ШУЙСКИЕ_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-10", "extracted_from": "Посты #431, #425, #419"},
       "optics": []
     },
     {
-      "id": "URL_003",
-      "region": "ural",
-      "lines": ["LINE_URAL_01"],
-      "year": "1942",
-      "sort": 1942,
-      "title": "Эвакуация заводов",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.7,
+      "id": "BIF_CLUB226149554_003",
+      "package": "DELTA_BIFURCATION_CLUB226149554_003",
+      "type": "bifurcation",
+      "region": "ru",
+      "lines": ["LINE_RU_01"],
+      "year": "1881",
+      "sort": 1881,
+      "title": "Убийство Александра II и отказ от конституции Лорис-Меликова",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.88,
       "depth": 3,
       "tribe": "simeon",
-      "apostle": "judaiak",
-      "kraeved": "Краевед · Урал",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Сотни предприятий эвакуированы на Урал; регион становится кузницей фронта.",
-        "core": "В кризис дело собирается там, где есть воля и камень.",
-        "bifurcation_point": "Потеря промышленности запада без тыловой базы.",
-        "question": "Какова твоя тыловая база в кризис?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_URAL_01",
-          "perspective": "Урал видит это как тыл: в кризис дело собирается там, где есть воля и камень.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Урала видит суть — тыловая база как воля и камень."
-        }
-      ],
-      "most_accurate_reading": "LINE_URAL_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "URL_004",
-      "region": "ural",
-      "lines": ["LINE_URAL_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Индустриальный код",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.55,
-      "depth": 2,
-      "tribe": "levi",
-      "apostle": "foma",
-      "kraeved": "Краевед · Урал",
-      "key": false,
-      "terminal": true,
-      "tour": "",
-      "essence": {
-        "event": "Уральская промышленность перестраивается; вопрос о новом мастерстве открыт.",
-        "core": "Код дела жив, пока живы мастера.",
-        "bifurcation_point": "Деиндустриализация и утрата кода дела.",
-        "question": "Ты передаёшь мастерство — или теряешь его?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_URAL_01",
-          "perspective": "Урал видит это как выбор: мастерство передаётся или теряется. Код дела жив, пока живы мастера.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Урала видит суть — мастерство как условие кода."
-        }
-      ],
-      "most_accurate_reading": "LINE_URAL_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SPB_001",
-      "region": "spb",
-      "lines": ["LINE_SPB_01"],
-      "year": "1703",
-      "sort": 1703,
-      "title": "Основание Петербурга",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.6,
-      "depth": 3,
-      "tribe": "judah",
-      "apostle": "petr",
-      "kraeved": "Краевед · Петербург",
+      "apostle": "jakova",
+      "kraeved": "Дневники сознания",
       "key": true,
       "terminal": false,
-      "tour": "",
       "essence": {
-        "event": "Пётр I закладывает город на Неве — столицу, построенную волей, открывая окно в Европу.",
-        "core": "Город воли: культура как проект, а не как накопление.",
-        "bifurcation_point": "Естественный рост города без императорского указа.",
-        "question": "Что ты строишь из ничего — своей волей?"
+        "event": "1 марта 1881 года народовольцы убили Александра II, после чего Александр III под влиянием Победоносцева отверг проект конституции Лорис-Меликова.",
+        "core": "Упущенная возможность эволюционной реформы из-за террористического акта, спровоцировавшего реакцию закручивания гаек.",
+        "bifurcation_point": "Выбор между постепенным переходом к представительному правлению против возврата к жесткой неограниченной самодержавной власти.",
+        "alt": "Принятие конституции Лорис-Меликова — эволюционный переход к представительному правлению без революционного взрыва.",
+        "question": "Насколько опасно разрушать институты власти радикальными методами, если это хоронит шансы на мирные реформы?"
       },
       "readings": [
         {
-          "line_id": "LINE_SPB_01",
-          "perspective": "Петербург видит это как волю: город как проект, не накопление.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Петербурга видит суть — город как проект воли."
-        }
-      ],
-      "most_accurate_reading": "LINE_SPB_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SPB_002",
-      "region": "spb",
-      "lines": ["LINE_SPB_01"],
-      "year": "XVIII–XIX вв.",
-      "sort": 1800,
-      "title": "Имперская столица",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.7,
-      "depth": 2,
-      "tribe": "levi",
-      "apostle": "ioann",
-      "kraeved": "Краевед · Петербург",
-      "key": false,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Петербург — столица империи, центр науки, искусств и государственности.",
-        "core": "Концентрация смысла в одной точке даёт блеск и хрупкость.",
-        "bifurcation_point": "Столица в Москве — иной баланс страны.",
-        "question": "Не слишком ли хрупка твоя столица?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SPB_01",
-          "perspective": "Петербург видит это как концентрацию: блеск и хрупкость в одной точке.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Петербурга видит суть — концентрация как хрупкость."
-        }
-      ],
-      "most_accurate_reading": "LINE_SPB_01",
-      "cards": [],
-      "optics": []
-    },
-    {
-      "id": "SPB_003",
-      "region": "spb",
-      "lines": ["LINE_SPB_01"],
-      "year": "1941–1944",
-      "sort": 1941,
-      "title": "Блокада",
-      "level": "root",
-      "outcome": "consolidation",
-      "integrity": 0.75,
-      "depth": 3,
-      "tribe": "joseph",
-      "apostle": "petr",
-      "kraeved": "Краевед · Петербург",
-      "key": true,
-      "terminal": false,
-      "tour": "",
-      "essence": {
-        "event": "Почти 900 дней блокады: город голодает, но не сдаётся, сохраняя культуру.",
-        "core": "Код города проверяется осадой: то, что нельзя взять.",
-        "bifurcation_point": "Сдача и уничтожение города.",
-        "question": "Что в тебе нельзя взять осадой?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_SPB_01",
-          "perspective": "Петербург видит это как проверку: код города — то, что нельзя взять осадой.",
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как трагедию: террор убил не только царя, но и шанс на эволюцию. Реакция Александра III законсервировала противоречия до 1917.",
           "depth": 0.9,
           "clarity": 0.95,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Петербурга видит суть — код как несдаваемое."
+          "note": "Наиболее точное прочтение: линия России видит суть — террор как самоубийство реформы."
         }
       ],
-      "most_accurate_reading": "LINE_SPB_01",
-      "cards": [],
+      "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_003_A",
+          "label": "Принятие конституции",
+          "scenario": "Конституция Лорис-Меликова — эволюционный переход к представительному правлению. Но это требует отказа от террора.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.9,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_УЛОЖЕНИЕ_1649_01", "#КОДЕКС_ТРЕЗВОСТЬ_ПОЛИТИКА_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-05", "extracted_from": "Посты #447, #445, #441"},
       "optics": []
     },
     {
-      "id": "SPB_004",
-      "region": "spb",
-      "lines": ["LINE_SPB_01"],
-      "year": "сейчас",
-      "sort": 2026,
-      "title": "Город-текст",
-      "level": "root",
-      "outcome": "open",
-      "integrity": 0.6,
-      "depth": 2,
-      "tribe": "issachar",
-      "apostle": "ioann",
-      "kraeved": "Краевед · Петербург",
-      "key": false,
-      "terminal": true,
-      "tour": "",
+      "id": "BIF_CLUB226149554_004",
+      "package": "DELTA_BIFURCATION_CLUB226149554_004",
+      "type": "bifurcation",
+      "region": "ru",
+      "lines": ["LINE_RU_01", "LINE_ORDE_01"],
+      "year": "1327",
+      "sort": 1327,
+      "title": "Восстание в Твери и выбор Ивана Калиты",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.9,
+      "depth": 3,
+      "tribe": "joseph",
+      "apostle": "matfey",
+      "kraeved": "Дневники сознания",
+      "key": true,
+      "terminal": false,
       "essence": {
-        "event": "Петербург живёт как город-текст, музей и живая культура одновременно.",
-        "core": "Город воли требует постоянной воли.",
-        "bifurcation_point": "Музей без жизни.",
-        "question": "Ты держишь свой Петербург — или он держится по инерции?"
+        "event": "В 1327 году Иван Калита возглавил карательный ордынский поход на восставшую Тверь, получив взамен ярлык на великое княжение и право сбора дани.",
+        "core": "Использование внешней силы для устранения внутреннего конкурента и монополизации ресурсного потока.",
+        "bifurcation_point": "Выбор между солидарностью с народным сопротивлением ордынскому произволу и прагматичным союзом с Ордой для получения административной монополии.",
+        "alt": "Солидарность с Тверью и совместное сопротивление Орде — сохранение достоинства ценой отсутствия монополии.",
+        "question": "Оправдывает ли конечная цель объединения государства использование жестоких методов против своих же?"
       },
       "readings": [
         {
-          "line_id": "LINE_SPB_01",
-          "perspective": "Петербург видит это как выбор: город воли требует постоянной воли, не инерции.",
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как прагматизм: Калита выбрал монополию ценой солидарности. Это заложило паттерн 'цель оправдывает средства'.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия России видит суть — прагматизм ценой солидарности."
+        },
+        {
+          "line_id": "LINE_ORDE_01",
+          "perspective": "Орда видит это как естественный порядок: местная элита служит империи, получая привилегии. Калита — модель лояльного вассала.",
+          "depth": 0.4,
+          "clarity": 0.3,
+          "archontic_distortion": ["vertical_power", "delegation"],
+          "note": "Прочтение искажено программой вертикальной власти."
+        }
+      ],
+      "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_004_A",
+          "label": "Солидарность с Тверью",
+          "scenario": "Совместное сопротивление Орде — сохранение достоинства ценой отсутствия монополии. Но это требует высокого уровня соборности.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.9,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_ОРДА_ЯРЛЫК_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-10-27", "extracted_from": "Посты #494, #492, #489"},
+      "optics": []
+    },
+    {
+      "id": "BIF_CLUB226149554_005",
+      "package": "DELTA_BIFURCATION_CLUB226149554_005",
+      "type": "bifurcation",
+      "region": "litva",
+      "lines": ["LINE_RU_01", "LINE_LITHUANIA_01"],
+      "year": "1569",
+      "sort": 1569,
+      "title": "Люблинская уния и рождение Речи Посполитой",
+      "level": "trunk",
+      "outcome": "delegation",
+      "integrity": 0.85,
+      "depth": 3,
+      "tribe": "zevulun",
+      "apostle": "andrey",
+      "kraeved": "Дневники сознания",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "В 1569 году ВКЛ и Польша заключили Люблинскую унию, образовав Речь Посполитую. ВКЛ сохранило автономию, но уступило Короне Волынь и Киевщину.",
+        "core": "Вынужденный геополитический компромисс перед внешней угрозой, приводящий к потере территорий ради сохранения институтов.",
+        "bifurcation_point": "Выбор между полным поглощением Польшей против создания конфедерации с сохранением законов и казны, но ценой южных земель.",
+        "alt": "Отказ от унии и сохранение независимого ВКЛ — риск поглощения Москвой, но сохранение всех земель.",
+        "question": "Стоит ли жертвовать историческими землями и частью суверенитета ради выживания перед лицом общего врага?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_LITHUANIA_01",
+          "perspective": "Литва видит это как компромисс: потеря земель ради сохранения институтов. Это не капитуляция, а прагматичный выбор перед лицом московской угрозы.",
+          "depth": 0.85,
+          "clarity": 0.9,
+          "archontic_distortion": null,
+          "note": "Наиболее точное прочтение: линия Литвы видит суть — компромисс как способ выживания."
+        },
+        {
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как раскол единого пространства: ВКЛ ушло в западную орбиту, потеряв связь с русским кодом.",
+          "depth": 0.7,
+          "clarity": 0.6,
+          "archontic_distortion": ["territory_over_wholeness"],
+          "note": "Прочтение частично искажено: Россия видит потерю, но не видит онтологический выбор ВКЛ."
+        }
+      ],
+      "most_accurate_reading": "LINE_LITHUANIA_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_005_A",
+          "label": "Независимое ВКЛ",
+          "scenario": "Отказ от унии — сохранение всех земель, но риск поглощения Москвой. Требует высокого уровня соборности.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.85,
+        "stage_boundary": false
+      },
+      "cards": ["#ЛОНГРИД_КРАСНЫЙ_ЕГИПЕТ_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-12-05", "extracted_from": "Посты #604, #601, #589"},
+      "optics": []
+    },
+    {
+      "id": "BIF_CLUB226149554_006",
+      "package": "DELTA_BIFURCATION_CLUB226149554_006",
+      "type": "bifurcation",
+      "region": "spb",
+      "lines": ["LINE_RU_01", "LINE_SPB_01"],
+      "year": "1826",
+      "sort": 1826,
+      "title": "Создание III отделения и институт Бенкендорфа",
+      "level": "branch",
+      "outcome": "closure",
+      "integrity": 0.82,
+      "depth": 2,
+      "tribe": "levi",
+      "apostle": "matfey",
+      "kraeved": "Дневники сознания",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "В 1826 году Николай I учредил III отделение Собственной Е.И.В. канцелярии во главе с Бенкендорфом, создав централизованный орган политического сыска.",
+        "core": "Институционализация страха перед внутренним хаосом, превращающая охранительную функцию в системный контроль над мыслью.",
+        "bifurcation_point": "Выбор между поиском диалога с образованным обществом и построением жесткой полицейской вертикали, изолирующей власть.",
+        "alt": "Диалог с обществом и реформы вместо полицейского контроля — риск хаоса, но шанс на живую связь.",
+        "question": "Способна ли тотальная опека обеспечить стабильность, или она лишь консервирует противоречия, ведущие к взрыву?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_RU_01",
+          "perspective": "Россия видит это как институционализацию страха: власть выбрала контроль вместо диалога, законсервировав противоречия до 1917.",
           "depth": 0.8,
           "clarity": 0.85,
           "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Петербурга видит суть — воля как условие города."
+          "note": "Наиболее точное прочтение: линия России видит суть — контроль как консервация взрыва."
         }
       ],
-      "most_accurate_reading": "LINE_SPB_01",
-      "cards": [],
+      "most_accurate_reading": "LINE_RU_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_CLUB_006_A",
+          "label": "Диалог с обществом",
+          "scenario": "Реформы и диалог вместо полицейского контроля — риск хаоса, но шанс на живую связь.",
+          "archontic_program": null,
+          "outcome_if_chosen": "consolidation",
+          "visual_direction": "right",
+          "visual_color": "#4f8f7b"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.75,
+        "stage_boundary": false
+      },
+      "cards": ["#ИСТ_СМУТА_ШУЙСКИЕ_01"],
+      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-10-31", "extracted_from": "Посты #500, #504, #506"},
       "optics": []
     }
   ],
@@ -1598,265 +1687,7 @@
       "a": "NOV_002",
       "b": "BIF_004",
       "label": "горизонталь против вертикали"
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_001",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_001",
-      "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_ORDE_01"],
-      "year": "1240-1242",
-      "sort": 1240,
-      "title": "Выбор Александра Невского: Орда или Запад",
-      "level": "root",
-      "outcome": "delegation",
-      "integrity": 0.9,
-      "depth": 4,
-      "tribe": "judah",
-      "apostle": "petr",
-      "kraeved": "Дневники сознания",
-      "key": true,
-      "terminal": false,
-      "essence": {
-        "event": "В 1240–1242 годах Александр Невский разбивает шведов и немецких рыцарей, но затем заключает союз с ханом Батыем, принимая вассальную зависимость в обмен на льготы для православной церкви.",
-        "core": "Жертва внешним политическим суверенитетом ради сохранения внутреннего культурного и духовного ядра.",
-        "bifurcation_point": "Выбор между союзом с католическим Западом, требовавшим религиозного подчинения, и принятием политико-финансового ига Золотой Орды для сохранения православной веры.",
-        "alt": "Союз с католическим Западом с принятием религиозного подчинения Риму — сохранение политического суверенитета ценой духовной автономии.",
-        "question": "Готовы ли мы жертвовать внешним политическим влиянием ради сохранения внутренней культурной целостности?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как онтологический выбор: жертва политическим суверенитетом ради духовного ядра. Невский — не коллаборационист, а хранитель кода через жертву.",
-          "depth": 0.9,
-          "clarity": 0.95,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — жертва внешнего ради внутреннего."
-        },
-        {
-          "line_id": "LINE_ORDE_01",
-          "perspective": "Орда видит это как естественный порядок: сильный диктует слабому, союз — акт милости победителя.",
-          "depth": 0.4,
-          "clarity": 0.3,
-          "archontic_distortion": ["vertical_power", "delegation"],
-          "note": "Прочтение искажено программой вертикальной власти: Орда видит только свою выгоду."
-        }
-      ],
-      "most_accurate_reading": "LINE_RU_01",
-      "cards": ["#ИСТ_ОРДА_ЯРЛЫК_01", "#ОНТ_ВИЗИТКА_РУИСХ_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-03", "extracted_from": "Посты #559, #507, #505"}
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_002",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_002",
-      "region": "spb",
-      "lines": ["LINE_RU_01"],
-      "year": "1825",
-      "sort": 1825,
-      "title": "Восстание декабристов и выбор Николая I",
-      "level": "trunk",
-      "outcome": "closure",
-      "integrity": 0.85,
-      "depth": 3,
-      "tribe": "ruvim",
-      "apostle": "foma",
-      "kraeved": "Дневники сознания",
-      "key": true,
-      "terminal": false,
-      "essence": {
-        "event": "14 декабря 1825 года дворяне-офицеры вывели войска на Сенатскую площадь, но восстание было подавлено, что привело к усилению консерватизма и созданию III отделения.",
-        "core": "Разрыв между просвещенной элитой и государственной машиной, выбирающей стабильность через репрессии, а не через реформы.",
-        "bifurcation_point": "Возможность ранней либерализации Российской империи через конституционную монархию против сохранения самодержавия и жесткого полицейского контроля.",
-        "alt": "Конституционная монархия и ранняя либерализация — эволюционный путь реформ вместо революционного разрыва.",
-        "question": "Может ли власть игнорировать запрос на перемены, не рискуя накопить критическую массу разрушительного протеста?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как упущенную возможность: власть выбрала стабильность через репрессии вместо диалога с элитой. Это закрыло окно эволюционных реформ.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — выбор стабильности ценой развития."
-        }
-      ],
-      "most_accurate_reading": "LINE_RU_01",
-      "cards": ["#ИСТ_СМУТА_ШУЙСКИЕ_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-10", "extracted_from": "Посты #431, #425, #419"}
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_003",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_003",
-      "region": "ru",
-      "lines": ["LINE_RU_01"],
-      "year": "1881",
-      "sort": 1881,
-      "title": "Убийство Александра II и отказ от конституции Лорис-Меликова",
-      "level": "trunk",
-      "outcome": "fragmentation",
-      "integrity": 0.88,
-      "depth": 3,
-      "tribe": "simeon",
-      "apostle": "jakova",
-      "kraeved": "Дневники сознания",
-      "key": true,
-      "terminal": false,
-      "essence": {
-        "event": "1 марта 1881 года народовольцы убили Александра II, после чего Александр III под влиянием Победоносцева отверг проект конституции Лорис-Меликова.",
-        "core": "Упущенная возможность эволюционной реформы из-за террористического акта, спровоцировавшего реакцию закручивания гаек.",
-        "bifurcation_point": "Выбор между постепенным переходом к представительному правлению против возврата к жесткой неограниченной самодержавной власти.",
-        "alt": "Принятие конституции Лорис-Меликова — эволюционный переход к представительному правлению без революционного взрыва.",
-        "question": "Насколько опасно разрушать институты власти радикальными методами, если это хоронит шансы на мирные реформы?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как трагедию: террор убил не только царя, но и шанс на эволюцию. Реакция Александра III законсервировала противоречия до 1917.",
-          "depth": 0.9,
-          "clarity": 0.95,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — террор как самоубийство реформы."
-        }
-      ],
-      "most_accurate_reading": "LINE_RU_01",
-      "cards": ["#ИСТ_УЛОЖЕНИЕ_1649_01", "#КОДЕКС_ТРЕЗВОСТЬ_ПОЛИТИКА_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-11-05", "extracted_from": "Посты #447, #445, #441"}
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_004",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_004",
-      "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_ORDE_01"],
-      "year": "1327",
-      "sort": 1327,
-      "title": "Восстание в Твери и выбор Ивана Калиты",
-      "level": "trunk",
-      "outcome": "consolidation",
-      "integrity": 0.9,
-      "depth": 3,
-      "tribe": "joseph",
-      "apostle": "matfey",
-      "kraeved": "Дневники сознания",
-      "key": true,
-      "terminal": false,
-      "essence": {
-        "event": "В 1327 году Иван Калита возглавил карательный ордынский поход на восставшую Тверь, получив взамен ярлык на великое княжение и право сбора дани.",
-        "core": "Использование внешней силы для устранения внутреннего конкурента и монополизации ресурсного потока.",
-        "bifurcation_point": "Выбор между солидарностью с народным сопротивлением ордынскому произволу и прагматичным союзом с Ордой для получения административной монополии.",
-        "alt": "Солидарность с Тверью и совместное сопротивление Орде — сохранение достоинства ценой отсутствия монополии.",
-        "question": "Оправдывает ли конечная цель объединения государства использование жестоких методов против своих же?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как прагматизм: Калита выбрал монополию ценой солидарности. Это заложило паттерн 'цель оправдывает средства'.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — прагматизм ценой солидарности."
-        },
-        {
-          "line_id": "LINE_ORDE_01",
-          "perspective": "Орда видит это как естественный порядок: местная элита служит империи, получая привилегии. Калита — модель лояльного вассала.",
-          "depth": 0.4,
-          "clarity": 0.3,
-          "archontic_distortion": ["vertical_power", "delegation"],
-          "note": "Прочтение искажено программой вертикальной власти."
-        }
-      ],
-      "most_accurate_reading": "LINE_RU_01",
-      "cards": ["#ИСТ_ОРДА_ЯРЛЫК_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-10-27", "extracted_from": "Посты #494, #492, #489"}
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_005",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_005",
-      "region": "litva",
-      "lines": ["LINE_RU_01", "LINE_LITHUANIA_01"],
-      "year": "1569",
-      "sort": 1569,
-      "title": "Люблинская уния и рождение Речи Посполитой",
-      "level": "trunk",
-      "outcome": "delegation",
-      "integrity": 0.85,
-      "depth": 3,
-      "tribe": "zevulun",
-      "apostle": "andrey",
-      "kraeved": "Дневники сознания",
-      "key": true,
-      "terminal": false,
-      "essence": {
-        "event": "В 1569 году ВКЛ и Польша заключили Люблинскую унию, образовав Речь Посполитую. ВКЛ сохранило автономию, но уступило Короне Волынь и Киевщину.",
-        "core": "Вынужденный геополитический компромисс перед внешней угрозой, приводящий к потере территорий ради сохранения институтов.",
-        "bifurcation_point": "Выбор между полным поглощением Польшей против создания конфедерации с сохранением законов и казны, но ценой южных земель.",
-        "alt": "Отказ от унии и сохранение независимого ВКЛ — риск поглощения Москвой, но сохранение всех земель.",
-        "question": "Стоит ли жертвовать историческими землями и частью суверенитета ради выживания перед лицом общего врага?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_LITHUANIA_01",
-          "perspective": "Литва видит это как компромисс: потеря земель ради сохранения институтов. Это не капитуляция, а прагматичный выбор перед лицом московской угрозы.",
-          "depth": 0.85,
-          "clarity": 0.9,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия Литвы видит суть — компромисс как способ выживания."
-        },
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как раскол единого пространства: ВКЛ ушло в западную орбиту, потеряв связь с русским кодом.",
-          "depth": 0.7,
-          "clarity": 0.6,
-          "archontic_distortion": ["territory_over_wholeness"],
-          "note": "Прочтение частично искажено: Россия видит потерю, но не видит онтологический выбор ВКЛ."
-        }
-      ],
-      "most_accurate_reading": "LINE_LITHUANIA_01",
-      "cards": ["#ЛОНГРИД_КРАСНЫЙ_ЕГИПЕТ_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-12-05", "extracted_from": "Посты #604, #601, #589"}
-    },
-    {
-      "package": "DELTA_BIFURCATION_CLUB226149554_006",
-      "type": "bifurcation",
-      "id": "BIF_CLUB226149554_006",
-      "region": "spb",
-      "lines": ["LINE_RU_01"],
-      "year": "1826",
-      "sort": 1826,
-      "title": "Создание III отделения и институт Бенкендорфа",
-      "level": "branch",
-      "outcome": "closure",
-      "integrity": 0.82,
-      "depth": 2,
-      "tribe": "levi",
-      "apostle": "matfey",
-      "kraeved": "Дневники сознания",
-      "key": false,
-      "terminal": false,
-      "essence": {
-        "event": "В 1826 году Николай I учредил III отделение Собственной Е.И.В. канцелярии во главе с Бенкендорфом, создав централизованный орган политического сыска.",
-        "core": "Институционализация страха перед внутренним хаосом, превращающая охранительную функцию в системный контроль над мыслью.",
-        "bifurcation_point": "Выбор между поиском диалога с образованным обществом и построением жесткой полицейской вертикали, изолирующей власть.",
-        "alt": "Диалог с обществом и реформы вместо полицейского контроля — риск хаоса, но шанс на живую связь.",
-        "question": "Способна ли тотальная опека обеспечить стабильность, или она лишь консервирует противоречия, ведущие к взрыву?"
-      },
-      "readings": [
-        {
-          "line_id": "LINE_RU_01",
-          "perspective": "Россия видит это как институционализацию страха: власть выбрала контроль вместо диалога, законсервировав противоречия до 1917.",
-          "depth": 0.8,
-          "clarity": 0.85,
-          "archontic_distortion": null,
-          "note": "Наиболее точное прочтение: линия России видит суть — контроль как консервация взрыва."
-        }
-      ],
-      "most_accurate_reading": "LINE_RU_01",
-      "cards": ["#ИСТ_СМУТА_ШУЙСКИЕ_01"],
-      "source": {"material": "Дневники сознания", "author": "Дневники сознания", "timestamp": "2026-10-31", "extracted_from": "Посты #500, #504, #506"}
     }
   ],
-  "honesty_note": "Все 41 узел мигрированы из liniarium_dataset.json. Добавлены поля essence, readings, most_accurate_reading, lines. Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации."
+  "honesty_note": "Все 47 узлов (13 еврейской линии + 34 существующих) мигрированы в новый формат. Добавлены поля: alternative_paths, verification_points, visual_properties. Еврейская линия содержит точки верификации (пророчество → исполнение). Все бифуркации еврейской линии предопределены (predetermined: true). Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации."
 }
