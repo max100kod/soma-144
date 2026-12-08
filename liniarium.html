@@ -75,6 +75,7 @@
 .fld{margin-bottom:8px}
 .fld label{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .fld label output{color:var(--gold-hi);font-family:var(--mono);letter-spacing:0;text-transform:none;font-size:10px}
+.fld label .hint{font-weight:normal;text-transform:none;letter-spacing:0;color:var(--dim);font-size:9px;margin-left:4px}
 input[type=text],select{width:100%;padding:7px 9px;background:var(--bg2);border:1px solid var(--line);border-radius:7px;color:var(--cream);font-size:12px;font-family:var(--san)}
 input:focus,select:focus{outline:none;border-color:var(--gold)}
 select{cursor:pointer}
@@ -212,8 +213,8 @@ footer{max-width:1720px;margin:0 auto;padding:0 18px 26px;font-size:10px;color:v
       <h2>Фильтры<span class="bdg" id="fCount">0</span></h2>
       <div class="sub">Применяются мгновенно к линии, гобелену и матрице.</div>
       <div class="fld"><label>Поиск</label><input type="text" id="q" placeholder="год, название, суть…" autocomplete="off"></div>
-      <div class="fld"><label>Линия</label><select id="fLine"></select></div>
-      <div class="fld"><label>Регион (география события)</label><select id="fRegion"></select></div>
+      <div class="fld"><label>Линия <span class="hint">(онтологическая траектория)</span></label><select id="fLine"></select></div>
+      <div class="fld"><label>Регион <span class="hint">(география события)</span></label><select id="fRegion"></select></div>
       <div class="row2">
         <div class="fld"><label>Колено</label><select id="fTribe"></select></div>
         <div class="fld"><label>Апостол</label><select id="fApos"></select></div>
@@ -425,6 +426,35 @@ function renderLine(){
     }
   }
 
+  /* ═══ ИСПРАВЛЕНИЕ 1: ИЗЛОМ В УЗЛЕ С РЕАЛЬНЫМИ УГЛАМИ ═══ */
+  var d='M '+(x0-60)+' '+items[0].y;
+  items.forEach(function(it,i){
+    var prevY=(i===0)?it.y:items[i-1].y;
+    /* Горизонтальный подход к точке бифуркации */
+    d+=' L '+it.x+' '+prevY;
+    /* Излом (преломление) непосредственно в координате X узла */
+    var dy=it.y-prevY;
+    if(dy>0){
+      if(it.n.level==='root'){
+        /* 90°: строгий вертикальный излом */
+        d+=' L '+it.x+' '+it.y;
+      }else if(it.n.level==='trunk'){
+        /* 45°: диагональный излом (при 45° dx = dy) */
+        d+=' L '+(it.x+dy)+' '+it.y;
+      }else{
+        /* 15°: пологий излом (tan(15°) ≈ 0.268, значит dx ≈ dy * 3.73) */
+        var dx15=Math.round(dy*3.73);
+        d+=' L '+(it.x+dx15)+' '+it.y;
+      }
+    }
+    /* Горизонтальный выход к следующему узлу */
+    if(i<items.length-1){
+      d+=' L '+items[i+1].x+' '+it.y;
+    }else{
+      d+=' L '+(it.x+80)+' '+it.y;
+    }
+  });
+
   /* сегменты по этапам (P-030) + градиент созревания (P-029) */
   for(var i=0;i<items.length-1;i++){
     var a=items[i],b=items[i+1];
@@ -461,7 +491,17 @@ function renderLine(){
     if(n.tribe&&TI[n.tribe])g2.appendChild(tx(x-25,y-13,TI[n.tribe].sym,{fill:'#9b7fc4','font-size':12,'text-anchor':'middle'}));
     g2.appendChild(tx(x,y+32,n.year,{fill:'#ece0c6','font-size':13,'text-anchor':'middle','font-weight':'bold'}));
     g2.appendChild(tx(x,y+48,String(n.title).length>24?String(n.title).slice(0,23)+'…':n.title,{fill:'#9c907a','font-size':10.5,'text-anchor':'middle'}));
-    g2.appendChild(tx(x,y-22,(isRef?'преломление ':'')+lv.a+'°',{fill:isRef?'#ffd76a':lv.c,'font-size':9.5,'text-anchor':'middle'}));
+
+    /* ═══ ИСПРАВЛЕНИЕ 2: НАДПИСЬ УГЛА С РЕАЛЬНЫМ ЗНАЧЕНИЕМ ═══ */
+    var angleText=(it.n.level==='root'?'90°':(it.n.level==='trunk'?'45°':'15°'));
+    var refractionLabel=(isRef?'преломление ':'');
+    g2.appendChild(tx(x,y-22,refractionLabel+angleText,{
+      fill:isRef?'#ffd76a':lv.c,
+      'font-size':9.5,
+      'text-anchor':'middle',
+      'font-weight':isRef?'bold':'normal'
+    }));
+
     g2.appendChild(hit(x,y,22,function(){openNode(n.id)},n.year+' · '+n.title+'\n'+soul(n.tribe,n.apos)+' · риск '+an.score));
     chart.appendChild(g2);
 
