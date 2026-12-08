@@ -1608,6 +1608,1162 @@
           "archontic_distortion": null,
           "note": "Наиболее точное прочтение: линия России видит суть — контроль как консервация взрыва."
         }
+            ,
+    {
+      "id": "TAM_001",
+      "region": "taman",
+      "lines": ["LINE_TAMAN_01"],
+      "year": "VI в. до н.э.",
+      "sort": -550,
+      "title": "Фанагория",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "zevulun",
+      "apostle": "andrey",
+      "kraeved": "Краевед · Юг",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Греческая колонизация Таманского полуострова; полис становится узлом встречи эллинского и местного миров.",
+        "core": "Место становится живым, когда через него идёт обмен — товарами, ремёслами, словами.",
+        "bifurcation_point": "Изолированная местная культура без морского моста; иной темп и иной код региона.",
+        "alt": "Замкнутость без обмена — культурное обеднение, отсутствие моста между мирами.",
+        "question": "Через какой мост твой регион сегодня получает смысл извне?"
+      },
+      "readings": [
+        {"line_id": "LINE_TAMAN_01", "perspective": "Тамань видит это как начало: место живёт обменом, не изоляцией. Мост между мирами.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Тамани видит суть — обмен как условие жизни."}
+      ],
+      "most_accurate_reading": "LINE_TAMAN_01",
+      "alternative_paths": [
+        {"id": "ALT_TAM_001_A", "label": "Изоляция", "scenario": "Замкнутая местная культура без морского моста — иной темп и иной код.", "archontic_program": "territory_over_wholeness", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.75, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "TAM_002",
+      "region": "taman",
+      "lines": ["LINE_TAMAN_01"],
+      "year": "X–XI вв.",
+      "sort": 1000,
+      "title": "Тмутаракань",
+      "level": "root",
+      "outcome": "fragmentation",
+      "integrity": 0.38,
+      "depth": 4,
+      "tribe": "issachar",
+      "apostle": "faddey",
+      "kraeved": "Краевед · Юг",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Тмутараканское княжество — форпост Руси на Тамани, граница интересов Руси и Византии. После расцвета — разрыв устойчивых связей с центром.",
+        "core": "Окраина без связи с центром перестаёт быть форпостом. Связь держит код; разрыв его стирает.",
+        "bifurcation_point": "Сохранение связи с Киевом и Черниговом: постоянный мост вместо пустеющей периферии.",
+        "alt": "Потеря связи с центром — превращение форпоста в пустырь.",
+        "question": "Какие связи с центром ты считаешь далёкими, хотя именно они держат код твоего места?"
+      },
+      "readings": [
+        {"line_id": "LINE_TAMAN_01", "perspective": "Тамань видит это как урок: периферия без связи с центром теряет код. Мост важнее расстояния.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Тамани видит суть — связь держит код."}
+      ],
+      "most_accurate_reading": "LINE_TAMAN_01",
+      "alternative_paths": [
+        {"id": "ALT_TAM_002_A", "label": "Разрыв с центром", "scenario": "Потеря связи с Киевом — превращение форпоста в пустырь.", "archontic_program": "territory_over_wholeness", "outcome_if_chosen": "fragmentation", "visual_direction": "down", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.85, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "TAM_003",
+      "region": "taman",
+      "lines": ["LINE_TAMAN_01"],
+      "year": "1792",
+      "sort": 1792,
+      "title": "Черноморские казаки",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.75,
+      "depth": 3,
+      "tribe": "gad",
+      "apostle": "jakova",
+      "kraeved": "Краевед · Юг",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Переселение черноморского казачьего войска на Кубань; соборная организация жизни на новой земле.",
+        "core": "Новая земля обживается общиной: порядок рождается из совместной ответственности, а не из указа.",
+        "bifurcation_point": "Освоение края как частной коммерческой экспансии без общинного уклада.",
+        "alt": "Частная коммерческая экспансия — ресурсное освоение без соборности.",
+        "question": "Ты обживаешь место как общину — или как ресурс?"
+      },
+      "readings": [
+        {"line_id": "LINE_TAMAN_01", "perspective": "Тамань видит это как соборность: община как способ обживания, не ресурс.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Тамани видит суть — община как способ жизни."}
+      ],
+      "most_accurate_reading": "LINE_TAMAN_01",
+      "alternative_paths": [
+        {"id": "ALT_TAM_003_A", "label": "Коммерческая экспансия", "scenario": "Освоение как ресурс без общинного уклада — потеря соборности.", "archontic_program": "inverted_pyramid_logic", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.8, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "TAM_004",
+      "region": "taman",
+      "lines": ["LINE_TAMAN_01"],
+      "year": "1943",
+      "sort": 1943,
+      "title": "Голубая линия",
+      "level": "branch",
+      "outcome": "consolidation",
+      "integrity": 0.6,
+      "depth": 2,
+      "tribe": "simeon",
+      "apostle": "jakovz",
+      "kraeved": "Краевед · Юг",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Прорыв сильно укреплённой обороны на Таманском полуострове; тактический излом с большой ценой.",
+        "core": "Выбор пути вместо прямого давления. Малое решение на местности меняет цену большой операции.",
+        "bifurcation_point": "Лобовой штурм без манёвра через лиманы; затяжное позиционное стояние и иные потери.",
+        "alt": "Лобовой штурм — затяжное позиционное стояние, иные потери.",
+        "question": "Где ты давишь в лоб, когда нужен обходной путь?"
+      },
+      "readings": [
+        {"line_id": "LINE_TAMAN_01", "perspective": "Тамань видит это как тактику: обходной путь вместо лобового давления.", "depth": 0.7, "clarity": 0.75, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Тамани видит суть — выбор пути."}
+      ],
+      "most_accurate_reading": "LINE_TAMAN_01",
+      "alternative_paths": [
+        {"id": "ALT_TAM_004_A", "label": "Лобовой штурм", "scenario": "Прямое давление без манёвра — затяжное стояние и большие потери.", "archontic_program": null, "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.65, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "TAM_005",
+      "region": "taman",
+      "lines": ["LINE_TAMAN_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Курортная эпоха",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.66,
+      "depth": 3,
+      "tribe": "asher",
+      "apostle": "ioann",
+      "kraeved": "Краевед · Юг",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Курортный поток, инфраструктура, цифровые сервисы. Регион выбирает между потреблением и погружением.",
+        "core": "Место либо расходуется гостем, либо раскрывается ему. От этого зависит, останется ли оно живым.",
+        "bifurcation_point": "Курорт как потребление: место расходуется, память вытесняется сервисом.",
+        "alt": "Потребление места без погружения в его код — расходование памяти.",
+        "question": "Ты приезжаешь потреблять место — или входить в его код?"
+      },
+      "readings": [
+        {"line_id": "LINE_TAMAN_01", "perspective": "Тамань видит это как выбор: потребление vs погружение. Код места либо раскрывается, либо расходуется.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Тамани видит суть — выбор отношения к месту."}
+      ],
+      "most_accurate_reading": "LINE_TAMAN_01",
+      "alternative_paths": [
+        {"id": "ALT_TAM_005_A", "label": "Потребление", "scenario": "Курорт как расходование места — память вытесняется сервисом.", "archontic_program": "attention_fragmentation", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_001",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "исток",
+      "sort": -9000,
+      "title": "Валдай",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.8,
+      "depth": 3,
+      "tribe": "benjamin",
+      "apostle": "andrey",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Вода собирается из болот и ручьёв Валдайской возвышенности. Здесь рождается река, ставшая осью половины страны.",
+        "core": "Код начала: малое есть источник большого. Отношение к истоку показывает отношение к собственным корням.",
+        "bifurcation_point": "Исток мог остаться безымянным ручьём — код начала формируется, только когда его признают началом.",
+        "alt": "Исток как безымянный ручей — код начала не формируется.",
+        "question": "Где исток твоего дела — и ты его охраняешь или застраиваешь?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как начало: исток как код, не как география. Отношение к истоку = отношение к корням.", "depth": 0.85, "clarity": 0.9, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — исток как код."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_001_A", "label": "Безымянный ручей", "scenario": "Исток не признаётся началом — код не формируется.", "archontic_program": "nostalgia_over_present", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.85, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_002",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "1221",
+      "sort": 1221,
+      "title": "Нижний Новгород",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.66,
+      "depth": 3,
+      "tribe": "gad",
+      "apostle": "filipp",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "На слиянии Оки и Волги поставлена крепость: форпост, торг и узел дорог.",
+        "core": "Слияние двух потоков требует выбора: торговать или обороняться.",
+        "bifurcation_point": "Торг без крепости — узел обмена, а не обороны.",
+        "alt": "Торг без крепости — уязвимость перед внешним давлением.",
+        "question": "Что ты строишь на слиянии своих потоков — мост или стену?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как выбор: слияние требует решения — мост или стена.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — выбор на слиянии."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_002_A", "label": "Торг без крепости", "scenario": "Узел обмена без обороны — уязвимость перед внешним давлением.", "archontic_program": null, "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_003",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "1552",
+      "sort": 1552,
+      "title": "Казань",
+      "level": "root",
+      "outcome": "delegation",
+      "integrity": 0.6,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "matfey",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Взятие Казани: Волга становится русской рекой по всей длине; славянский, тюркский и финно-угорский коды сшиваются в один узор.",
+        "core": "Прививка или поглощение: большой код растёт, только если сохраняет ветви.",
+        "bifurcation_point": "Союз равных ханств и княжеств при сохранении собственного права.",
+        "alt": "Поглощение без прививки — потеря ветвей, обеднение узора.",
+        "question": "Ты расширяешься присоединением — или поглощением?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как выбор: прививка vs поглощение. Большой код растёт через сохранение ветвей.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — прививка, не поглощение."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_003_A", "label": "Поглощение", "scenario": "Присоединение без прививки — потеря ветвей, обеднение узора.", "archontic_program": "cultural_substitution", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.8, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_004",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "1670",
+      "sort": 1670,
+      "title": "Разин",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.42,
+      "depth": 2,
+      "tribe": "naftali",
+      "apostle": "simonk",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Поход Степана Разина вверх и вниз по Волге: вольница против сыска беглых и воевод.",
+        "core": "Когда вертикаль забирает подвижность, река отвечает вольницей.",
+        "bifurcation_point": "Договорные общины с признанием службы вместо бунта.",
+        "alt": "Договорные общины — сохранение подвижности через служение.",
+        "question": "Где в твоей жизни река уже отвечает вольницей?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как реакцию: вертикаль забирает подвижность — река отвечает вольницей.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — реакция на вертикаль."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_004_A", "label": "Договорные общины", "scenario": "Признание службы — сохранение подвижности без бунта.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.6, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_005",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "1942",
+      "sort": 1942,
+      "title": "Сталинград",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "simeon",
+      "apostle": "petr",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Волга становится рубежом: переправы, приказ не отступать, город на реке решает исход войны.",
+        "core": "Река как последний рубеж, за которым только ответственность.",
+        "bifurcation_point": "Оборона на левом берегу без уличных боёв.",
+        "alt": "Отступление за Волгу — потеря рубежа, потеря ответственности.",
+        "question": "Какой твой рубеж, за который ты не отступаешь?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как рубеж: река как последняя линия ответственности.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — рубеж как ответственность."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_005_A", "label": "Отступление за Волгу", "scenario": "Потеря рубежа — потеря ответственности, сдача позиций.", "archontic_program": "delegation", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.8, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "VOL_006",
+      "region": "volga",
+      "lines": ["LINE_VOLGA_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Дельта · Астрахань",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.58,
+      "depth": 2,
+      "tribe": "joseph",
+      "apostle": "ioann",
+      "kraeved": "Краевед · Волга",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Волга разбивается на сотни рукавов и уходит в Каспий. Дельта живёт своим ритмом, уровень моря решает её судьбу.",
+        "core": "Устье показывает, что река несла всю дорогу.",
+        "bifurcation_point": "Дельта как охраняемый сад, а не ресурсная окраина.",
+        "alt": "Дельта как ресурсная окраина — утрата смысла пути.",
+        "question": "Что твоя река несёт к устью?"
+      },
+      "readings": [
+        {"line_id": "LINE_VOLGA_01", "perspective": "Волга видит это как итог: устье показывает, что река несла всю дорогу.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Волги видит суть — устье как итог пути."}
+      ],
+      "most_accurate_reading": "LINE_VOLGA_01",
+      "alternative_paths": [
+        {"id": "ALT_VOL_006_A", "label": "Ресурсная окраина", "scenario": "Дельта как сырьевой придаток — утрата смысла пути.", "archontic_program": "inverted_pyramid_logic", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.65, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "DON_001",
+      "region": "don",
+      "lines": ["LINE_DON_01"],
+      "year": "исток",
+      "sort": -9000,
+      "title": "Новомосковск",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.74,
+      "depth": 2,
+      "tribe": "naftali",
+      "apostle": "varfol",
+      "kraeved": "Краевед · Дон",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Дон начинается из ручьёв на Среднерусской возвышенности и течёт на юг к морю.",
+        "core": "Река-уклад, который держится сам собой, изнутри, без внешних притоков.",
+        "bifurcation_point": "Исток без охранного статуса — код начала растворяется в застройке.",
+        "alt": "Застройка истока — растворение кода начала.",
+        "question": "Что в тебе держится без внешних притоков?"
+      },
+      "readings": [
+        {"line_id": "LINE_DON_01", "perspective": "Дон видит это как уклад: река держится изнутри, не извне.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Дона видит суть — уклад как внутренняя связь."}
+      ],
+      "most_accurate_reading": "LINE_DON_01",
+      "alternative_paths": [
+        {"id": "ALT_DON_001_A", "label": "Застройка истока", "scenario": "Код начала растворяется в застройке — потеря внутренней связи.", "archontic_program": "attention_fragmentation", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.75, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "DON_002",
+      "region": "don",
+      "lines": ["LINE_DON_01"],
+      "year": "1570",
+      "sort": 1570,
+      "title": "Донские казаки",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.68,
+      "depth": 3,
+      "tribe": "naftali",
+      "apostle": "filipp",
+      "kraeved": "Краевед · Дон",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Первое царское письмо донским казакам: государство признаёт общину на реке и начинает кормить её жалованием.",
+        "core": "Свобода, признанная властью, получает цену и условия.",
+        "bifurcation_point": "Вольница без признания: только река и круг.",
+        "alt": "Вольница без признания — сохранение свободы без жалования.",
+        "question": "Какую свободу ты согласился оформлять документом?"
+      },
+      "readings": [
+        {"line_id": "LINE_DON_01", "perspective": "Дон видит это как цену: свобода, признанная властью, получает условия.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Дона видит суть — цена признания."}
+      ],
+      "most_accurate_reading": "LINE_DON_01",
+      "alternative_paths": [
+        {"id": "ALT_DON_002_A", "label": "Вольница без признания", "scenario": "Свобода без жалования — только река и круг, без государственных условий.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "DON_003",
+      "region": "don",
+      "lines": ["LINE_DON_01"],
+      "year": "1708",
+      "sort": 1708,
+      "title": "Булавин",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.4,
+      "depth": 2,
+      "tribe": "ruvim",
+      "apostle": "simonk",
+      "kraeved": "Краевед · Дон",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Восстание Кондратия Булавина против сыска беглых; правило «с Дона выдачи нет» взломано силой.",
+        "core": "Когда уступают первое правило, остальные правила теряют вес.",
+        "bifurcation_point": "Договор о границах сыска при сохранении уклада.",
+        "alt": "Договор о границах — сохранение уклада при ограничении сыска.",
+        "question": "Какое твоё первое правило уже уступлено?"
+      },
+      "readings": [
+        {"line_id": "LINE_DON_01", "perspective": "Дон видит это как уступку: первое правило уступлено — остальные теряют вес.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Дона видит суть — уступка первого правила."}
+      ],
+      "most_accurate_reading": "LINE_DON_01",
+      "alternative_paths": [
+        {"id": "ALT_DON_003_A", "label": "Договор о границах", "scenario": "Договор о сыске при сохранении уклада — компромисс без потери основы.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.6, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "DON_004",
+      "region": "don",
+      "lines": ["LINE_DON_01"],
+      "year": "1919",
+      "sort": 1919,
+      "title": "Расказачивание",
+      "level": "root",
+      "outcome": "fragmentation",
+      "integrity": 0.26,
+      "depth": 3,
+      "tribe": "joseph",
+      "apostle": "faddey",
+      "kraeved": "Краевед · Дон",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Циркуляр о расказачивании: сословие, уклад и войсковая память ломаются системно и целенаправленно.",
+        "core": "Разрыв кода происходит тогда, когда носителей заменяют функцией.",
+        "bifurcation_point": "Сохранение казачества как служилого сословия без террора.",
+        "alt": "Сохранение сословия — медленный распад, но без террора.",
+        "question": "Где тебя заменили функцией?"
+      },
+      "readings": [
+        {"line_id": "LINE_DON_01", "perspective": "Дон видит это как разрыв: носителей заменили функцией — код сломан.", "depth": 0.85, "clarity": 0.9, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Дона видит суть — замена носителей функцией."}
+      ],
+      "most_accurate_reading": "LINE_DON_01",
+      "alternative_paths": [
+        {"id": "ALT_DON_004_A", "label": "Сохранение сословия", "scenario": "Медленный распад без террора — код не сломан мгновенно.", "archontic_program": null, "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.85, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "DON_005",
+      "region": "don",
+      "lines": ["LINE_DON_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Ростов · устье",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.6,
+      "depth": 2,
+      "tribe": "benjamin",
+      "apostle": "judaiak",
+      "kraeved": "Краевед · Дон",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Дон входит в Азовское море через порт и город. Уклад возвращается в культуру, но жив ли он — решает поколение.",
+        "core": "Память оживает не в музее, а в практике.",
+        "bifurcation_point": "Уклад как сувенир вместо уклада как способа жить.",
+        "alt": "Уклад как сувенир — музейная форма без живой практики.",
+        "question": "Ты хранишь уклад в музее — или живёшь им?"
+      },
+      "readings": [
+        {"line_id": "LINE_DON_01", "perspective": "Дон видит это как выбор: память как практика, не как музей.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Дона видит суть — память как практика."}
+      ],
+      "most_accurate_reading": "LINE_DON_01",
+      "alternative_paths": [
+        {"id": "ALT_DON_005_A", "label": "Музейный уклад", "scenario": "Уклад как сувенир — музейная форма без живой практики.", "archontic_program": "historical_necromancy", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.65, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "NOV_001",
+      "region": "novgorod",
+      "lines": ["LINE_NOVGOROD_01"],
+      "year": "IX в.",
+      "sort": 850,
+      "title": "Городище",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.6,
+      "depth": 2,
+      "tribe": "zevulun",
+      "apostle": "filipp",
+      "kraeved": "Краевед · Север",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "На Волхове возникает первая княжеская резиденция — точка старта северной государственности.",
+        "core": "Внешний арбитр приглашён как компромисс между родами.",
+        "bifurcation_point": "Союз племён без князя, сохраняющий чисто вечевой порядок.",
+        "alt": "Союз племён без князя — чистый вечевой порядок.",
+        "question": "Где ты приглашаешь варяга, потому что не можешь договориться сам?"
+      },
+      "readings": [
+        {"line_id": "LINE_NOVGOROD_01", "perspective": "Новгород видит это как компромисс: внешний арбитр как решение внутреннего разлада.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Новгорода видит суть — компромисс через внешнего арбитра."}
+      ],
+      "most_accurate_reading": "LINE_NOVGOROD_01",
+      "alternative_paths": [
+        {"id": "ALT_NOV_001_A", "label": "Союз без князя", "scenario": "Чистый вечевой порядок — но требует высокой степени соборности.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.65, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "NOV_002",
+      "region": "novgorod",
+      "lines": ["LINE_NOVGOROD_01"],
+      "year": "1136",
+      "sort": 1136,
+      "title": "Новгородская республика",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.75,
+      "depth": 3,
+      "tribe": "zevulun",
+      "apostle": "varfol",
+      "kraeved": "Краевед · Север",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Новгородцы изгоняют князя Всеволода: вече приглашает и снимает князя, посадник и тысяцкий избираются.",
+        "core": "Горизонтальная соборность: власть арендуется, а не наследуется.",
+        "bifurcation_point": "Сохранение княжеской вертикали — ранняя централизация, но без вольности.",
+        "alt": "Княжеская вертикаль — централизация ценой вольности.",
+        "question": "Способен ли ты строить порядок, где власть — договор, а не собственность?"
+      },
+      "readings": [
+        {"line_id": "LINE_NOVGOROD_01", "perspective": "Новгород видит это как соборность: власть как договор, не собственность.", "depth": 0.9, "clarity": 0.95, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Новгорода видит суть — власть как договор."}
+      ],
+      "most_accurate_reading": "LINE_NOVGOROD_01",
+      "alternative_paths": [
+        {"id": "ALT_NOV_002_A", "label": "Княжеская вертикаль", "scenario": "Ранняя централизация — стабильность ценой вольности.", "archontic_program": "vertical_power", "outcome_if_chosen": "delegation", "visual_direction": "right", "visual_color": "#d9a441"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.9, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "NOV_003",
+      "region": "novgorod",
+      "lines": ["LINE_NOVGOROD_01"],
+      "year": "XII–XV вв.",
+      "sort": 1250,
+      "title": "Торговля с Ганзой",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 2,
+      "tribe": "asher",
+      "apostle": "filipp",
+      "kraeved": "Краевед · Север",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Новгород — ключевой партнёр Ганзейского союза: воск, меха и серебро в обмен на сукно и металл.",
+        "core": "Город живёт обменом: закрытость приводит к высыханию.",
+        "bifurcation_point": "Замкнутость без торговли — культурное и экономическое обеднение.",
+        "alt": "Замкнутость без торговли — обеднение и высыхание.",
+        "question": "Чем ты торгуешь с миром — и что оставляешь себе?"
+      },
+      "readings": [
+        {"line_id": "LINE_NOVGOROD_01", "perspective": "Новгород видит это как обмен: город живёт торговлей, не замкнутостью.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Новгорода видит суть — обмен как условие жизни."}
+      ],
+      "most_accurate_reading": "LINE_NOVGOROD_01",
+      "alternative_paths": [
+        {"id": "ALT_NOV_003_A", "label": "Замкнутость", "scenario": "Без торговли — культурное и экономическое обеднение.", "archontic_program": "territory_over_wholeness", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "NOV_004",
+      "region": "novgorod",
+      "lines": ["LINE_NOVGOROD_01"],
+      "year": "1478",
+      "sort": 1478,
+      "title": "Падение веча",
+      "level": "root",
+      "outcome": "fragmentation",
+      "integrity": 0.35,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "jakova",
+      "kraeved": "Краевед · Север",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Иван III присоединяет Новгород: вечевой колокол увозят, республика ликвидирована, земли конфискованы.",
+        "core": "Централизация поглощает горизонтальный порядок; колокол становится символом утраченного голоса.",
+        "bifurcation_point": "Федерация равных с Москвой — сохранение вечевой модели.",
+        "alt": "Федерация равных — сохранение вечевой модели при связи с Москвой.",
+        "question": "Какой твой колокол снят — и молчишь ли ты об этом?"
+      },
+      "readings": [
+        {"line_id": "LINE_NOVGOROD_01", "perspective": "Новгород видит это как утрату: централизация поглотила горизонтальный порядок.", "depth": 0.85, "clarity": 0.9, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Новгорода видит суть — утрата горизонтальности."}
+      ],
+      "most_accurate_reading": "LINE_NOVGOROD_01",
+      "alternative_paths": [
+        {"id": "ALT_NOV_004_A", "label": "Федерация равных", "scenario": "Сохранение вечевой модели при связи с Москвой — компромисс без поглощения.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.85, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "NOV_005",
+      "region": "novgorod",
+      "lines": ["LINE_NOVGOROD_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Память веча",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.55,
+      "depth": 2,
+      "tribe": "issachar",
+      "apostle": "varfol",
+      "kraeved": "Краевед · Север",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Новгород живёт как город-музей; вечевой опыт — точка отсчёта для разговора о самоуправлении.",
+        "core": "Код самоуправления сохраняется в культуре и ждёт воплощения.",
+        "bifurcation_point": "Память без практики: вече лишь как туристический символ.",
+        "alt": "Память без практики — экспонат, не код.",
+        "question": "Живо ли твоё самоуправление — или это экспонат?"
+      },
+      "readings": [
+        {"line_id": "LINE_NOVGOROD_01", "perspective": "Новгород видит это как выбор: память как практика или как экспонат.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Новгорода видит суть — память как выбор."}
+      ],
+      "most_accurate_reading": "LINE_NOVGOROD_01",
+      "alternative_paths": [
+        {"id": "ALT_NOV_005_A", "label": "Экспонат", "scenario": "Память как туристический символ — код не воплощается в практике.", "archontic_program": "historical_necromancy", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.6, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SIB_001",
+      "region": "siberia",
+      "lines": ["LINE_SIBERIA_01"],
+      "year": "1581",
+      "sort": 1581,
+      "title": "Поход Ермака",
+      "level": "root",
+      "outcome": "delegation",
+      "integrity": 0.5,
+      "depth": 3,
+      "tribe": "gad",
+      "apostle": "simonk",
+      "kraeved": "Краевед · Сибирь",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Казачья дружина Ермака уходит за Урал, начиная присоединение Сибирского ханства.",
+        "core": "Фронтир открывается силовым шагом; привязка к центру покупается автономией.",
+        "bifurcation_point": "Мирная торговая колонизация без силового взятия.",
+        "alt": "Мирная торговая колонизация — медленное освоение без привязки к центру.",
+        "question": "Какой фронтир ты открываешь силой — и что отдаёшь за это?"
+      },
+      "readings": [
+        {"line_id": "LINE_SIBERIA_01", "perspective": "Сибирь видит это как фронтир: пространство открывается силой, автономия покупается привязкой.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Сибири видит суть — фронтир как обмен."}
+      ],
+      "most_accurate_reading": "LINE_SIBERIA_01",
+      "alternative_paths": [
+        {"id": "ALT_SIB_001_A", "label": "Мирная колонизация", "scenario": "Торговое освоение без силового взятия — медленный путь, но без привязки к центру.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.8, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SIB_002",
+      "region": "siberia",
+      "lines": ["LINE_SIBERIA_01"],
+      "year": "XVII в.",
+      "sort": 1650,
+      "title": "Остроги и освоение",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.65,
+      "depth": 2,
+      "tribe": "gad",
+      "apostle": "andrey",
+      "kraeved": "Краевед · Сибирь",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Казаки и промышленные люди ставят остроги — Томск, Якутск, Иркутск; дороги связывают пространство.",
+        "core": "Фронтир держится не стеной, а дорогой и обменом.",
+        "bifurcation_point": "Распыление без дорог — пространство уходит из-под связи.",
+        "alt": "Распыление без дорог — потеря пространства.",
+        "question": "Что ты строишь — дороги или стены?"
+      },
+      "readings": [
+        {"line_id": "LINE_SIBERIA_01", "perspective": "Сибирь видит это как связь: фронтир держится дорогой, не стеной.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Сибири видит суть — дорога как условие связи."}
+      ],
+      "most_accurate_reading": "LINE_SIBERIA_01",
+      "alternative_paths": [
+        {"id": "ALT_SIB_002_A", "label": "Распыление без дорог", "scenario": "Пространство уходит из-под связи — потеря фронтира.", "archontic_program": "attention_fragmentation", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SIB_003",
+      "region": "siberia",
+      "lines": ["LINE_SIBERIA_01"],
+      "year": "XX в.",
+      "sort": 1935,
+      "title": "Ссылка и стройки",
+      "level": "trunk",
+      "outcome": "fragmentation",
+      "integrity": 0.3,
+      "depth": 2,
+      "tribe": "joseph",
+      "apostle": "matfey",
+      "kraeved": "Краевед · Сибирь",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Сибирь становится местом ссылки и великих строек — от Транссиба до лагерей.",
+        "core": "Великий проект ценой несвободы закрепляет двойной код.",
+        "bifurcation_point": "Освоение свободным трудом, а не принуждением.",
+        "alt": "Освоение свободным трудом — медленнее, но без двойного кода.",
+        "question": "Какова цена твоих великих проектов?"
+      },
+      "readings": [
+        {"line_id": "LINE_SIBERIA_01", "perspective": "Сибирь видит это как цену: великий проект ценой несвободы закрепляет двойной код.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Сибири видит суть — цена великих проектов."}
+      ],
+      "most_accurate_reading": "LINE_SIBERIA_01",
+      "alternative_paths": [
+        {"id": "ALT_SIB_003_A", "label": "Свободный труд", "scenario": "Медленное освоение без принуждения — без двойного кода.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.6, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SIB_004",
+      "region": "siberia",
+      "lines": ["LINE_SIBERIA_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Ресурс и смысл",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.5,
+      "depth": 2,
+      "tribe": "issachar",
+      "apostle": "foma",
+      "kraeved": "Краевед · Сибирь",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Сибирь — кладовая ресурсов и пространство; вопрос о её смысле открыт.",
+        "core": "Богатое ресурсами пространство без смысла становится чужим.",
+        "bifurcation_point": "Сибирь как ресурсный придаток без собственного голоса.",
+        "alt": "Сибирь как придаток — потеря собственного голоса.",
+        "question": "Сибирь для тебя — кладовая или дом?"
+      },
+      "readings": [
+        {"line_id": "LINE_SIBERIA_01", "perspective": "Сибирь видит это как выбор: ресурс или смысл. Пространство без смысла становится чужим.", "depth": 0.75, "clarity": 0.8, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Сибири видит суть — выбор между ресурсом и смыслом."}
+      ],
+      "most_accurate_reading": "LINE_SIBERIA_01",
+      "alternative_paths": [
+        {"id": "ALT_SIB_004_A", "label": "Ресурсный придаток", "scenario": "Сибирь как кладовая без собственного голоса — потеря смысла.", "archontic_program": "inverted_pyramid_logic", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.55, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "URL_001",
+      "region": "ural",
+      "lines": ["LINE_URAL_01"],
+      "year": "1723",
+      "sort": 1723,
+      "title": "Основание Екатеринбурга",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.65,
+      "depth": 2,
+      "tribe": "gad",
+      "apostle": "petr",
+      "kraeved": "Краевед · Урал",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Заложен город-завод на Исети; имя — в честь императрицы Екатерины.",
+        "core": "Город рождается из дела: сначала работа, потом стены.",
+        "bifurcation_point": "Рассеянные посёлки без городского ядра.",
+        "alt": "Рассеянные посёлки — отсутствие городского ядра.",
+        "question": "Твой город — из дела или из забора?"
+      },
+      "readings": [
+        {"line_id": "LINE_URAL_01", "perspective": "Урал видит это как дело: город рождается из работы, не из забора.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Урала видит суть — дело как основа города."}
+      ],
+      "most_accurate_reading": "LINE_URAL_01",
+      "alternative_paths": [
+        {"id": "ALT_URL_001_A", "label": "Рассеянные посёлки", "scenario": "Без городского ядра — нет центра дела.", "archontic_program": "attention_fragmentation", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.7, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "URL_002",
+      "region": "ural",
+      "lines": ["LINE_URAL_01"],
+      "year": "XVIII в.",
+      "sort": 1750,
+      "title": "Демидовы",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "asher",
+      "apostle": "filipp",
+      "kraeved": "Краевед · Урал",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Демидовы поднимают заводы; Урал становится металлургическим сердцем империи.",
+        "core": "Дело расцветает, когда есть свобода рук и материала.",
+        "bifurcation_point": "Государственная монополия без частной инициативы — более медленное освоение.",
+        "alt": "Государственная монополия — медленное освоение без частной инициативы.",
+        "question": "Ты хозяин своего дела — или исполнитель?"
+      },
+      "readings": [
+        {"line_id": "LINE_URAL_01", "perspective": "Урал видит это как свободу: дело расцветает, когда есть свобода рук.", "depth": 0.85, "clarity": 0.9, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Урала видит суть — свобода как условие дела."}
+      ],
+      "most_accurate_reading": "LINE_URAL_01",
+      "alternative_paths": [
+        {"id": "ALT_URL_002_A", "label": "Государственная монополия", "scenario": "Медленное освоение без частной инициативы.", "archontic_program": "vertical_power", "outcome_if_chosen": "delegation", "visual_direction": "right", "visual_color": "#d9a441"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.85, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "URL_003",
+      "region": "ural",
+      "lines": ["LINE_URAL_01"],
+      "year": "1942",
+      "sort": 1942,
+      "title": "Эвакуация заводов",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 3,
+      "tribe": "simeon",
+      "apostle": "judaiak",
+      "kraeved": "Краевед · Урал",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Сотни предприятий эвакуированы на Урал; регион становится кузницей фронта.",
+        "core": "В кризис дело собирается там, где есть воля и камень.",
+        "bifurcation_point": "Потеря промышленности запада без тыловой базы.",
+        "alt": "Потеря тыловой базы — невозможность собрать дело в кризис.",
+        "question": "Какова твоя тыловая база в кризис?"
+      },
+      "readings": [
+        {"line_id": "LINE_URAL_01", "perspective": "Урал видит это как тыл: в кризис дело собирается там, где есть воля и камень.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Урала видит суть — тыловая база как воля и камень."}
+      ],
+      "most_accurate_reading": "LINE_URAL_01",
+      "alternative_paths": [
+        {"id": "ALT_URL_003_A", "label": "Без тыловой базы", "scenario": "Потеря промышленности запада без возможности собрать дело — поражение.", "archontic_program": null, "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.8, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "URL_004",
+      "region": "ural",
+      "lines": ["LINE_URAL_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Индустриальный код",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.55,
+      "depth": 2,
+      "tribe": "levi",
+      "apostle": "foma",
+      "kraeved": "Краевед · Урал",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Уральская промышленность перестраивается; вопрос о новом мастерстве открыт.",
+        "core": "Код дела жив, пока живы мастера.",
+        "bifurcation_point": "Деиндустриализация и утрата кода дела.",
+        "alt": "Деиндустриализация — утрата кода дела.",
+        "question": "Ты передаёшь мастерство — или теряешь его?"
+      },
+      "readings": [
+        {"line_id": "LINE_URAL_01", "perspective": "Урал видит это как выбор: мастерство передаётся или теряется. Код дела жив, пока живы мастера.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Урала видит суть — мастерство как условие кода."}
+      ],
+      "most_accurate_reading": "LINE_URAL_01",
+      "alternative_paths": [
+        {"id": "ALT_URL_004_A", "label": "Деиндустриализация", "scenario": "Утрата кода дела — потеря мастерства.", "archontic_program": "cultural_substitution", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.6, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SPB_001",
+      "region": "spb",
+      "lines": ["LINE_SPB_01"],
+      "year": "1703",
+      "sort": 1703,
+      "title": "Основание Петербурга",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.6,
+      "depth": 3,
+      "tribe": "judah",
+      "apostle": "petr",
+      "kraeved": "Краевед · Петербург",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Пётр I закладывает город на Неве — столицу, построенную волей, открывая окно в Европу.",
+        "core": "Город воли: культура как проект, а не как накопление.",
+        "bifurcation_point": "Естественный рост города без императорского указа.",
+        "alt": "Естественный рост — медленный, но без императорского давления.",
+        "question": "Что ты строишь из ничего — своей волей?"
+      },
+      "readings": [
+        {"line_id": "LINE_SPB_01", "perspective": "Петербург видит это как волю: город как проект, не накопление.", "depth": 0.85, "clarity": 0.9, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Петербурга видит суть — город как проект воли."}
+      ],
+      "most_accurate_reading": "LINE_SPB_01",
+      "alternative_paths": [
+        {"id": "ALT_SPB_001_A", "label": "Естественный рост", "scenario": "Медленный рост без императорского указа — без воли проекта.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "crystallization", "gradient_weight": 0.85, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SPB_002",
+      "region": "spb",
+      "lines": ["LINE_SPB_01"],
+      "year": "XVIII–XIX вв.",
+      "sort": 1800,
+      "title": "Имперская столица",
+      "level": "trunk",
+      "outcome": "consolidation",
+      "integrity": 0.7,
+      "depth": 2,
+      "tribe": "levi",
+      "apostle": "ioann",
+      "kraeved": "Краевед · Петербург",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Петербург — столица империи, центр науки, искусств и государственности.",
+        "core": "Концентрация смысла в одной точке даёт блеск и хрупкость.",
+        "bifurcation_point": "Столица в Москве — иной баланс страны.",
+        "alt": "Столица в Москве — иной баланс, менее хрупкий.",
+        "question": "Не слишком ли хрупка твоя столица?"
+      },
+      "readings": [
+        {"line_id": "LINE_SPB_01", "perspective": "Петербург видит это как концентрацию: блеск и хрупкость в одной точке.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Петербурга видит суть — концентрация как хрупкость."}
+      ],
+      "most_accurate_reading": "LINE_SPB_01",
+      "alternative_paths": [
+        {"id": "ALT_SPB_002_A", "label": "Столица в Москве", "scenario": "Иной баланс страны — менее хрупкий, но без петербургского блеска.", "archontic_program": null, "outcome_if_chosen": "consolidation", "visual_direction": "right", "visual_color": "#4f8f7b"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.75, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SPB_003",
+      "region": "spb",
+      "lines": ["LINE_SPB_01"],
+      "year": "1941–1944",
+      "sort": 1941,
+      "title": "Блокада",
+      "level": "root",
+      "outcome": "consolidation",
+      "integrity": 0.75,
+      "depth": 3,
+      "tribe": "joseph",
+      "apostle": "petr",
+      "kraeved": "Краевед · Петербург",
+      "key": true,
+      "terminal": false,
+      "essence": {
+        "event": "Почти 900 дней блокады: город голодает, но не сдаётся, сохраняя культуру.",
+        "core": "Код города проверяется осадой: то, что нельзя взять.",
+        "bifurcation_point": "Сдача и уничтожение города.",
+        "alt": "Сдача — уничтожение кода города.",
+        "question": "Что в тебе нельзя взять осадой?"
+      },
+      "readings": [
+        {"line_id": "LINE_SPB_01", "perspective": "Петербург видит это как проверку: код города — то, что нельзя взять осадой.", "depth": 0.9, "clarity": 0.95, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Петербурга видит суть — код как несдаваемое."}
+      ],
+      "most_accurate_reading": "LINE_SPB_01",
+      "alternative_paths": [
+        {"id": "ALT_SPB_003_A", "label": "Сдача", "scenario": "Уничтожение кода города — потеря того, что нельзя взять.", "archontic_program": "delegation", "outcome_if_chosen": "fragmentation", "visual_direction": "right", "visual_color": "#c4553d"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.9, "stage_boundary": false, "refraction": true},
+      "cards": [],
+      "optics": []
+    },
+    {
+      "id": "SPB_004",
+      "region": "spb",
+      "lines": ["LINE_SPB_01"],
+      "year": "сейчас",
+      "sort": 2026,
+      "title": "Город-текст",
+      "level": "root",
+      "outcome": "open",
+      "integrity": 0.6,
+      "depth": 2,
+      "tribe": "issachar",
+      "apostle": "ioann",
+      "kraeved": "Краевед · Петербург",
+      "key": false,
+      "terminal": true,
+      "essence": {
+        "event": "Петербург живёт как город-текст, музей и живая культура одновременно.",
+        "core": "Город воли требует постоянной воли.",
+        "bifurcation_point": "Музей без жизни.",
+        "alt": "Музей без жизни — инерция, не воля.",
+        "question": "Ты держишь свой Петербург — или он держится по инерции?"
+      },
+      "readings": [
+        {"line_id": "LINE_SPB_01", "perspective": "Петербург видит это как выбор: город воли требует постоянной воли, не инерции.", "depth": 0.8, "clarity": 0.85, "archontic_distortion": null, "note": "Наиболее точное прочтение: линия Петербурга видит суть — воля как условие города."}
+      ],
+      "most_accurate_reading": "LINE_SPB_01",
+      "alternative_paths": [
+        {"id": "ALT_SPB_004_A", "label": "Музей без жизни", "scenario": "Инерция вместо воли — город держится по памяти, не по коду.", "archontic_program": "historical_necromancy", "outcome_if_chosen": "closure", "visual_direction": "right", "visual_color": "#cfc6b4"}
+      ],
+      "verification_points": [],
+      "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.65, "stage_boundary": false},
+      "cards": [],
+      "optics": []
+    }
       ],
       "most_accurate_reading": "LINE_RU_01",
       "alternative_paths": [
