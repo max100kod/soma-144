@@ -159,6 +159,16 @@
       "principle_id": ["P-037"],
       "status": "resolved"
     }
+    {
+  "id": "f_data_loss_on_rewrite",
+  "severity": "high",
+  "finding": "При полной перезаписи bifurcations.json потеряны 33 региональных узла (TAM_*, VOL_*, DON_*, NOV_*, SIB_*, URL_*, SPB_*)",
+  "cause": "При миграции из liniarium_dataset.json в bifurcations.json не были перенесены региональные узлы, только еврейская линия и магистраль",
+  "fix": "Выдан патч из 33 узлов в новом формате (с essence, readings, alternative_paths, visual_properties). honesty_note обновлён: 60 узлов вместо заявленных 47.",
+  "principle_id": ["P-004", "P-007"],
+  "status": "resolved",
+  "lesson": "При полной перезаписи файла данных обязательно проверять полноту переноса. Счётчики в honesty_note должны соответствовать фактическому количеству записей."
+}
   ],
   "conversion_queue": {
     "purpose": "Очередь миграции страниц на единый интерфейсный слой",
