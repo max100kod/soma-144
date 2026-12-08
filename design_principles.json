@@ -1,14 +1,17 @@
 {
   "name": "Принципы построения интерфейсов Соборного Тела",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "timestamp": "2026-12-07T00:00:00Z",
-  "purpose": "Единый источник истины для ИИ при создании и правке страниц. Перечитывается при каждом новом диалоге для восстановления контекста.",
-  "core_reference": "онтологическое_ядро_v2.70.json",
+  "purpose": "Единый источник истины для ИИ при создании и правке страниц. Перечитывается при каждом новом диалоге для восстановления контекста (принцип P-027).",
+  "core_reference": "онтологическое_ядро_v2.71.json",
   "related_files": [
     "data/navigation.json",
     "data/style_symbolism.json",
     "data/ontology_glossary.json",
     "data/protocols.json",
+    "data/lines.json",
+    "data/bifurcations.json",
+    "data/liniarium_dataset.json",
     "common.css",
     "common.js",
     "nav.js"
@@ -17,7 +20,7 @@
     {"id": "P-001", "name": "Единая навигация через nav.js", "rule": "Меню не встраивается в HTML страниц, а генерируется nav.js из data/navigation.json.", "anti_pattern": "Встраивание <nav> в каждую страницу"},
     {"id": "P-002", "name": "Tailwind CSS v4 через CDN", "rule": "Подключать через CDN там, где нужны утилиты. Страницы с собственной палитрой используют common.css."},
     {"id": "P-003", "name": "Vanilla JS без фреймворков", "rule": "Чистый ES5-совместимый JS. Запрещены Alpine, React, Vue."},
-    {"id": "P-004", "name": "Данные в JSON отдельно от кода", "rule": "Все данные, включая реестр навигации, живут в data/*.json. Код читает их через fetch().", "applies_to": ["catalog", "navigation", "mediators", "tribes", "apostles", "full-types", "scenarios", "inbox", "events", "tasks", "filter", "projects", "liniarium_dataset", "style_symbolism", "ontology_glossary", "protocols"]},
+    {"id": "P-004", "name": "Данные в JSON отдельно от кода", "rule": "Все данные, включая реестр навигации, живут в data/*.json. Код читает их через fetch().", "applies_to": ["catalog", "navigation", "mediators", "tribes", "apostles", "full-types", "scenarios", "inbox", "events", "tasks", "filter", "projects", "liniarium_dataset", "style_symbolism", "ontology_glossary", "protocols", "lines", "bifurcations"]},
     {"id": "P-005", "name": "Общая палитра Линиария", "rule": "Палитра из data/style_symbolism.json единая для всех страниц. Золото — активное, зелень — собирание, уголь — разрыв, лазурит — влияние."},
     {"id": "P-006", "name": "Адаптивность mobile-first", "rule": "Базовая сетка одна колонка, далее брейкпоинты."},
     {"id": "P-007", "name": "Честность по данным", "rule": "Заявка отделяется от замера. Показывать, что подтверждено, а что заявлено."},
@@ -40,7 +43,80 @@
     {"id": "P-024", "name": "Единый интерфейсный слой", "rule": "Все повторяющиеся интерфейсные компоненты (модалки, тосты, чипы, фильтры, карточки, таблицы, кнопки, формы, статистика, секции) живут в common.css и common.js. Страница содержит только уникальные для неё стили и логику. Изменение компонента в одном месте применяется ко всем страницам.", "anti_pattern": "Дублирование стилей модалки или тостов в каждой странице", "cause_of": "f_styles_duplication"},
     {"id": "P-025", "name": "Модалки блокируют прокрутку фона", "rule": "Открытие модалки через common.js устанавливает body.overflow=hidden. Закрытие — возвращает. Прокрутка колеса работает внутри модалки, а не фона. z-index модалки выше навигации.", "cause_of": "f_modal_scroll"},
     {"id": "P-026", "name": "Принцип смысловика", "rule": "Интерфейс ведёт пользователя. На каждом экране — краткое пояснение сути. Пользователь не должен гадать, что перед ним. Каждый блок, кнопка, карточка содержат объяснение рядом. Термины берутся из data/ontology_glossary.json.", "anti_pattern": "Интерфейс без пояснений, рассчитывающий на догадку пользователя", "cause_of": "f_visual_no_guidance", "reference": "protocols.json → principle_of_smyslovik"},
-    {"id": "P-027", "name": "Восстановление контекста через файлы", "rule": "При начале нового диалога или переполнении окна контекста агент перечитывает ontology_glossary.json, protocols.json, design_principles.json, data/navigation.json. Это восстанавливает онтологию системы без потери информации.", "anti_pattern": "Потеря определений и протоколов между диалогами", "cause_of": "f_context_loss"}
+    {"id": "P-027", "name": "Восстановление контекста через файлы", "rule": "При начале нового диалога или переполнении окна контекста агент перечитывает ontology_glossary.json, protocols.json, design_principles.json, data/navigation.json. Это восстанавливает онтологию системы без потери информации.", "anti_pattern": "Потеря определений и протоколов между диалогами", "cause_of": "f_context_loss"},
+    {
+      "id": "P-028",
+      "name": "Визуал есть функция от данных",
+      "rule": "Все визуальные свойства (толщина линии, цвет этапа, градиент созревания, направление стрелки) выводятся из полей бифуркации, не задаются вручную. Изменение данных → автоматическое обновление визуала.",
+      "anti_pattern": "Хардкод визуальных свойств в коде страницы",
+      "cause_of": "f_visual_hardcode",
+      "reference": "data/bifurcations.json → visual_properties"
+    },
+    {
+      "id": "P-029",
+      "name": "Созревание кода как процесс",
+      "status": "requires_refinement",
+      "rule": "Линия не начинается в точке — она созревает через серию бифуркаций. Точка кристаллизации вычисляется по критериям: глубина ≥ 3 (≥ 2 узла), разброс лет ≥ 100, уникальных типов душ ≥ 4, доминирующий исход ≥ 60%, прочтения с ясностью ≥ 0.7 (≥ 1).",
+      "note": "Критерии требуют эмпирической проверки на реальных линиях. Возможна корректировка порогов.",
+      "anti_pattern": "Фиксированная точка начала линии без учёта процесса созревания",
+      "reference": "data/ontology_glossary.json → term: bifurcation (maturation_stage)"
+    },
+    {
+      "id": "P-030",
+      "name": "Этапы выводятся из бифуркаций",
+      "rule": "Этап линии = интервал между сменами паттерна. Смена паттерна = изменение доминирующего outcome в серии узлов. Граница этапа = узел-разделитель. Этапы не задаются вручную, а вычисляются из последовательности бифуркаций.",
+      "anti_pattern": "Хардкод этапов в lines.json",
+      "reference": "data/bifurcations.json → visual_properties.stage_boundary"
+    },
+    {
+      "id": "P-031",
+      "name": "Ложный путь и контрфактическое моделирование",
+      "rule": "Ложный путь — траектория, не формирующая онтологический код (инерция или бунт). Визуально: серая пунктирная линия (opacity 0.3). Новодел — попытка отмены преломления через ложную связь с завершённым онтологическим контуром. Каждая бифуркация содержит alternative_paths[] для контрфактического моделирования. При клике на серую стрелку → модалка по центру экрана с альтернативным сценарием.",
+      "anti_pattern": "Показ альтернативных путей без онтологической квалификации",
+      "reference": "data/ontology_glossary.json → terms: false_path, false_construct, counterfactual_modeling"
+    },
+    {
+      "id": "P-032",
+      "name": "Кликабельные контекстные слои",
+      "rule": "Контекстные слои (Ветхий Завет, еврейская история) видны как фон (opacity 0.3), но кликабельны. При клике на точку контекстного слоя → popup с претеристским прочтением и связью с текущей линией.",
+      "anti_pattern": "Контекстный слой как декоративный фон без взаимодействия",
+      "reference": "data/lines.json → layer: context"
+    },
+    {
+      "id": "P-033",
+      "name": "Преломление как онтологический поворот",
+      "rule": "Преломление = бифуркация с изменением онтологического вектора. Невозможно отменить, так как нет доступа к инструментам коррекции онтологии. Визуально: узел-ромб с пометкой 'Преломление', угол излома = глубина преломления. Новодел — попытка отмены преломления, но это ложный путь.",
+      "anti_pattern": "Визуализация преломления как обычной бифуркации без выделения",
+      "reference": "data/ontology_glossary.json → terms: refraction, false_construct"
+    },
+    {
+      "id": "P-034",
+      "name": "Точки верификации как чекпоинты плана",
+      "rule": "Пророчество и исполнение — пара точек верификации общего процесса. Визуально: два связанных узла на линии с золотой сплошной линией между ними (заложенный сценарий). Показывает плановость процесса, а не самодеятельность.",
+      "anti_pattern": "Показ пророчеств и исполнений как разрозненных событий",
+      "reference": "data/bifurcations.json → verification_points[]"
+    },
+    {
+      "id": "P-035",
+      "name": "Онтологическая генеалогия",
+      "rule": "Адам → Ной → Сим/Хам/Иафет → Авраам → Исмаил/Исаак. Еврейская линия начинается с Авраама. Исмаил — отдельная ветвь (арабы/ислам), исходящая из бифуркации разделения. Визуально: корневой узел (Адам) → узел бифуркации (Ной) → начало еврейской линии (Авраам) → ответвление (Исмаил).",
+      "anti_pattern": "Смешение генеалогических линий без визуального разделения",
+      "reference": "data/lines.json → LINE_HEBREW_01, LINE_ISMAIL_01, parent_bifurcation"
+    },
+    {
+      "id": "P-036",
+      "name": "Предопределённость бифуркаций",
+      "rule": "Все бифуркации еврейской линии предопределены — это не самодеятельность, а реализация онтологического плана. Визуально: 'заложенный сценарий' — золотая пунктирная линия с текстом пророчеств. Возможно расширение на другие линии, если в них есть предсказуемость.",
+      "anti_pattern": "Показ бифуркаций как случайных событий без плана",
+      "reference": "data/lines.json → predetermined: true"
+    },
+    {
+      "id": "P-037",
+      "name": "Разделение Линиария и Гобелена",
+      "rule": "Линиарий показывает детали: бифуркации, преломления, ложные пути, точки верификации. Гобелен показывает суть: прямые горизонтальные нити (без изгибов бифуркаций) с пересечениями. Это позволяет визуально видеть соотношение линий друг с другом. Центральная линия — толще (4px), со стрелкой-вектором.",
+      "anti_pattern": "Смешение детальной и обзорной визуализации в одном режиме",
+      "reference": "data/ontology_glossary.json → term: gobelen"
+    }
   ],
   "findings_registry": [
     {"id": "f_nav_01", "severity": "critical", "finding": "Созданная страница не появилась в меню", "fix": "Реестр страниц", "principle_id": ["P-013", "P-017"], "status": "resolved"},
@@ -60,16 +136,29 @@
     {"id": "f_styles_duplication", "severity": "high", "finding": "Каждая страница содержит собственный блок стилей с дублирующимися компонентами (модалки, тосты, чипы, фильтры). Правка одного компонента требует правки всех страниц.", "cause": "common.css v1.0 был минимальным, специфичные стили оставались в страницах", "fix": "Создан common.css v2.0 с полным набором компонентов и common.js с общей логикой. Страницы мигрированы.", "principle_id": ["P-024"], "status": "resolved"},
     {"id": "f_visual_no_guidance", "severity": "high", "finding": "Интерфейс не объясняет пользователю суть элементов. Пользователь не понимает, что такое бифуркация, линия, угол излома.", "cause": "Отсутствие принципа смысловика и онтологического словаря", "fix": "Созданы data/ontology_glossary.json и data/protocols.json. Введён принцип P-026.", "principle_id": ["P-026"], "status": "resolved"},
     {"id": "f_context_loss", "severity": "high", "finding": "Информация об онтологии системы теряется между диалогами из-за ограничения окна контекста LLM.", "cause": "Онтология не была зафиксирована в файлах, существовала только в истории чата", "fix": "Созданы ontology_glossary.json и protocols.json. Введён протокол context_recovery и принцип P-027.", "principle_id": ["P-027"], "status": "resolved"},
-    {"id": "f_bifurcation_definition", "severity": "medium", "finding": "Смешение определений: 'точка пересечения линий' vs 'точка, меняющая траекторию линии'.", "cause": "Первое определение описывает геометрию, второе — онтологию. Онтологически точно второе.", "fix": "В ontology_glossary.json зафиксировано: бифуркация = точка, меняющая траекторию линии. Угол излома = глубина изменений.", "principle_id": [], "status": "resolved"}
+    {"id": "f_bifurcation_definition", "severity": "medium", "finding": "Смешение определений: 'точка пересечения линий' vs 'точка, меняющая траекторию линии'.", "cause": "Первое определение описывает геометрию, второе — онтологию. Онтологически точно второе.", "fix": "В ontology_glossary.json зафиксировано: бифуркация = точка, меняющая траекторию линии. Угол излома = глубина изменений.", "principle_id": [], "status": "resolved"},
+    {"id": "f_bifurcation_normalization", "severity": "medium", "finding": "Чат-источник прислал бифуркации с полями tribe/apostle в кириллице и region в новых кодах (RU_CENTRAL)", "cause": "Протокол подачи не был явно зафиксирован в ontology_glossary.json, чат-источник использовал естественный язык", "fix": "Выполнена автоматическая нормализация чатом компоновки. В ontology_glossary.json добавлено явное правило формата полей (tribe_apostle_format).", "principle_id": ["P-004", "P-018"], "status": "resolved"},
+    {"id": "f_storePill_removed", "severity": "medium", "finding": "syncHeader() обращалась к #storePill, который был удалён из HTML", "cause": "Пилюля '💾 сохраняется' убрана из шапки, но код не обновлён", "fix": "Удалён блок с #storePill из syncHeader(). Добавлены защитные проверки if(element) для всех DOM-обращений.", "principle_id": ["P-024"], "status": "resolved"},
+    {"id": "f_relations_normalization", "severity": "medium", "finding": "relations из bifurcations.json имели поле 'members', а renderGob() ожидал 'nodes'", "cause": "Разные источники данных использовали разные имена полей", "fix": "В initData() добавлена нормализация: members → nodes перед добавлением в GOB_SYNC.", "principle_id": ["P-004"], "status": "resolved"},
+    {"id": "f_line_filter_scope", "severity": "medium", "finding": "При выборе линии узлы не отображались, если были в других регионах", "cause": "SCOPE='region' ограничивал область видимости текущим регионом", "fix": "При выборе линии автоматически переключается SCOPE на 'all' с тостом-уведомлением.", "principle_id": ["P-026"], "status": "resolved"},
     {
-  "id": "f_bifurcation_normalization",
-  "severity": "medium",
-  "finding": "Чат-источник прислал бифуркации с tribe/apostle в кириллице и region в новых кодах",
-  "cause": "Протокол подачи не был явно зафиксирован в ontology_glossary.json",
-  "fix": "Нормализация выполнена чатом компоновки. Обновить протокол подачи в ontology_glossary.json",
-  "principle_id": ["P-004"],
-  "status": "resolved"
-}
+      "id": "f_visual_hardcode",
+      "severity": "high",
+      "finding": "Визуальные свойства линий (толщина, цвет этапа) задавались вручную в коде",
+      "cause": "Отсутствие принципа P-028: визуал есть функция от данных",
+      "fix": "Введён принцип P-028. Визуальные свойства выводятся из полей бифуркации: visual_properties, outcome, level.",
+      "principle_id": ["P-028"],
+      "status": "resolved"
+    },
+    {
+      "id": "f_gobelen_as_lines",
+      "severity": "medium",
+      "finding": "Гобелен показывал регионы как нити, а не линии",
+      "cause": "Смешение понятий 'регион' и 'линия'",
+      "fix": "Введён принцип P-037: Линиарий показывает детали (бифуркации), Гобелен показывает суть (прямые нити-линии с пересечениями).",
+      "principle_id": ["P-037"],
+      "status": "resolved"
+    }
   ],
   "conversion_queue": {
     "purpose": "Очередь миграции страниц на единый интерфейсный слой",
@@ -79,10 +168,10 @@
   },
   "file_structure": {
     "root": ["index.html", "registry.html", "quick-capture.html", "inbox.html", "timeline.html", "tasks.html", "filter.html", "projects.html", "russian-exodus.html", "liniarium.html", "liniarium_editor.html", "nav.js", "common.js", "common.css", "design_principles.json"],
-    "data/": ["navigation.json", "style_symbolism.json", "ontology_glossary.json", "protocols.json", "catalog.json", "mediators.json", "tribes.json", "apostles.json", "full-types.json", "scenarios.json", "inbox.json", "events.json", "tasks.json", "filter.json", "projects.json", "russian-exodus.json", "liniarium_dataset.json"]
+    "data/": ["navigation.json", "style_symbolism.json", "ontology_glossary.json", "protocols.json", "catalog.json", "mediators.json", "tribes.json", "apostles.json", "full-types.json", "scenarios.json", "inbox.json", "events.json", "tasks.json", "filter.json", "projects.json", "russian-exodus.json", "liniarium_dataset.json", "lines.json", "bifurcations.json"]
   },
   "for_ai_agents": {
-    "instruction": "Перед созданием или правкой страницы прочитать этот файл, data/navigation.json, data/style_symbolism.json, data/ontology_glossary.json и data/protocols.json. После работы дописать принцип или finding.",
+    "instruction": "Перед созданием или правкой страницы прочитать этот файл, data/navigation.json, data/style_symbolism.json, data/ontology_glossary.json, data/protocols.json, data/lines.json и data/bifurcations.json. После работы дописать принцип или finding.",
     "checklist": [
       "Страница зарегистрирована в data/navigation.json?",
       "Собственного <nav> в HTML нет?",
@@ -95,7 +184,11 @@
       "Повторяющиеся компоненты вынесены в common.css / common.js (P-024)?",
       "Онтологические термины сверены с data/ontology_glossary.json?",
       "Протоколы работы сверены с data/protocols.json?",
-      "Интерфейс содержит пояснения по принципу P-026 (смысловик)?"
+      "Интерфейс содержит пояснения по принципу P-026 (смысловик)?",
+      "Визуальные свойства выводятся из данных (P-028)?",
+      "Бифуркации содержат alternative_paths[] и verification_points[] (P-031, P-034)?",
+      "Линии имеют поле central/completed/layer (P-037)?",
+      "Гобелен показывает прямые нити-линии, не регионы (P-037)?"
     ]
   },
   "changelog": [
@@ -104,7 +197,9 @@
     {"version": "1.2.0", "date": "2026-12-06", "change": "+P-018..P-020, символика стилей, БЭМ"},
     {"version": "1.3.0", "date": "2026-12-06", "change": "+P-021..P-023, реестр навигации вынесен в JSON"},
     {"version": "1.4.0", "date": "2026-12-06", "change": "+P-024..P-025, единый интерфейсный слой, модалки блокируют прокрутку фона"},
-    {"version": "1.5.0", "date": "2026-12-07", "change": "+P-026..P-027, принцип смысловика, восстановление контекста через файлы, +3 findings (f_visual_no_guidance, f_context_loss, f_bifurcation_definition)"}
+    {"version": "1.5.0", "date": "2026-12-07", "change": "+P-026..P-027, принцип смысловика, восстановление контекста через файлы, +3 findings"},
+    {"version": "1.5.1", "date": "2026-12-07", "change": "+finding f_bifurcation_normalization, обновление ontology_glossary"},
+    {"version": "1.6.0", "date": "2026-12-07", "change": "+P-028..P-037 (визуал как функция данных, созревание кода, этапы, ложный путь, контекстные слои, преломление, точки верификации, генеалогия, предопределённость, разделение Линиария/Гобелена). +5 findings (f_visual_hardcode, f_gobelen_as_lines, f_storePill_removed, f_relations_normalization, f_line_filter_scope). Обновлён checklist для_ai_agents (+4 пункта)."}
   ],
-  "honesty_note": "Все принципы — заявки системы, не догма. Уточняются по мере применения. При расхождении с ядром v2.70 приоритет у ядра."
+  "honesty_note": "Все принципы — заявки системы, не догма. Уточняются по мере применения. При расхождении с ядром v2.71 приоритет у ядра. P-029 помечен как requires_refinement: критерии созревания требуют эмпирической проверки."
 }
