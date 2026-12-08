@@ -426,7 +426,7 @@ function renderLine(){
     }
   }
 
-  /* ═══ ИСПРАВЛЕНИЕ 1: ИЗЛОМ В УЗЛЕ С РЕАЛЬНЫМИ УГЛАМИ ═══ */
+  /* ═══ ИЗЛОМ В УЗЛЕ С РЕАЛЬНЫМИ УГЛАМИ ═══ */
   var d='M '+(x0-60)+' '+items[0].y;
   items.forEach(function(it,i){
     var prevY=(i===0)?it.y:items[i-1].y;
@@ -492,7 +492,7 @@ function renderLine(){
     g2.appendChild(tx(x,y+32,n.year,{fill:'#ece0c6','font-size':13,'text-anchor':'middle','font-weight':'bold'}));
     g2.appendChild(tx(x,y+48,String(n.title).length>24?String(n.title).slice(0,23)+'…':n.title,{fill:'#9c907a','font-size':10.5,'text-anchor':'middle'}));
 
-    /* ═══ ИСПРАВЛЕНИЕ 2: НАДПИСЬ УГЛА С РЕАЛЬНЫМ ЗНАЧЕНИЕМ ═══ */
+    /* ═══ НАДПИСЬ УГЛА С РЕАЛЬНЫМ ЗНАЧЕНИЕМ ═══ */
     var angleText=(it.n.level==='root'?'90°':(it.n.level==='trunk'?'45°':'15°'));
     var refractionLabel=(isRef?'преломление ':'');
     g2.appendChild(tx(x,y-22,refractionLabel+angleText,{
@@ -779,6 +779,50 @@ function syncFilters(){
   qa('#lys .ly').forEach(function(b){b.classList.toggle('on',!!VIS[b.dataset.l])});
 }
 
+/* ═══ АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ HONESTY_NOTE (P-007, P-028) ═══ */
+function generateHonestyNote() {
+  var total = ALL.length;
+  var hebrew = ALL.filter(function(n) { return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; }).length;
+  var mainline = ALL.filter(function(n) {
+    return (n.lines || []).indexOf('LINE_RU_01') >= 0 &&
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0;
+  }).length;
+  var delta = ALL.filter(function(n) { return n.id.indexOf('BIF_CLUB') === 0; }).length;
+  var regional = ALL.filter(function(n) {
+    return n.region !== 'ru' && n.id.indexOf('BIF_CLUB') !== 0 &&
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0;
+  }).length;
+
+  var withAlt = ALL.filter(function(n) { return (n.alternative_paths || []).length > 0; }).length;
+  var withVP = ALL.filter(function(n) { return (n.verification_points || []).length > 0; }).length;
+  var withVP_props = ALL.filter(function(n) { return n.visual_properties && Object.keys(n.visual_properties).length > 0; }).length;
+
+  var predetermined = ALL.filter(function(n) {
+    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0;
+  }).length;
+
+  var note = 'Все ' + total + ' узлов (' +
+             hebrew + ' еврейской линии + ' +
+             mainline + ' магистральных + ' +
+             delta + ' дельта-пакета + ' +
+             regional + ' региональных) мигрированы в новый формат. ' +
+             'Добавлены поля: alternative_paths (' + withAlt + ' узлов), ' +
+             'verification_points (' + withVP + ' узлов), ' +
+             'visual_properties (' + withVP_props + ' узлов). ' +
+             'Еврейская линия содержит точки верификации (пророчество → исполнение). ' +
+             'Все ' + predetermined + ' бифуркаций еврейской линии предопределены (predetermined: true). ' +
+             'Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации.';
+
+  return note;
+}
+
+function updateBifurcationsHonestyNote() {
+  var note = generateHonestyNote();
+  console.log('[ЛИНИАРИЙ] Автоматически сформированный honesty_note:', note);
+  console.log('[ЛИНИАРИЙ] Для обновления файла bifurcations.json скопируйте этот текст в поле honesty_note');
+  return note;
+}
+
 /* ═══ ГЛАВНЫЙ РЕНДЕР ═══ */
 function render(){
   qa('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===MODE)});
@@ -868,52 +912,8 @@ function initData(){
     if(missing.length)console.warn('[ЛИНИАРИЙ] линии без узлов:',missing.join(', '));
     updateBifurcationsHonestyNote();
   }).catch(function(e){toast('Сбой загрузки данных: '+e.message,true);console.error(e)});
-},
+}
 initData();
-  /* ═══ АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ HONESTY_NOTE (P-007, P-028) ═══ */
-function generateHonestyNote() {
-  var total = ALL.length;
-  var hebrew = ALL.filter(function(n) { return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; }).length;
-  var mainline = ALL.filter(function(n) { 
-    return (n.lines || []).indexOf('LINE_RU_01') >= 0 && 
-           (n.lines || []).indexOf('LINE_HEBREW_01') < 0; 
-  }).length;
-  var delta = ALL.filter(function(n) { return n.id.indexOf('BIF_CLUB') === 0; }).length;
-  var regional = ALL.filter(function(n) { 
-    return n.region !== 'ru' && n.id.indexOf('BIF_CLUB') !== 0 && 
-           (n.lines || []).indexOf('LINE_HEBREW_01') < 0; 
-  }).length;
-  
-  var withAlt = ALL.filter(function(n) { return (n.alternative_paths || []).length > 0; }).length;
-  var withVP = ALL.filter(function(n) { return (n.verification_points || []).length > 0; }).length;
-  var withVP_props = ALL.filter(function(n) { return n.visual_properties && Object.keys(n.visual_properties).length > 0; }).length;
-  
-  var predetermined = ALL.filter(function(n) { 
-    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; 
-  }).length;
-  
-  var note = 'Все ' + total + ' узлов (' + 
-             hebrew + ' еврейской линии + ' + 
-             mainline + ' магистральных + ' + 
-             delta + ' дельта-пакета + ' + 
-             regional + ' региональных) мигрированы в новый формат. ' +
-             'Добавлены поля: alternative_paths (' + withAlt + ' узлов), ' +
-             'verification_points (' + withVP + ' узлов), ' +
-             'visual_properties (' + withVP_props + ' узлов). ' +
-             'Еврейская линия содержит точки верификации (пророчество → исполнение). ' +
-             'Все ' + predetermined + ' бифуркаций еврейской линии предопределены (predetermined: true). ' +
-             'Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации.';
-  
-  return note;
-}
-
-/* ═══ ОБНОВЛЕНИЕ HONESTY_NOTE В BIFURCATIONS.JSON ═══ */
-function updateBifurcationsHonestyNote() {
-  var note = generateHonestyNote();
-  console.log('[ЛИНИАРИЙ] Автоматически сформированный honesty_note:', note);
-  console.log('[ЛИНИАРИЙ] Для обновления файла bifurcations.json скопируйте этот текст в поле honesty_note');
-  return note;
-}
 </script>
 </body>
 </html>
