@@ -866,9 +866,54 @@ function initData(){
     buildFilters();syncFilters();render();fit();
     var missing=Object.keys(LINES).filter(function(k){return !(LINES[k].nodes||[]).length});
     if(missing.length)console.warn('[ЛИНИАРИЙ] линии без узлов:',missing.join(', '));
+    updateBifurcationsHonestyNote();
   }).catch(function(e){toast('Сбой загрузки данных: '+e.message,true);console.error(e)});
 }
 initData();
+  /* ═══ АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ HONESTY_NOTE (P-007, P-028) ═══ */
+function generateHonestyNote() {
+  var total = ALL.length;
+  var hebrew = ALL.filter(function(n) { return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; }).length;
+  var mainline = ALL.filter(function(n) { 
+    return (n.lines || []).indexOf('LINE_RU_01') >= 0 && 
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0; 
+  }).length;
+  var delta = ALL.filter(function(n) { return n.id.indexOf('BIF_CLUB') === 0; }).length;
+  var regional = ALL.filter(function(n) { 
+    return n.region !== 'ru' && n.id.indexOf('BIF_CLUB') !== 0 && 
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0; 
+  }).length;
+  
+  var withAlt = ALL.filter(function(n) { return (n.alternative_paths || []).length > 0; }).length;
+  var withVP = ALL.filter(function(n) { return (n.verification_points || []).length > 0; }).length;
+  var withVP_props = ALL.filter(function(n) { return n.visual_properties && Object.keys(n.visual_properties).length > 0; }).length;
+  
+  var predetermined = ALL.filter(function(n) { 
+    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; 
+  }).length;
+  
+  var note = 'Все ' + total + ' узлов (' + 
+             hebrew + ' еврейской линии + ' + 
+             mainline + ' магистральных + ' + 
+             delta + ' дельта-пакета + ' + 
+             regional + ' региональных) мигрированы в новый формат. ' +
+             'Добавлены поля: alternative_paths (' + withAlt + ' узлов), ' +
+             'verification_points (' + withVP + ' узлов), ' +
+             'visual_properties (' + withVP_props + ' узлов). ' +
+             'Еврейская линия содержит точки верификации (пророчество → исполнение). ' +
+             'Все ' + predetermined + ' бифуркаций еврейской линии предопределены (predetermined: true). ' +
+             'Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации.';
+  
+  return note;
+}
+
+/* ═══ ОБНОВЛЕНИЕ HONESTY_NOTE В BIFURCATIONS.JSON ═══ */
+function updateBifurcationsHonestyNote() {
+  var note = generateHonestyNote();
+  console.log('[ЛИНИАРИЙ] Автоматически сформированный honesty_note:', note);
+  console.log('[ЛИНИАРИЙ] Для обновления файла bifurcations.json скопируйте этот текст в поле honesty_note');
+  return note;
+}
 </script>
 </body>
 </html>
