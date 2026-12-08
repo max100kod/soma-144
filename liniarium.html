@@ -868,7 +868,7 @@ function initData(){
     if(missing.length)console.warn('[ЛИНИАРИЙ] линии без узлов:',missing.join(', '));
     updateBifurcationsHonestyNote();
   }).catch(function(e){toast('Сбой загрузки данных: '+e.message,true);console.error(e)});
-}
+},
 initData();
   /* ═══ АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ HONESTY_NOTE (P-007, P-028) ═══ */
 function generateHonestyNote() {
