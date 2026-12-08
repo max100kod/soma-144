@@ -1,17 +1,93 @@
 {
   "name": "lines",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "timestamp": "2026-12-07T00:00:00Z",
-  "description": "Тематические линии бифуркаций. Линия — это онтологическая траектория народа, проявляющаяся в последовательности узлов выбора.",
+  "description": "Тематические линии бифуркаций. Линия — это онтологическая траектория народа, проявляющаяся в последовательности узлов выбора. Завершённые линии имеют явное начало и конец. Контекстные слои видны как фон, но кликабельны.",
+  "visual_principles": {
+    "central_line": "Центральная линия — толще (4px), со стрелкой-вектором, золотая. Это магистральная траектория, исторически собиравшаяся как основная.",
+    "completed_line": "Завершённая линия — с явным началом и концом. Визуально: обрыв в точке конца.",
+    "context_layer": "Контекстный слой — полупрозрачный фон (opacity 0.3), кликабельный. При клике → popup с претеристским прочтением.",
+    "branching_line": "Ответвление — тонкая линия, исходящая из бифуркации родительской линии. Визуально: ветвь, выходящая из узла.",
+    "false_path": "Ложный путь — серая пунктирная линия (opacity 0.3), без узлов-бифуркаций.",
+    "false_construct": "Новодел — серая пунктирная линия от завершённого онтологического контура к ложному узлу. Попытка отмены преломления.",
+    "predetermined_scenario": "Заложенный сценарий — золотая пунктирная линия с текстом пророчеств. Показывает предопределённость бифуркаций."
+  },
   "lines": [
+    {
+      "id": "LINE_HEBREW_01",
+      "name": "Еврейская линия",
+      "description": "Завершённая онтологическая траектория: от первого диалога с Богом (Авраам) до исполнения во Христе (70 г.). Все бифуркации предопределены — заложенный сценарий. Предыстория (Адам, Ной) видна как контекстный фон.",
+      "accent": "#d4af37",
+      "era": "~2000 до н.э. — 70 г.",
+      "nodes": [
+        "BIF_HEB_001",
+        "BIF_HEB_002",
+        "BIF_HEB_003",
+        "BIF_HEB_004",
+        "BIF_HEB_005",
+        "BIF_HEB_006",
+        "BIF_HEB_007",
+        "BIF_HEB_008",
+        "BIF_HEB_009",
+        "BIF_HEB_010",
+        "BIF_HEB_011",
+        "BIF_HEB_012",
+        "BIF_HEB_013",
+        "BIF_001"
+      ],
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_HEB_001",
+      "end_point": "BIF_001",
+      "layer": "context",
+      "predetermined": true,
+      "note": "Линия завершена в 70 г. — Христос исполнил закон. Те, кто принял — стали христианами (новая онтология). Те, кто не принял — вышли из онтологической траектории. Современный Израиль (1948 г.) — новодел, попытка отмены преломления."
+    },
+    {
+      "id": "LINE_ISMAIL_01",
+      "name": "Исмаил (арабы/ислам)",
+      "description": "Линия, исходящая из бифуркации разделения Исаака и Исмаила. Арабские народы, исламская цивилизация.",
+      "accent": "#4f8f7b",
+      "era": "~2000 до н.э. — наши дни",
+      "nodes": [],
+      "status": "planned",
+      "parent_line": "LINE_HEBREW_01",
+      "parent_bifurcation": "BIF_HEB_006",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false,
+      "note": "Ответвление от еврейской линии через бифуркацию BIF_HEB_006 (разделение Исаак/Исмаил). Бифуркации пока не добавлены (status: planned)."
+    },
     {
       "id": "LINE_RU_01",
       "name": "Россия",
-      "description": "Магистральная линия: ось страны от устоя к царству и обратно",
+      "description": "Центральная магистральная линия: ось страны от устоя к царству и обратно. Исторически собиралась как объединяющая.",
       "accent": "#e0a526",
-      "era": "70–наши дни",
-      "nodes": ["BIF_001", "BIF_002", "BIF_003", "BIF_004", "BIF_005", "BIF_006", "BIF_007", "BIF_008", "BIF_CLUB226149554_001", "BIF_CLUB226149554_002", "BIF_CLUB226149554_003", "BIF_CLUB226149554_004", "BIF_CLUB226149554_005", "BIF_CLUB226149554_006"],
-      "status": "ready"
+      "era": "862 — наши дни",
+      "nodes": [
+        "BIF_001",
+        "BIF_002",
+        "BIF_003",
+        "BIF_004",
+        "BIF_005",
+        "BIF_006",
+        "BIF_007",
+        "BIF_008",
+        "BIF_CLUB226149554_001",
+        "BIF_CLUB226149554_002",
+        "BIF_CLUB226149554_003",
+        "BIF_CLUB226149554_004",
+        "BIF_CLUB226149554_005",
+        "BIF_CLUB226149554_006"
+      ],
+      "status": "ready",
+      "central": true,
+      "completed": false,
+      "layer": "central",
+      "predetermined": false,
+      "note": "Центральная линия — толще (4px), со стрелкой-вектором. Начало: 862 г. (призвание варягов). Направление: слева направо (от прошлого к настоящему)."
     },
     {
       "id": "LINE_ORDE_01",
@@ -20,7 +96,13 @@
       "accent": "#c4553d",
       "era": "1240–1613",
       "nodes": ["BIF_004", "BIF_005", "BIF_CLUB226149554_001", "BIF_CLUB226149554_004"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_004",
+      "end_point": "BIF_005",
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_SMUTA_01",
@@ -29,7 +111,13 @@
       "accent": "#d9a441",
       "era": "1598–1613",
       "nodes": ["BIF_005", "BIF_006"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_005",
+      "end_point": "BIF_006",
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_ULOZHENIE_01",
@@ -38,7 +126,13 @@
       "accent": "#a08c5b",
       "era": "1649–1861",
       "nodes": ["BIF_006", "BIF_007"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_006",
+      "end_point": "BIF_007",
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_RED_EGYPT_01",
@@ -47,7 +141,13 @@
       "accent": "#c4553d",
       "era": "1917–1991",
       "nodes": ["BIF_007", "BIF_008"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_007",
+      "end_point": "BIF_008",
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_DIGITAL_BABYLON_01",
@@ -56,7 +156,11 @@
       "accent": "#5f8fb4",
       "era": "2000–наши дни",
       "nodes": ["BIF_008"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_LITHUANIA_01",
@@ -65,7 +169,13 @@
       "accent": "#8f9fd9",
       "era": "1253–1795",
       "nodes": ["BIF_CLUB226149554_005"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": true,
+      "start_point": "BIF_CLUB226149554_005",
+      "end_point": "BIF_CLUB226149554_005",
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_TAMAN_01",
@@ -74,7 +184,11 @@
       "accent": "#4f8f7b",
       "era": "VI в. до н.э. – наши дни",
       "nodes": ["TAM_001", "TAM_002", "TAM_003", "TAM_004", "TAM_005"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_VOLGA_01",
@@ -83,7 +197,11 @@
       "accent": "#5f8fb4",
       "era": "исток – наши дни",
       "nodes": ["VOL_001", "VOL_002", "VOL_003", "VOL_004", "VOL_005", "VOL_006"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_DON_01",
@@ -92,7 +210,11 @@
       "accent": "#d9a441",
       "era": "исток – наши дни",
       "nodes": ["DON_001", "DON_002", "DON_003", "DON_004", "DON_005"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_NOVGOROD_01",
@@ -101,7 +223,11 @@
       "accent": "#8fb5a3",
       "era": "IX в. – наши дни",
       "nodes": ["NOV_001", "NOV_002", "NOV_003", "NOV_004", "NOV_005"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_SIBERIA_01",
@@ -110,7 +236,11 @@
       "accent": "#6f9fbf",
       "era": "1581 – наши дни",
       "nodes": ["SIB_001", "SIB_002", "SIB_003", "SIB_004"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_URAL_01",
@@ -119,7 +249,11 @@
       "accent": "#b5763d",
       "era": "1723 – наши дни",
       "nodes": ["URL_001", "URL_002", "URL_003", "URL_004"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     },
     {
       "id": "LINE_SPB_01",
@@ -128,8 +262,12 @@
       "accent": "#8f9fd9",
       "era": "1703 – наши дни",
       "nodes": ["SPB_001", "SPB_002", "SPB_003", "SPB_004", "BIF_CLUB226149554_002", "BIF_CLUB226149554_006"],
-      "status": "ready"
+      "status": "ready",
+      "central": false,
+      "completed": false,
+      "layer": "local",
+      "predetermined": false
     }
   ],
-  "honesty_note": "Все линии содержат упорядоченный массив ID бифуркаций. Пересечения линий возникают автоматически через общие бифуркации. LINE_LITHUANIA_01 добавлена в v1.1.0 после интеграции дельта-пакета v2.72."
+  "honesty_note": "16 линий: 1 центральная (Россия), 1 завершённая контекстная (Еврейская), 1 ответвление (Исмаил, planned), 13 локальных. Этапы линий выводятся из бифуркаций по принципу P-030, не задаются вручную. LINE_ISMAIL_01 — ответвление от LINE_HEBREW_01 через бифуркацию BIF_HEB_006."
 }
