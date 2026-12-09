@@ -1044,7 +1044,7 @@
     {
       "id": "BIF_005",
       "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_ORDE_01", "LINE_SMUTA_01"],
+      "lines": ["LINE_RU_01", "LINE_ORDE_01"],
       "year": "1612",
       "sort": 1612,
       "title": "Смута и ополчение",
@@ -1106,7 +1106,7 @@
     {
       "id": "BIF_006",
       "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_SMUTA_01", "LINE_ULOZHENIE_01"],
+      "lines": ["LINE_RU_01"],
       "year": "1649",
       "sort": 1649,
       "title": "Соборное уложение",
@@ -1160,7 +1160,7 @@
     {
       "id": "BIF_007",
       "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_ULOZHENIE_01", "LINE_RED_EGYPT_01"],
+      "lines": ["LINE_RU_01"],
       "year": "1917",
       "sort": 1917,
       "title": "Революция",
@@ -1214,7 +1214,7 @@
     {
       "id": "BIF_008",
       "region": "ru",
-      "lines": ["LINE_RU_01", "LINE_RED_EGYPT_01", "LINE_DIGITAL_BABYLON_01"],
+      "lines": ["LINE_RU_01"],
       "year": "сейчас",
       "sort": 2026,
       "title": "Цифровая эпоха",
