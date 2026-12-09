@@ -393,7 +393,23 @@ function hit(x,y,r,fn,tip){var h=el('circle',{cx:x,cy:y,r:r,fill:'transparent','
   h.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)fn();});
   if(tip){var t=document.createElementNS(NS,'title');t.textContent=tip;h.appendChild(t);}return h;}
 
-/* ═══ РЕЖИМ «ЛИНИЯ» ═══ */
+  /* ═══ МАСШТАБИРОВАНИЕ ПОДПИСЕЙ ═══ */
+function getZoomLevel(){return BASE.w/VIEW.w;}
+function getLabelSize(level){
+  var zoom=getZoomLevel();
+  var baseSize={root:14,trunk:11,branch:9}[level]||10;
+  var scale=cl(zoom*0.8,0.6,1.5);
+  return baseSize*scale;
+}
+function shouldShowLabel(level){
+  var zoom=getZoomLevel();
+  if(level==='root')return zoom>=0.5;
+  if(level==='trunk')return zoom>=0.8;
+  if(level==='branch')return zoom>=1.2;
+  return false;
+}
+
+  /* ═══ РЕЖИМ «ЛИНИЯ» ═══ */
 function renderLine(){
   var id=LINE_SEL||F.line||(Object.keys(LINES).filter(function(k){return LINES[k].central})[0])||Object.keys(LINES)[0];
   LINE_SEL=id;
