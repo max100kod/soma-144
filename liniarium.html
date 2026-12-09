@@ -473,6 +473,7 @@ function renderLine(){
   chart.appendChild(el('path',{d:d,stroke:'url(#au)','stroke-width':L.central?4:2.4,fill:'none','stroke-linejoin':'round','pointer-events':'none'}));
 
   /* ═══ ЛОЖНЫЕ ПУТИ: пунктир вправо от узла на Y_old ═══ */
+  if(VIS.falsePaths){
   items.forEach(function(it,i){
     if(i===0)return; /* Первый узел не имеет ложного пути */
     var prevY=items[i-1].y;
@@ -496,7 +497,20 @@ function renderLine(){
       opacity:opacity,
       'pointer-events':'none'
     }));
+
+    /* Кнопка контрфактического моделирования */
+    if((it.n.alternative_paths||[]).length){
+      var btnX=it.x+130;
+      var btnY=prevY;
+      var btn=el('circle',{cx:btnX,cy:btnY,r:8,fill:'#1b1814',stroke:'#6b6257','stroke-width':1.2,'pointer-events':'all'});
+      btn.style.cursor='pointer';
+      btn.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)openCF(it.n.id);});
+      chart.appendChild(btn);
+      chart.appendChild(tx(btnX,btnY+3,'→',{fill:'#9c907a','font-size':10,'text-anchor':'middle','pointer-events':'none'}));
+      var tfp=document.createElementNS(NS,'title');tfp.textContent='Контрфактическое моделирование · '+it.n.alternative_paths.length+' ложн. путь(ей)';btn.appendChild(tfp);
+    }
   });
+  }
 
   /* P-030: этапы как цветовые фоны горизонтальных участков */
   stages.forEach(function(s){
@@ -563,19 +577,6 @@ function renderLine(){
       chart.appendChild(el('rect',{x:x-7,y:vy-7,width:14,height:14,rx:3,fill:'none',stroke:'#4f8f7b','stroke-width':1.6,'pointer-events':'none'}));
       chart.appendChild(hit(x,vy,12,function(){openNode(n.id)},'Точка верификации\nПлан: '+v.prophecy+'\nПроверка: '+v.fulfillment));
     });
-
-    /* ложные пути (P-031): кнопки для контрфактического моделирования */
-    if(VIS.falsePaths&&(n.alternative_paths||[]).length){
-      var ax=x+40,ay=y-40;
-      chart.appendChild(el('path',{d:'M'+(x+14)+' '+(y-14)+' Q'+(x+26)+' '+(y-34)+' '+ax+' '+ay,fill:'none',stroke:'#6b6257','stroke-width':1.4,'stroke-dasharray':'5 4',opacity:.65,'pointer-events':'none'}));
-      chart.appendChild(el('path',{d:'M'+ax+' '+ay+' l52 0 m-7 -5 l7 5 l-7 5',fill:'none',stroke:'#6b6257','stroke-width':1.6,'stroke-dasharray':'5 4',opacity:.75,'pointer-events':'none'}));
-      var bx=el('circle',{cx:ax+62,cy:ay,r:11,fill:'#1b1814',stroke:'#6b6257','stroke-width':1.2,'pointer-events':'all'});
-      bx.style.cursor='pointer';
-      bx.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)openCF(n.id);});
-      chart.appendChild(bx);
-      chart.appendChild(tx(ax+62,ay+4,'→',{fill:'#9c907a','font-size':12,'text-anchor':'middle','pointer-events':'none'}));
-      var t=document.createElementNS(NS,'title');t.textContent='Контрфактическое моделирование · '+n.alternative_paths.length+' ложн. путь(ей)';bx.appendChild(t);
-    }
   });
 
   /* легенда этапов */
