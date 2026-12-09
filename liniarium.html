@@ -763,7 +763,7 @@ function renderGob(){
           /* Запоминаем, что это место занято */
           placedLabels.push({x: labelX, y: labelY, w: estW, h: estH});
         }
-      }      
+      }
       g2.appendChild(hit(x,y,12,function(){openNode(n.id)},l.name+'\n'+n.year+' · '+n.title));
       chart.appendChild(g2);
     });
