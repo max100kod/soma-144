@@ -455,15 +455,21 @@ function renderLine(){
     }
   });
 
-  /* сегменты по этапам (P-030) + градиент созревания (P-029) */
-  for(var i=0;i<items.length-1;i++){
-    var a=items[i],b=items[i+1];
-    var stg=stages.filter(function(s){return i>=s.start&&i<=s.end})[0]||{color:'#e0a526'};
-    var mat=i<ci?(0.22+0.6*(i/Math.max(1,ci))):1;
-    var mx=(a.x+b.x)/2;
-    chart.appendChild(el('path',{d:'M'+a.x+' '+a.y+' L'+mx+' '+a.y+' L'+mx+' '+b.y+' L'+b.x+' '+b.y,
-      fill:'none',stroke:stg.color,'stroke-width':L.central?4:2.4,opacity:mat,'stroke-linejoin':'round','pointer-events':'none'}));
+  /* P-030: этапы как цветовые фоны горизонтальных участков (без излома) */
+stages.forEach(function(s){
+  if(s.end===undefined)s.end=ns.length-1;
+  var xA=items[s.start].x, xB=items[Math.min(s.end,items.length-1)].x;
+  for(var k=s.start;k<=s.end&&k<items.length-1;k++){
+    chart.appendChild(el('line',{x1:items[k].x,y1:items[k].y,x2:items[k+1].x,y2:items[k+1].y,
+      stroke:s.color,'stroke-width':L.central?7:5,opacity:.18,'stroke-linecap':'round','pointer-events':'none'}));
   }
+});
+/* градиент созревания до кристаллизации (P-029) */
+for(var i=0;i<Math.min(ci,items.length-1);i++){
+  var op=0.15+0.55*(i/Math.max(1,ci));
+  chart.appendChild(el('line',{x1:items[i].x,y1:items[i].y,x2:items[i+1].x,y2:items[i+1].y,
+    stroke:'#e0a526','stroke-width':L.central?4:2.4,opacity:op,'pointer-events':'none'}));
+}
   /* стрелка-вектор центральной линии */
   var last=items[items.length-1];
   if(L.central&&!L.completed){
