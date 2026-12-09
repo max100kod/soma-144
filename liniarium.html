@@ -599,7 +599,57 @@ function renderGob(){
     chart.appendChild(el('circle',{cx:x,cy:(mn+mx)/2,r:5,fill:'#ffd76a',opacity:.85,'pointer-events':'none'}));
     chart.appendChild(hit(x,(mn+mx)/2,13,function(){openNode(id)},'Пересечение '+rows.length+' линий\n'+pool[id].year+' · '+pool[id].title));
   });
-
+  /* Новодел 1948: серая пунктирная связь от 70 г. к 1948 г. */
+var bif70 = NODES["BIF_001"];
+var bif1948 = NODES["BIF_ISRAEL_1948"];
+if(bif70 && bif1948 && pass(bif70) && pass(bif1948)){
+  var hebLine = ls.find(function(l){return l.id==="LINE_HEBREW_01"});
+  if(hebLine){
+    var li = ls.indexOf(hebLine);
+    var x70 = X(bif70.sort), y70 = 96 + li * rowH;
+    var x1948 = X(bif1948.sort), y1948 = 96 + li * rowH;
+    
+    /* Пунктирная серая линия */
+    chart.appendChild(el('line',{
+      x1: x70, y1: y70, 
+      x2: x1948, y2: y1948,
+      stroke: '#6b6257',
+      'stroke-width': 1.5,
+      'stroke-dasharray': '4 4',
+      opacity: 0.5,
+      'pointer-events': 'none'
+    }));
+    
+    /* Серый узел 1948 с пунктирной обводкой */
+    chart.appendChild(el('circle',{
+      cx: x1948, 
+      cy: y1948, 
+      r: 6,
+      fill: 'none',
+      stroke: '#6b6257',
+      'stroke-width': 1.5,
+      'stroke-dasharray': '3 3',
+      opacity: 0.6,
+      'pointer-events': 'all'
+    }));
+    
+    /* Подпись */
+    if(shouldShowLabel('branch')){
+      var fcFontSize = getLabelSize('branch') * 0.6;
+      chart.appendChild(tx(x1948, y1948 - 12, 'новодел (false_construct)', {
+        fill: '#6b6257',
+        'font-size': fcFontSize,
+        'text-anchor': 'middle',
+        opacity: 0.7
+      }));
+    }
+    
+    /* Tooltip */
+    var t = document.createElementNS(NS, 'title');
+    t.textContent = 'Новодел: попытка отмены преломления 70 г.\nАрхонтная программа: historical_necromancy';
+    chart.lastChild.appendChild(t);
+  }
+}
   chart.appendChild(tx(W/2,H-40,'нить = линия · вертикаль = общая бифуркация (соборность) · толстая = центральная · серый пунктир = ложный путь',{fill:'#6d6355','font-size':10.5,'text-anchor':'middle'}));
 }
 
