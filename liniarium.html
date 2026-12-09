@@ -859,12 +859,15 @@ function openNode(id){
    +' · регион: <b style="color:var(--cream)">'+esc((REGIONS[n.region]||{}).name||n.region||'—')+'</b></div>';
 
   var e=n.essence||{};
-  h+='<div class="f essence"><h4>Суть события</h4><p>'+esc(e.event||'')+'</p>'
+var altText = e.alt 
+   ? '<div class="sub2" style="color:var(--muted)">Ложный путь (не взят)</div><p style="font-style:italic;color:var(--muted)">' + esc(e.alt) + '</p>'
+   : '';
+
+h+='<div class="f essence"><h4>Суть события</h4><p>'+esc(e.event||'')+'</p>'
    +'<div class="sub2">Онтологическое ядро</div><p style="font-style:italic">'+esc(e.core||'')+'</p>'
    +'<div class="sub2">Точка преломления</div><p>'+esc(e.bifurcation_point||'')+'</p>'
-   +(e.alt?'<div class="sub2" style="color:var(--muted)">Ложный путь (не взят)</div><p style="font-style:italic;color:var(--muted)">'+esc(e.alt)+'</p>':'')
+   +altText
    +'<div class="sub2" style="color:var(--verdhi)">Вопрос современнику</div><p style="color:var(--verdhi);font-style:italic">'+esc(e.question||'')+'</p></div>';
-
   if((n.verification_points||[]).length){
     h+='<div class="f vp"><h4>Точки верификации · заложенный сценарий</h4>';
     n.verification_points.forEach(function(v){
