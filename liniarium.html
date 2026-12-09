@@ -305,10 +305,10 @@ function soul(t,a){var k=t+'|'+a;if(NAMED[k])return NAMED[k];var T=TI[t],A=AI[a]
 /* ═══ СОСТОЯНИЕ ═══ */
 var MODE='line',LINE_SEL='',SEL=null;
 var VIS={central:true,local:true,context:false,falsePaths:true,scenario:true};
-var F={q:'',line:'',region:'',tribe:'',apos:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,sort:'year'};
+var F={q:'',line:'',region:'',tribe:'',apos:'',levels:{root:1,trunk:1,branch:1},outs:{},depth:1,int:0,risk:100,sort:'year',saved:false};
 Object.keys(OUT).forEach(function(k){F.outs[k]=1;});
-try{var s=JSON.parse(STORE.get('liniarium_v3')||'{}');if(s.mode)MODE=s.mode;if(s.line)LINE_SEL=s.line;if(s.vis)VIS=Object.assign(VIS,s.vis);}catch(e){}
-function pref(){STORE.set('liniarium_v3',JSON.stringify({mode:MODE,line:LINE_SEL,vis:VIS}));}
+try{var s=JSON.parse(STORE.get('liniarium_v3')||'{}');if(s.mode)MODE=s.mode;if(s.line)LINE_SEL=s.line;if(s.vis)VIS=Object.assign(VIS,s.vis);if(s.F&&s.F.saved)F=Object.assign(F,s.F);}catch(e){}
+function pref(){STORE.set('liniarium_v3',JSON.stringify({mode:MODE,line:LINE_SEL,vis:VIS,F:F}));}
 
 /* ═══ АРХОНТ-АНАЛИЗ ═══ */
 var LF={1:function(d){return !!(d.tribe&&d.apos)},
@@ -589,198 +589,6 @@ function renderLine(){
   });
 }
 
-  /* сетка */
-  var g=el('g',{opacity:.3});
-  items.forEach(function(it){g.appendChild(el('line',{x1:it.x,y1:120,x2:it.x,y2:maxY+150,stroke:'#241d14','stroke-width':1,'stroke-dasharray':'2 6'}));});
-  chart.appendChild(g);
-
-  /* P-036: заложенный сценарий — золотой пунктир через узлы с точками верификации */
-  if(VIS.scenario){
-    var vps=items.filter(function(it){return (it.n.verification_points||[]).length});
-    if(vps.length>1){
-      var pd='M'+vps[0].x+' '+(vps[0].y-70);
-      vps.forEach(function(it,i){if(i)pd+=' L'+it.x+' '+(it.y-70);});
-      chart.appendChild(el('path',{d:pd,fill:'none',stroke:'#d4af37','stroke-width':1.4,'stroke-dasharray':'7 5',opacity:.55,'pointer-events':'none'}));
-      chart.appendChild(tx(vps[0].x,vps[0].y-84,'заложенный сценарий',{fill:'#d4af37','font-size':10,opacity:.8}));
-    }
-  }
-
-/* ═══ ОСНОВНАЯ ЛИНИЯ: горизонталь → излом → горизонталь ═══ */
-var d='M '+(x0-60)+' '+items[0].y;
-items.forEach(function(it,i){
-  var prevY=(i===0)?it.y:items[i-1].y;
-  // Горизонталь до узла
-  d+=' L '+it.x+' '+prevY;
-  // Излом в узле
-  var dy=it.y-prevY;
-  if(dy>0){
-    if(it.n.level==='root'){
-      d+=' L '+it.x+' '+it.y;
-    }else if(it.n.level==='trunk'){
-      d+=' L '+(it.x+dy)+' '+it.y;
-    }else{
-      var dx15=Math.round(dy*3.73);
-      d+=' L '+(it.x+dx15)+' '+it.y;
-    }
-  }
-  // Горизонталь после узла
-  if(i<items.length-1){
-    d+=' L '+items[i+1].x+' '+it.y;
-  }else{
-    d+=' L '+(it.x+80)+' '+it.y;
-  }
-});
-chart.appendChild(el('path',{d:d,stroke:'url(#au)','stroke-width':L.central?4:2.4,fill:'none','stroke-linejoin':'round','pointer-events':'none'}));
-
-/* ═══ ЛОЖНЫЕ ПУТИ: пунктир вправо от узла на Y_old ═══ */
-items.forEach(function(it,i){
-  if(i===0)return; // Первый узел не имеет ложного пути
-  var prevY=items[i-1].y;
-  var dy=it.y-prevY;
-  if(dy<=0)return; // Нет преломления
-  
-  // Яркость ложного пути зависит от угла преломления
-  var opacity=0.3;
-  if(it.n.level==='root')opacity=0.8; // 90° — темнее (актуальнее)
-  else if(it.n.level==='trunk')opacity=0.5; // 45° — средняя яркость
-  // 15° — светлее (менее актуально)
-  
-  // Ложный путь идёт от узла вправо на Y_old (до преломления)
-  var falsePathEndX=it.x+120; // Уходит за правую границу
-  chart.appendChild(el('line',{
-    x1:it.x,y1:prevY,
-    x2:falsePathEndX,y2:prevY,
-    stroke:'#6b6257',
-    'stroke-width':1.5,
-    'stroke-dasharray':'5 5',
-    opacity:opacity,
-    'pointer-events':'none'
-  }));
-});
-
-/* ═══ ЛОЖНЫЕ ПУТИ: пунктир вправо от узла на Y_old ═══ */
-items.forEach(function(it,i){
-  if(i===0)return; // Первый узел не имеет ложного пути
-  var prevY=items[i-1].y;
-  var dy=it.y-prevY;
-  if(dy<=0)return; // Нет преломления
-  
-  // Яркость ложного пути зависит от угла преломления
-  var opacity=0.3;
-  if(it.n.level==='root')opacity=0.8; // 90° — темнее (актуальнее)
-  else if(it.n.level==='trunk')opacity=0.5; // 45° — средняя яркость
-  // 15° — светлее (менее актуально)
-  
-  // Ложный путь идёт от узла вправо на Y_old (до преломления)
-  var falsePathEndX=it.x+120; // Уходит за правую границу
-  chart.appendChild(el('line',{
-    x1:it.x,y1:prevY,
-    x2:falsePathEndX,y2:prevY,
-    stroke:'#6b6257',
-    'stroke-width':1.5,
-    'stroke-dasharray':'5 5',
-    opacity:opacity,
-    'pointer-events':'none'
-  }));
-});
-    
-    /* Горизонтальный выход к следующему узлу */
-    if(i<items.length-1){
-      d+=' L '+items[i+1].x+' '+it.y;
-    }else{
-      d+=' L '+(it.x+80)+' '+it.y;
-    }
-  });
-
-  /* P-030: этапы как цветовые фоны горизонтальных участков (без излома) */
-stages.forEach(function(s){
-  if(s.end===undefined)s.end=ns.length-1;
-  var xA=items[s.start].x, xB=items[Math.min(s.end,items.length-1)].x;
-  for(var k=s.start;k<=s.end&&k<items.length-1;k++){
-    chart.appendChild(el('line',{x1:items[k].x,y1:items[k].y,x2:items[k+1].x,y2:items[k+1].y,
-      stroke:s.color,'stroke-width':L.central?7:5,opacity:.18,'stroke-linecap':'round','pointer-events':'none'}));
-  }
-});
-/* градиент созревания до кристаллизации (P-029) */
-for(var i=0;i<Math.min(ci,items.length-1);i++){
-  var op=0.15+0.55*(i/Math.max(1,ci));
-  chart.appendChild(el('line',{x1:items[i].x,y1:items[i].y,x2:items[i+1].x,y2:items[i+1].y,
-    stroke:'#e0a526','stroke-width':L.central?4:2.4,opacity:op,'pointer-events':'none'}));
-}
-  /* стрелка-вектор центральной линии */
-  var last=items[items.length-1];
-  if(L.central&&!L.completed){
-    chart.appendChild(el('path',{d:'M'+(last.x+16)+' '+last.y+' l14 0 m-5 -5 l5 5 l-5 5',fill:'none',stroke:'#ffd76a','stroke-width':3,'pointer-events':'none'}));
-  }
-  if(L.completed){
-    chart.appendChild(el('line',{x1:last.x+14,y1:last.y-13,x2:last.x+14,y2:last.y+13,stroke:'#cfc6b4','stroke-width':3,'pointer-events':'none'}));
-    chart.appendChild(tx(last.x+24,last.y+4,'конец линии',{fill:'#cfc6b4','font-size':10}));
-  }
-
-  items.forEach(function(it){
-    var n=it.n,x=it.x,y=it.y,lv=LV[n.level]||LV.branch,an=analyze(n),vp=n.visual_properties||{};
-    var isRef=vp.refraction||n.level==='root';
-    var g2=el('g');
-    if(SEL===n.id||n.key)g2.appendChild(el('circle',{cx:x,cy:y,r:19,fill:'none',stroke:SEL===n.id?'#ffd76a':'#4f8f7b','stroke-width':SEL===n.id?2:1.2,opacity:.7,'pointer-events':'none'}));
-    if(lv.sh==='d')g2.appendChild(el('path',{d:'M'+x+' '+(y-11)+' L'+(x+11)+' '+y+' L'+x+' '+(y+11)+' L'+(x-11)+' '+y+' Z',fill:isRef?'#ffd76a':'#e0a526',stroke:'#ece0c6','stroke-width':2,'pointer-events':'none'}));
-    else if(lv.sh==='c')g2.appendChild(el('circle',{cx:x,cy:y,r:8,fill:lv.c,stroke:'#ece0c6','stroke-width':1.5,'pointer-events':'none'}));
-    else g2.appendChild(el('circle',{cx:x,cy:y,r:5,fill:lv.c,stroke:'#ece0c6','stroke-width':1,'pointer-events':'none'}));
-    /* дуга глубины */
-    var dd=n.depth||0;
-    if(dd>=4)g2.appendChild(el('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#e0a526','stroke-width':1.5,opacity:.7,'pointer-events':'none'}));
-    else if(dd>0){var fr=dd/4,a0=-Math.PI/2,a1=a0+2*Math.PI*fr;
-      g2.appendChild(el('path',{d:'M'+(x+16*Math.cos(a0)).toFixed(1)+' '+(y+16*Math.sin(a0)).toFixed(1)+' A16 16 0 '+(fr>.5?1:0)+' 1 '+(x+16*Math.cos(a1)).toFixed(1)+' '+(y+16*Math.sin(a1)).toFixed(1),fill:'none',stroke:'#e0a526','stroke-width':1.5,opacity:.75,'pointer-events':'none'}));}
-    if(an.risk!=='lo')g2.appendChild(el('circle',{cx:x+15,cy:y-15,r:4,fill:an.risk==='hi'?'#c4553d':'#d9a441',stroke:'#12100d','stroke-width':1,'pointer-events':'none'}));
-    if(n.tribe&&TI[n.tribe])g2.appendChild(tx(x-25,y-13,TI[n.tribe].sym,{fill:'#9b7fc4','font-size':12,'text-anchor':'middle'}));
-    g2.appendChild(tx(x,y+32,n.year,{fill:'#ece0c6','font-size':13,'text-anchor':'middle','font-weight':'bold'}));
-    g2.appendChild(tx(x,y+48,String(n.title).length>24?String(n.title).slice(0,23)+'…':n.title,{fill:'#9c907a','font-size':10.5,'text-anchor':'middle'}));
-
-    /* ═══ НАДПИСЬ УГЛА С РЕАЛЬНЫМ ЗНАЧЕНИЕМ ═══ */
-    var angleText=(it.n.level==='root'?'90°':(it.n.level==='trunk'?'45°':'15°'));
-    var refractionLabel=(isRef?'преломление ':'');
-    g2.appendChild(tx(x,y-22,refractionLabel+angleText,{
-      fill:isRef?'#ffd76a':lv.c,
-      'font-size':9.5,
-      'text-anchor':'middle',
-      'font-weight':isRef?'bold':'normal'
-    }));
-
-    g2.appendChild(hit(x,y,22,function(){openNode(n.id)},n.year+' · '+n.title+'\n'+soul(n.tribe,n.apos)+' · риск '+an.score));
-    chart.appendChild(g2);
-
-    /* точки верификации (P-034) */
-    (n.verification_points||[]).forEach(function(v,k){
-      var vy=y-70-k*26;
-      chart.appendChild(el('line',{x1:x,y1:y-16,x2:x,y2:vy+7,stroke:'#d4af37','stroke-width':1,'stroke-dasharray':'3 3',opacity:.6,'pointer-events':'none'}));
-      chart.appendChild(el('rect',{x:x-7,y:vy-7,width:14,height:14,rx:3,fill:'none',stroke:'#4f8f7b','stroke-width':1.6,'pointer-events':'none'}));
-      chart.appendChild(hit(x,vy,12,function(){openNode(n.id)},'Точка верификации\nПлан: '+v.prophecy+'\nПроверка: '+v.fulfillment));
-    });
-
-    /* ложные пути (P-031) */
-    if(VIS.falsePaths&&(n.alternative_paths||[]).length){
-      var ax=x+40,ay=y-40;
-      chart.appendChild(el('path',{d:'M'+(x+14)+' '+(y-14)+' Q'+(x+26)+' '+(y-34)+' '+ax+' '+ay,fill:'none',stroke:'#6b6257','stroke-width':1.4,'stroke-dasharray':'5 4',opacity:.65,'pointer-events':'none'}));
-      chart.appendChild(el('path',{d:'M'+ax+' '+ay+' l52 0 m-7 -5 l7 5 l-7 5',fill:'none',stroke:'#6b6257','stroke-width':1.6,'stroke-dasharray':'5 4',opacity:.75,'pointer-events':'none'}));
-      var bx=el('circle',{cx:ax+62,cy:ay,r:11,fill:'#1b1814',stroke:'#6b6257','stroke-width':1.2,'pointer-events':'all'});
-      bx.style.cursor='pointer';
-      bx.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)openCF(n.id);});
-      chart.appendChild(bx);
-      chart.appendChild(tx(ax+62,ay+4,'→',{fill:'#9c907a','font-size':12,'text-anchor':'middle','pointer-events':'none'}));
-      var t=document.createElementNS(NS,'title');t.textContent='Контрфактическое моделирование · '+n.alternative_paths.length+' ложн. путь(ей)';bx.appendChild(t);
-    }
-  });
-
-  /* легенда этапов */
-  var lx=x0,ly=maxY+120;
-  chart.appendChild(tx(lx,ly-14,'Этапы (вычислены по исходам, P-030):',{fill:'#6d6355','font-size':10}));
-  stages.forEach(function(s){
-    chart.appendChild(el('rect',{x:lx,y:ly-8,width:18,height:5,rx:2,fill:s.color}));
-    var lbl=(OUT[s.outcome]||OUT.open).n+' · '+s.ids.length;
-    chart.appendChild(tx(lx+24,ly-3,lbl,{fill:'#9c907a','font-size':10}));
-    lx+=34+lbl.length*6.2;
-  });
-}
-
 /* ═══ РЕЖИМ «ГОБЕЛЕН»: прямые нити-линии (P-037) ═══ */
 function renderGob(){
   var ls=shownLines();
@@ -843,8 +651,9 @@ if(bif70 && bif1948 && pass(bif70) && pass(bif1948)){
   var hebLine = ls.find(function(l){return l.id==="LINE_HEBREW_01"});
   if(hebLine){
     var li = ls.indexOf(hebLine);
-    var x70 = X(bif70.sort), y70 = 96 + li * rowH;
-    var x1948 = X(bif1948.sort), y1948 = 96 + li * rowH;
+    var yh = 96 + li * rowH;
+    var x70 = X(bif70.sort), y70 = yh;
+    var x1948 = X(bif1948.sort), y1948 = yh;
     
     /* Пунктирная серая линия */
     chart.appendChild(el('line',{
@@ -871,7 +680,7 @@ if(bif70 && bif1948 && pass(bif70) && pass(bif1948)){
     }));
     
     /* Подпись */
-    if(shouldShowLabel('branch')){
+    if(getZoomLevel()>=1.2){
       var fcFontSize = getLabelSize('branch') * 0.6;
       chart.appendChild(tx(x1948, y1948 - 12, 'новодел (false_construct)', {
         fill: '#6b6257',
@@ -906,9 +715,9 @@ function renderMx(){
       if(c){var al=cl(.24+c*.19,.24,1);cell.style.background='rgba(224,165,38,'+al+')';cell.style.borderColor='rgba(255,215,106,.6)';}
       cell.title=t.n+' × '+a.n+'\n'+soul(t.id,a.id)+'\nузлов: '+c;
       cell.addEventListener('click',function(){
-        if(F.tribe===t.id&&F.apos===a.id){F.tribe='';F.apos='';toast('Отбор по типу снят');}
+        if(F.tribe===t.id&&F.apos===a.id){F.tribe='';F.apos='';F.saved=true;toast('Отбор по типу снят');}
         else{F.tribe=t.id;F.apos=a.id;toast(t.n+' × '+a.n+' · '+c+' узл.');}
-        syncFilters();render();});
+        syncFilters();F.saved=true;render();});
       grid.appendChild(cell);});});
   var bar=q('#mxbar');bar.innerHTML='';
   [0,1,2,3,4].forEach(function(c){var i=document.createElement('i');var al=c?cl(.24+c*.19,.24,1):0;
@@ -1056,10 +865,10 @@ function buildFilters(){
   q('#fRegion').innerHTML=ro;
   var lb=q('#fLevel');lb.innerHTML='';
   Object.keys(LV).forEach(function(k){var b=d2('button','ch on');b.type='button';b.textContent=LV[k].n+' '+LV[k].a+'°';b.dataset.k=k;
-    b.addEventListener('click',function(){F.levels[k]=F.levels[k]?0:1;b.classList.toggle('on',!!F.levels[k]);render()});lb.appendChild(b);});
+    b.addEventListener('click',function(){F.levels[k]=F.levels[k]?0:1;F.saved=true;b.classList.toggle('on',!!F.levels[k]);render()});lb.appendChild(b);});
   var ob=q('#fOut');ob.innerHTML='';
   Object.keys(OUT).forEach(function(k){var b=d2('button','ch on '+(OUT[k].k||''));b.type='button';b.textContent=OUT[k].n;b.dataset.k=k;
-    b.addEventListener('click',function(){F.outs[k]=F.outs[k]?0:1;b.classList.toggle('on',!!F.outs[k]);render()});ob.appendChild(b);});
+    b.addEventListener('click',function(){F.outs[k]=F.outs[k]?0:1;F.saved=true;b.classList.toggle('on',!!F.outs[k]);render()});ob.appendChild(b);});
 }
 function syncFilters(){
   q('#q').value=F.q;q('#fLine').value=F.line;q('#fRegion').value=F.region;
@@ -1175,16 +984,16 @@ window.addEventListener('pointercancel',function(){pan.active=false;cwrap.classL
 /* ═══ СОБЫТИЯ ═══ */
 qa('#tabs button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m)})});
 qa('#lys .ly').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.l;VIS[k]=!VIS[k];b.classList.toggle('on',!!VIS[k]);render();})});
-q('#q').addEventListener('input',function(){F.q=this.value;render()});
-q('#fLine').addEventListener('change',function(){F.line=this.value;if(this.value){LINE_SEL=this.value;var l=LINES[this.value];if(l&&layerOf(l)==='context'&&!VIS.context){VIS.context=true;syncFilters();toast('Включён контекстный слой');}}render()});
-q('#fRegion').addEventListener('change',function(){F.region=this.value;render()});
-q('#fTribe').addEventListener('change',function(){F.tribe=this.value;render()});
-q('#fApos').addEventListener('change',function(){F.apos=this.value;render()});
-q('#sort').addEventListener('change',function(){F.sort=this.value;render()});
-q('#fDepth').addEventListener('input',function(){F.depth=+this.value;q('#oDepth').textContent=this.value;render()});
-q('#fInt').addEventListener('input',function(){F.int=+this.value;q('#oInt').textContent=this.value+'%';render()});
-q('#fRisk').addEventListener('input',function(){F.risk=+this.value;q('#oRisk').textContent=this.value;render()});
-q('#bClear').addEventListener('click',function(){F.q='';F.line='';F.region='';F.tribe='';F.apos='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
+q('#q').addEventListener('input',function(){F.q=this.value;F.saved=true;render()});
+q('#fLine').addEventListener('change',function(){F.line=this.value;if(this.value){LINE_SEL=this.value;var l=LINES[this.value];if(l&&layerOf(l)==='context'&&!VIS.context){VIS.context=true;F.saved=true;syncFilters();toast('Включён контекстный слой');}}F.saved=true;render()});
+q('#fRegion').addEventListener('change',function(){F.region=this.value;F.saved=true;render()});
+q('#fTribe').addEventListener('change',function(){F.tribe=this.value;F.saved=true;render()});
+q('#fApos').addEventListener('change',function(){F.apos=this.value;F.saved=true;render()});
+q('#sort').addEventListener('change',function(){F.sort=this.value;F.saved=true;render()});
+q('#fDepth').addEventListener('input',function(){F.depth=+this.value;q('#oDepth').textContent=this.value;F.saved=true;render()});
+q('#fInt').addEventListener('input',function(){F.int=+this.value;q('#oInt').textContent=this.value+'%';F.saved=true;render()});
+q('#fRisk').addEventListener('input',function(){F.risk=+this.value;q('#oRisk').textContent=this.value;F.saved=true;render()});
+q('#bClear').addEventListener('click',function(){F.saved=true;F.q='';F.line='';F.region='';F.tribe='';F.apos='';F.depth=1;F.int=0;F.risk=100;F.sort='year';
   Object.keys(F.levels).forEach(function(k){F.levels[k]=1});Object.keys(F.outs).forEach(function(k){F.outs[k]=1});
   syncFilters();render();toast('Отбор сброшен')});
 q('#zi').addEventListener('click',function(){zoom(.82)});
