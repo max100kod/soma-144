@@ -514,14 +514,28 @@ function renderLine(){
     });
   }
 
-  /* P-030: этапы как цветовые фоны горизонтальных участков */
-  stages.forEach(function(s){
-    if(s.end===undefined)s.end=ns.length-1;
-    for(var k=s.start;k<=s.end&&k<items.length-1;k++){
-      chart.appendChild(el('line',{x1:items[k].x,y1:items[k].y,x2:items[k+1].x,y2:items[k+1].y,
-        stroke:s.color,'stroke-width':L.central?7:5,opacity:.18,'stroke-linecap':'round','pointer-events':'none'}));
-    }
-  });
+  /* P-030: этапы как цветовые фоны вдоль новой линии (с изломами) */
+stages.forEach(function(s){
+  if(s.end===undefined)s.end=ns.length-1;
+  for(var k=s.start;k<=s.end&&k<items.length-1;k++){
+    var a=items[k], b=items[k+1];
+    /* Горизонталь от узла A до точки излома */
+    chart.appendChild(el('line',{
+      x1:a.x, y1:a.y,
+      x2:a.x+80, y2:a.y,
+      stroke:s.color, 'stroke-width':L.central?7:5, opacity:.18,
+      'stroke-linecap':'round', 'pointer-events':'none'
+    }));
+    
+    /* Горизонталь от точки излома до узла B */
+    chart.appendChild(el('line',{
+      x1:a.x+80, y1:b.y,
+      x2:b.x, y2:b.y,
+      stroke:s.color, 'stroke-width':L.central?7:5, opacity:.18,
+      'stroke-linecap':'round', 'pointer-events':'none'
+    }));
+  }
+});
   /* градиент созревания до кристаллизации (P-029) */
   for(var i=0;i<Math.min(ci,items.length-1);i++){
     var op=0.15+0.55*(i/Math.max(1,ci));
