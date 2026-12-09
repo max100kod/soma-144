@@ -2789,6 +2789,62 @@
       "visual_properties": {"maturation_stage": "post-crystallization", "gradient_weight": 0.65, "stage_boundary": false},
       "cards": [],
       "optics": []
+    }    ,
+    {
+      "id": "BIF_ISRAEL_1948",
+      "region": "israel",
+      "lines": ["LINE_HEBREW_01"],
+      "year": "1948",
+      "sort": 1948,
+      "title": "Политический новодел: создание государства Израиль",
+      "level": "branch",
+      "outcome": "closure",
+      "integrity": 0.2,
+      "depth": 1,
+      "tribe": "dan",
+      "apostle": "foma",
+      "kraeved": "Ядро сети",
+      "key": false,
+      "terminal": false,
+      "essence": {
+        "event": "Провозглашение государства Израиль в 1948 г. как политическое образование, претендующее на преемственность от библейского Израиля, но не имеющее онтологической связи с завершённой в 70 г. ветхозаветной онтологией.",
+        "core": "Попытка отмены преломления 70 г. через политический новодел. Архонтная программа historical_necromancy: легитимизация через ложную связь с завершённым онтологическим контуром.",
+        "bifurcation_point": "Признание завершения ветхозаветной онтологии в 70 г. vs попытка восстановления через политическое образование.",
+        "alt": "Признание завершения — переход к новой онтологии без попыток восстановления.",
+        "question": "Где ты пытаешься восстановить то, что уже завершено?"
+      },
+      "readings": [
+        {
+          "line_id": "LINE_HEBREW_01",
+          "perspective": "Еврейская линия видит это как новодел: политическое образование без онтологической преемственности. Попытка отмены преломления 70 г. через архонтную программу historical_necromancy.",
+          "depth": 0.3,
+          "clarity": 0.4,
+          "archontic_distortion": ["historical_necromancy"],
+          "note": "Наиболее точное прочтение: линия видит суть — новодел как попытка отмены преломления."
+        }
+      ],
+      "most_accurate_reading": "LINE_HEBREW_01",
+      "alternative_paths": [
+        {
+          "id": "ALT_ISRAEL_1948_A",
+          "label": "Признание завершения",
+          "scenario": "Признание завершения ветхозаветной онтологии в 70 г. — переход к новой онтологии без попыток восстановления.",
+          "archontic_program": null,
+          "outcome_if_chosen": "open",
+          "visual_direction": "right",
+          "visual_color": "#ffd76a"
+        }
+      ],
+      "verification_points": [],
+      "visual_properties": {
+        "maturation_stage": "post-crystallization",
+        "gradient_weight": 0.2,
+        "stage_boundary": false,
+        "refraction": false,
+        "false_construct": true
+      },
+      "cards": [],
+      "optics": []
     }
   ],
   "relations": [
