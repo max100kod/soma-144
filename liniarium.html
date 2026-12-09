@@ -410,9 +410,9 @@ function getLabelSize(level){
 }
 function shouldShowLabel(level){
   var zoom=getZoomLevel();
-  if(level==='root')return zoom>=0.5;
-  if(level==='trunk')return zoom>=0.8;
-  if(level==='branch')return zoom>=1.2;
+  if(level==='root')return zoom>=1.0;
+  if(level==='trunk')return zoom>=1.6;
+  if(level==='branch')return zoom>=2.4;
   return false;
 }
 
@@ -480,32 +480,39 @@ function renderLine(){
   chart.appendChild(el('path',{d:d,stroke:'url(#au)','stroke-width':L.central?4:2.4,fill:'none','stroke-linejoin':'round','pointer-events':'none'}));
 
   /* ═══ ЛОЖНЫЕ ПУТИ: пунктир вправо от узла на Y_old (до преломления) ═══ */
-  items.forEach(function(it,i){
-    if(i===0)return; /* Первый узел не имеет ложного пути */
-    var prevY=items[i-1].y;
-    var dy=it.y-prevY;
-    if(dy<=0)return; /* Нет преломления */
-    
-    /* Яркость ложного пути зависит от угла преломления:
-       90° (root) — темнее (актуальнее)
-       45° (trunk) — средняя яркость
-       15° (branch) — светлее (менее актуально) */
-    var opacity=0.3;
-    if(it.n.level==='root')opacity=0.8;
-    else if(it.n.level==='trunk')opacity=0.5;
-    
-    /* Ложный путь идёт от узла вправо на Y_old (до преломления) */
-    var falsePathEndX=it.x+120; /* Уходит за правую границу */
-    chart.appendChild(el('line',{
-      x1:it.x,y1:prevY,
-      x2:falsePathEndX,y2:prevY,
-      stroke:'#6b6257',
-      'stroke-width':1.5,
-      'stroke-dasharray':'5 5',
-      opacity:opacity,
-      'pointer-events':'none'
-    }));
-  });
+  if(VIS.falsePaths){
+    items.forEach(function(it,i){
+      if(i===0)return;
+      var prevY=items[i-1].y;
+      var dy=it.y-prevY;
+      if(dy<=0)return;
+      
+      var opacity=0.3;
+      if(it.n.level==='root')opacity=0.8;
+      else if(it.n.level==='trunk')opacity=0.5;
+      
+      var falsePathEndX=it.x+120;
+      chart.appendChild(el('line',{
+        x1:it.x,y1:prevY,
+        x2:falsePathEndX,y2:prevY,
+        stroke:'#6b6257',
+        'stroke-width':1.5,
+        'stroke-dasharray':'5 5',
+        opacity:opacity,
+        'pointer-events':'none'
+      }));
+
+      /* Кнопка контрфактического моделирования */
+      if((it.n.alternative_paths||[]).length){
+        var btnX=it.x+130, btnY=prevY;
+        var btn=el('circle',{cx:btnX,cy:btnY,r:8,fill:'#1b1814',stroke:'#6b6257','stroke-width':1.2,'pointer-events':'all'});
+        btn.style.cursor='pointer';
+        btn.addEventListener('click',function(e){e.stopPropagation();if(!pan.moved)openCF(it.n.id);});
+        chart.appendChild(btn);
+        chart.appendChild(tx(btnX,btnY+3,'→',{fill:'#9c907a','font-size':10,'text-anchor':'middle','pointer-events':'none'}));
+      }
+    });
+  }
 
   /* P-030: этапы как цветовые фоны горизонтальных участков */
   stages.forEach(function(s){
