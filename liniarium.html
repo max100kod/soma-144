@@ -854,36 +854,63 @@ function syncFilters(){
 /* ═══ АВТОМАТИЧЕСКОЕ ФОРМИРОВАНИЕ HONESTY_NOTE (P-007, P-028) ═══ */
 function generateHonestyNote() {
   var total = ALL.length;
-  var hebrew = ALL.filter(function(n) { return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0; }).length;
-  var mainline = ALL.filter(function(n) {
-    return (n.lines || []).indexOf('LINE_RU_01') >= 0 &&
-           (n.lines || []).indexOf('LINE_HEBREW_01') < 0;
+  
+  /* Еврейская линия: узлы с LINE_HEBREW_01, КРОМЕ новодела */
+  var hebrew = ALL.filter(function(n) { 
+    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0 && 
+           !(n.visual_properties && n.visual_properties.false_construct);
   }).length;
+  
+  /* Новодел: узлы с false_construct: true */
+  var falseConstruct = ALL.filter(function(n) { 
+    return n.visual_properties && n.visual_properties.false_construct === true;
+  }).length;
+  
+  var mainline = ALL.filter(function(n) { 
+    return (n.lines || []).indexOf('LINE_RU_01') >= 0 && 
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0 &&
+           !(n.visual_properties && n.visual_properties.false_construct);
+  }).length;
+  
   var delta = ALL.filter(function(n) { return n.id.indexOf('BIF_CLUB') === 0; }).length;
-  var regional = ALL.filter(function(n) {
-    return n.region !== 'ru' && n.id.indexOf('BIF_CLUB') !== 0 &&
-           (n.lines || []).indexOf('LINE_HEBREW_01') < 0;
+  
+  var regional = ALL.filter(function(n) { 
+    return n.region !== 'ru' && n.id.indexOf('BIF_CLUB') !== 0 && 
+           (n.lines || []).indexOf('LINE_HEBREW_01') < 0 &&
+           !(n.visual_properties && n.visual_properties.false_construct);
   }).length;
 
   var withAlt = ALL.filter(function(n) { return (n.alternative_paths || []).length > 0; }).length;
   var withVP = ALL.filter(function(n) { return (n.verification_points || []).length > 0; }).length;
   var withVP_props = ALL.filter(function(n) { return n.visual_properties && Object.keys(n.visual_properties).length > 0; }).length;
 
-  var predetermined = ALL.filter(function(n) {
-    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0;
+  var predetermined = ALL.filter(function(n) { 
+    return (n.lines || []).indexOf('LINE_HEBREW_01') >= 0 &&
+           !(n.visual_properties && n.visual_properties.false_construct);
   }).length;
 
   var note = 'Все ' + total + ' узлов (' +
              hebrew + ' еврейской линии + ' +
              mainline + ' магистральных + ' +
              delta + ' дельта-пакета + ' +
-             regional + ' региональных) мигрированы в новый формат. ' +
-             'Добавлены поля: alternative_paths (' + withAlt + ' узлов), ' +
-             'verification_points (' + withVP + ' узлов), ' +
-             'visual_properties (' + withVP_props + ' узлов). ' +
-             'Еврейская линия содержит точки верификации (пророчество → исполнение). ' +
-             'Все ' + predetermined + ' бифуркаций еврейской линии предопределены (predetermined: true). ' +
-             'Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации.';
+             regional + ' региональных';
+  
+  if(falseConstruct > 0) {
+    note += ' + ' + falseConstruct + ' новодел';
+  }
+  
+  note += ') мигрированы в новый формат. ' +
+          'Добавлены поля: alternative_paths (' + withAlt + ' узлов), ' +
+          'verification_points (' + withVP + ' узлов), ' +
+          'visual_properties (' + withVP_props + ' узлов). ' +
+          'Еврейская линия содержит точки верификации (пророчество → исполнение). ' +
+          'Все ' + predetermined + ' бифуркаций еврейской линии предопределены (predetermined: true). ';
+  
+  if(falseConstruct > 0) {
+    note += 'Узел BIF_ISRAEL_1948 помечен как false_construct (политический новодел). ';
+  }
+  
+  note += 'Прочтения — заявки на основе анализа текста бифуркации. Требуют соборной верификации.';
 
   return note;
 }
